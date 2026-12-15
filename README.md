@@ -43,3 +43,12 @@ Then open http://localhost:8000.
 
 Settings → Pages → Deploy from branch → `main` / root. All paths are relative,
 so it also works under a `/<repo>/` subpath.
+
+## Cache busting
+
+CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
+Bump the number in every HTML file when you change CSS or JS:
+
+```bash
+sed -i '' 's/?v=3"/?v=4"/g' index.html */index.html   # macOS
+```
