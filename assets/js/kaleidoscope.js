@@ -1,0 +1,264 @@
+/*
+ * Kaleidoscope — a small canvas renderer.
+ *
+ * Floating "glass" shapes are drawn into a single wedge, then that wedge is
+ * rotated and mirrored around the centre to build the full pattern.
+ * Each shape belongs to one palette colour; setFocus(i) makes the shapes of
+ * colour i swell while the others dim (used to preview a facet on hover).
+ */
+(function (global) {
+  "use strict";
+
+  var TAU = Math.PI * 2;
+  var reduceMotion =
+    global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+  function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
+
+  var TYPES = ["circle", "circle", "tri", "diamond", "ring", "petal", "shard", "shard"];
+
+  function Kaleidoscope(canvas, options) {
+    this.canvas = canvas;
+    this.ctx = canvas.getContext("2d");
+    this.o = Object.assign(
+      {
+        segments: 12,
+        palette: ["#ff4f7b", "#1fb98a", "#6c7bff", "#ffb020"],
+        count: 44,
+        sparkles: 8,
+        background: "#0b0a10",
+        alpha: 0.55,
+        speed: 1,
+        maxDpr: 1.75,
+        sizeScale: 1,
+        pointer: true
+      },
+      options || {}
+    );
+    if (this.o.segments % 2) this.o.segments += 1;
+    this.theta = TAU / this.o.segments;
+
+    this.src = document.createElement("canvas");
+    this.sctx = this.src.getContext("2d");
+
+    this.focus = -1;
+    this.t = rand(0, 500);
+    this.rot = rand(0, TAU);
+    this.rotVel = 1;
+    this.zoom = 1;
+    this.px = 0; this.py = 0; this.tpx = 0; this.tpy = 0;
+    this.visible = true;
+
+    this.shapes = [];
+    for (var i = 0; i < this.o.count; i++) this.shapes.push(this._makeShape(i % this.o.palette.length));
+    for (var j = 0; j < this.o.sparkles; j++) this.shapes.push(this._makeShape(-1));
+
+    var self = this;
+    this.resize();
+    if (global.ResizeObserver) {
+      new ResizeObserver(function () { self.resize(); if (reduceMotion) self.render(0); }).observe(canvas);
+    } else {
+      global.addEventListener("resize", function () { self.resize(); });
+    }
+    if (global.IntersectionObserver) {
+      new IntersectionObserver(function (entries) {
+        self.visible = entries[0].isIntersecting;
+      }).observe(canvas);
+    }
+    if (this.o.pointer && !reduceMotion) {
+      global.addEventListener("pointermove", function (e) {
+        self.tpx = clamp((e.clientX / global.innerWidth - 0.5) * 2, -1, 1);
+        self.tpy = clamp((e.clientY / global.innerHeight - 0.5) * 2, -1, 1);
+      }, { passive: true });
+    }
+
+    this._last = performance.now();
+    this._loop = this._loop.bind(this);
+    if (reduceMotion) this.render(0);
+    else requestAnimationFrame(this._loop);
+  }
+
+  Kaleidoscope.prototype._makeShape = function (color) {
+    var type = color < 0 ? "circle" : TYPES[Math.floor(Math.random() * TYPES.length)];
+    return {
+      type: type,
+      color: color,
+      r0: rand(0.04, 0.98),
+      rAmp: rand(0.03, 0.2),
+      rSpd: rand(0.12, 0.45),
+      a0: rand(-0.2, 1.2),
+      aSpd: rand(-0.05, 0.05),
+      size: color < 0 ? rand(0.006, 0.014) : rand(0.03, 0.12) * (type === "ring" ? 1.3 : 1) * this.o.sizeScale,
+      spin: rand(-0.5, 0.5),
+      phase: rand(0, TAU),
+      w: 0
+    };
+  };
+
+  Kaleidoscope.prototype.resize = function () {
+    var rect = this.canvas.getBoundingClientRect();
+    this.w = Math.max(1, rect.width);
+    this.h = Math.max(1, rect.height);
+    this.dpr = Math.min(global.devicePixelRatio || 1, this.o.maxDpr);
+    this.canvas.width = Math.round(this.w * this.dpr);
+    this.canvas.height = Math.round(this.h * this.dpr);
+    this.R = Math.hypot(this.w, this.h) / 2 + 2;
+    this.ds = Math.min(this.dpr, 1.5);
+    var span = Math.min(this.theta + 0.02, Math.PI / 2);
+    this.src.width = Math.ceil(this.R * this.ds);
+    this.src.height = Math.ceil(this.R * Math.sin(span) * this.ds) + 2;
+  };
+
+  Kaleidoscope.prototype.setFocus = function (i) {
+    this.focus = i;
+    if (reduceMotion) {
+      for (var k = 0; k < this.shapes.length; k++) {
+        var s = this.shapes[k];
+        s.w = i < 0 ? 0 : s.color === i ? 1 : -1;
+      }
+      this.render(0);
+    }
+  };
+
+  /** Spin up and zoom in; resolves when the flourish is done. */
+  Kaleidoscope.prototype.burst = function (duration) {
+    var self = this;
+    duration = duration || 650;
+    if (reduceMotion) return Promise.resolve();
+    return new Promise(function (resolve) {
+      self._burst = { start: performance.now(), dur: duration, done: resolve };
+    });
+  };
+
+  Kaleidoscope.prototype._loop = function (now) {
+    var dt = Math.min(0.05, (now - this._last) / 1000);
+    this._last = now;
+    if (this._burst) {
+      var p = clamp((now - this._burst.start) / this._burst.dur, 0, 1);
+      this.rotVel = 1 + 14 * p * p;
+      this.zoom = 1 + 1.1 * p * p;
+      if (p >= 1) { var done = this._burst.done; this._burst = null; done(); }
+    }
+    if (this.visible) this.render(dt);
+    requestAnimationFrame(this._loop);
+  };
+
+  Kaleidoscope.prototype._drawShape = function (c, s, x, y, size, rot) {
+    c.beginPath();
+    switch (s.type) {
+      case "circle":
+        c.arc(x, y, size, 0, TAU);
+        c.fill();
+        break;
+      case "ring":
+        c.lineWidth = size * 0.2;
+        c.arc(x, y, size, 0, TAU);
+        c.stroke();
+        break;
+      case "petal":
+        c.ellipse(x, y, size, size * 0.38, rot, 0, TAU);
+        c.fill();
+        break;
+      case "tri":
+      case "diamond":
+      case "shard":
+        var pts =
+          s.type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
+          s.type === "diamond" ? [[1, 0], [0, 0.55], [-1, 0], [0, -0.55]] :
+          [[1.7, 0], [-0.6, 0.26], [-0.6, -0.26]];
+        var cs = Math.cos(rot), sn = Math.sin(rot);
+        for (var i = 0; i < pts.length; i++) {
+          var px = pts[i][0] * size, py = pts[i][1] * size;
+          var X = x + px * cs - py * sn, Y = y + px * sn + py * cs;
+          if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y);
+        }
+        c.closePath();
+        c.fill();
+        break;
+    }
+  };
+
+  Kaleidoscope.prototype.render = function (dt) {
+    var o = this.o, ctx = this.ctx, sctx = this.sctx;
+    var R = this.R, theta = this.theta;
+
+    this.t += dt * o.speed * this.rotVel;
+    this.rot += dt * 0.045 * this.rotVel;
+    this.px += (this.tpx - this.px) * 0.035;
+    this.py += (this.tpy - this.py) * 0.035;
+    var t = this.t;
+
+    // 1. Paint the source wedge.
+    sctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
+    sctx.globalCompositeOperation = "source-over";
+    sctx.clearRect(0, 0, this.src.width, this.src.height);
+    sctx.globalCompositeOperation = "lighter";
+
+    var k = Math.min(1, dt * 4);
+    for (var i = 0; i < this.shapes.length; i++) {
+      var s = this.shapes[i];
+      var target = this.focus < 0 ? 0 : s.color === this.focus ? 1 : -1;
+      if (dt > 0) s.w += (target - s.w) * k;
+      var boost = Math.max(0, s.w), dim = Math.max(0, -s.w);
+
+      var r = (s.r0 + Math.sin(t * s.rSpd + s.phase) * s.rAmp + this.py * 0.04) * R;
+      var af = s.a0 + t * s.aSpd;
+      af = (((af + 0.2) % 1.4) + 1.4) % 1.4 - 0.2;
+      var a = af * theta;
+      var x = r * Math.cos(a), y = r * Math.sin(a);
+      var size = s.size * R * (1 + 0.5 * boost) * (0.88 + 0.12 * Math.sin(t * 0.7 + s.phase));
+
+      var color = s.color < 0 ? "#ffffff" : o.palette[s.color];
+      sctx.fillStyle = color;
+      sctx.strokeStyle = color;
+      sctx.globalAlpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
+      this._drawShape(sctx, s, x, y, size, t * s.spin + s.phase);
+    }
+
+    // 2. Rotate + mirror the wedge around the centre.
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    if (o.background) {
+      ctx.fillStyle = o.background;
+      ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    } else {
+      ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+    }
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, (this.w / 2) * this.dpr, (this.h / 2) * this.dpr);
+    ctx.scale(this.zoom, this.zoom);
+    ctx.rotate(this.rot + this.px * 0.3);
+
+    var sw = this.src.width / this.ds, sh = this.src.height / this.ds, eps = 0.004;
+    for (var n = 0; n < o.segments; n++) {
+      ctx.save();
+      if (n % 2 === 0) {
+        ctx.rotate(n * theta);
+      } else {
+        ctx.rotate((n + 1) * theta);
+        ctx.scale(1, -1);
+      }
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, R, -eps, theta + eps);
+      ctx.closePath();
+      ctx.clip();
+      ctx.drawImage(this.src, 0, 0, sw, sh);
+      ctx.restore();
+    }
+  };
+
+  /** Mix a hex colour toward another hex colour (amt 0..1). */
+  Kaleidoscope.mix = function (hexA, hexB, amt) {
+    function p(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+    var A = p(hexA), B = p(hexB);
+    return "#" + A.map(function (v, i) {
+      var m = Math.round(v + (B[i] - v) * amt);
+      return ("0" + m.toString(16)).slice(-2);
+    }).join("");
+  };
+
+  Kaleidoscope.reduceMotion = reduceMotion;
+  global.Kaleidoscope = Kaleidoscope;
+})(window);

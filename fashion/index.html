@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atelier: Fashion Design | Keke Huang</title>
+  <meta name="description" content="Keke Huang: fashion design portfolio. Collections, sketches and process.">
+  <meta name="theme-color" content="#f4eff8">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+</head>
+<body class="facet-page atelier" data-root="../">
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <section class="hero atelier-hero">
+      <div class="hero-copy" data-reveal>
+        <p class="eyebrow">Off the clock · Fashion Design</p>
+        <h1>The <em>Atelier</em></h1>
+        <p class="hero-summary">
+          A separate room in the kaleidoscope for collections, sketches, and process: the design side of
+          the same curiosity that drives my work.
+        </p>
+        <p class="soon-badge"><span class="pulse" aria-hidden="true"></span>The first collection is on the cutting table.</p>
+      </div>
+      <div class="hero-disc" data-reveal><canvas id="hero-kaleido" aria-hidden="true"></canvas></div>
+    </section>
+
+    <section class="section">
+      <p class="section-label"><span>01</span>Collections</p>
+      <h2 class="section-title" data-reveal>Looks <em>coming soon</em></h2>
+      <!-- Replace each placeholder <figure> with an <img> once photos are ready, e.g.
+           <figure class="look"><img src="../assets/fashion/look-01.jpg" alt="..."><figcaption>...</figcaption></figure> -->
+      <div class="lookbook">
+        <figure class="look look-1" data-reveal><div class="look-frame"></div><figcaption><span>Look 01</span>Coming soon</figcaption></figure>
+        <figure class="look look-2" data-reveal><div class="look-frame"></div><figcaption><span>Look 02</span>Coming soon</figcaption></figure>
+        <figure class="look look-3" data-reveal><div class="look-frame"></div><figcaption><span>Look 03</span>Coming soon</figcaption></figure>
+        <figure class="look look-4" data-reveal><div class="look-frame"></div><figcaption><span>Sketchbook</span>Coming soon</figcaption></figure>
+        <figure class="look look-5" data-reveal><div class="look-frame"></div><figcaption><span>Process</span>Coming soon</figcaption></figure>
+        <figure class="look look-6" data-reveal><div class="look-frame"></div><figcaption><span>Materials</span>Coming soon</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="section explore">
+      <h2 class="section-title" data-reveal>Back to <em>work</em></h2>
+      <div class="explore-grid" id="atelier-explore" data-reveal></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="../assets/js/facets.js"></script>
+  <script src="../assets/js/kaleidoscope.js"></script>
+  <script src="../assets/js/site.js"></script>
+  <script>
+    (function () {
+      var c = ATELIER.color;
+      document.body.style.setProperty("--accent", c);
+      document.body.style.setProperty("--accent-ink", Kaleidoscope.mix(c, "#16141b", 0.45));
+      document.body.style.setProperty("--accent-soft", Kaleidoscope.mix(c, "#f8f5ef", 0.86));
+      Site.renderHeader("fashion");
+      Site.renderFooter();
+      document.getElementById("atelier-explore").innerHTML = FACETS.map(function (f) {
+        return '<a class="explore-card" href="../' + f.id + '/" style="--c:' + f.color + '">' +
+          '<span class="explore-num">' + f.num + '</span>' +
+          '<span class="explore-title">' + Site.esc(f.label) + '</span>' +
+          '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + '</span></a>';
+      }).join("");
+      Site.disc(document.getElementById("hero-kaleido"), c, ["#ffc2d9", "#f6e7c8"]);
+      Site.reveal();
+    })();
+  </script>
+</body>
+</html>

@@ -1,2 +1,45 @@
 # ingrid-keke-website
-My personal website
+
+Keke Huang's personal site: a kaleidoscope-style portfolio. Visitors pick a facet
+(Product Marketing & Growth, Finance, Consulting, Data) and get the experience
+relevant to that path. A separate "Atelier" page is set aside for fashion design.
+
+Plain HTML/CSS/JS. No build step, no dependencies.
+
+## Structure
+
+```
+index.html              Landing page: animated kaleidoscope + facet chooser
+marketing/ finance/     One folder per facet (thin HTML shells)
+consulting/ data/
+fashion/                Fashion design "atelier" (placeholder lookbook)
+content/<facet>.js      All resume content for each facet  <- edit these
+assets/js/facets.js     Name, contact links, facet list, colours, live/soon status
+assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
+assets/js/site.js       Shared header/footer/helpers
+assets/js/facet-page.js Renders a facet page from its content file
+assets/css/styles.css   All styles
+```
+
+## Taking a placeholder facet live
+
+1. Fill in `content/<facet>.js` using the same fields as `content/marketing.js`
+   (`headline`, `summary`, `stats`, `pillars`, `experience`, `education`, `skills`, `cta`).
+2. In `assets/js/facets.js`, change that facet's `status` from `"soon"` to `"live"`.
+
+Wrap words in `*asterisks*` in headlines to render them in the accent italic.
+To add a résumé download button, put the PDF in `assets/resumes/` and set `resume`
+in the facet's content file.
+
+## Run locally
+
+```bash
+python3 -m http.server 8000
+```
+
+Then open http://localhost:8000.
+
+## Deploy (GitHub Pages)
+
+Settings → Pages → Deploy from branch → `main` / root. All paths are relative,
+so it also works under a `/<repo>/` subpath.
