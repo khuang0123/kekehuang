@@ -7,11 +7,8 @@
   var facet = Site.facetById(id);
   var data = (window.SiteContent || {})[id] || {};
   var root = document.getElementById("facet-root");
-  var mix = Kaleidoscope.mix;
-
-  document.body.style.setProperty("--accent", facet.color);
-  document.body.style.setProperty("--accent-ink", mix(facet.color, "#16141b", 0.38));
-  document.body.style.setProperty("--accent-soft", mix(facet.color, "#f8f5ef", 0.86));
+  Site.setAccent(facet.color);
+  Site.glass([{ id: id, color: facet.color }], id);
 
   Site.renderHeader(id);
   Site.renderFooter();
@@ -45,7 +42,6 @@
       "<h1>" + rich(data.headline || facet.label) + "</h1>" +
       extra +
       "</div>" +
-      '<div class="hero-disc" data-reveal><canvas id="hero-kaleido" aria-hidden="true"></canvas></div>' +
       "</section>"
     );
   }
@@ -196,6 +192,5 @@
   root.innerHTML = live ? renderLive() : renderSoon();
   document.title = (data.pageTitle || facet.label) + " | " + P.name;
 
-  Site.disc(document.getElementById("hero-kaleido"), facet.color);
   Site.reveal();
 })();

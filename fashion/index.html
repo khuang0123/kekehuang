@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atelier: Fashion Design | Keke Huang</title>
   <meta name="description" content="Keke Huang: fashion design portfolio. Collections, sketches and process.">
-  <meta name="theme-color" content="#f4eff8">
+  <meta name="theme-color" content="#0b0a10">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,7 +26,6 @@
         </p>
         <p class="soon-badge"><span class="pulse" aria-hidden="true"></span>The first collection is on the cutting table.</p>
       </div>
-      <div class="hero-disc" data-reveal><canvas id="hero-kaleido" aria-hidden="true"></canvas></div>
     </section>
 
     <section class="section">
@@ -53,14 +52,11 @@
   <footer class="site-footer" id="site-footer"></footer>
 
   <script src="../assets/js/facets.js"></script>
-  <script src="../assets/js/kaleidoscope.js"></script>
   <script src="../assets/js/site.js"></script>
   <script>
     (function () {
-      var c = ATELIER.color;
-      document.body.style.setProperty("--accent", c);
-      document.body.style.setProperty("--accent-ink", Kaleidoscope.mix(c, "#16141b", 0.45));
-      document.body.style.setProperty("--accent-soft", Kaleidoscope.mix(c, "#f8f5ef", 0.86));
+      Site.setAccent(ATELIER.color);
+      Site.glass([{ id: "fashion", color: ATELIER.color }], "fashion");
       Site.renderHeader("fashion");
       Site.renderFooter();
       document.getElementById("atelier-explore").innerHTML = FACETS.map(function (f) {
@@ -69,7 +65,6 @@
           '<span class="explore-title">' + Site.esc(f.label) + '</span>' +
           '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + '</span></a>';
       }).join("");
-      Site.disc(document.getElementById("hero-kaleido"), c, ["#ffc2d9", "#f6e7c8"]);
       Site.reveal();
     })();
   </script>

@@ -16,6 +16,7 @@ window.FACETS = [
     num: "01",
     label: "Product Marketing & Growth",
     short: "Marketing & Growth",
+    tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
     color: "#ff4f7b",
     status: "live"
