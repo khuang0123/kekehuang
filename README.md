@@ -9,7 +9,7 @@ Plain HTML/CSS/JS. No build step, no dependencies.
 ## Structure
 
 ```
-index.html              Landing page: kaleidoscope lens with LinkedIn + facets on its rim
+index.html              Landing page: sky telescope intro, then the kaleidoscope lens of facets
 marketing/ finance/     One folder per facet (thin HTML shells)
 consulting/ data/
 fashion/                Fashion design "atelier" (placeholder lookbook)
