@@ -2,7 +2,7 @@
  * Landing page: one kaleidoscope, fixed in the middle of a dark page and
  * held up to a bright light. The lens never moves; scrolling turns the tube
  * and changes what is inside it:
- *   scene 1  just the kaleidoscope; a second later my name + LinkedIn
+ *   scene 1  just the kaleidoscope; half a second later my name + LinkedIn
  *            surface in the middle, with a scroll prompt below the lens
  *   scene 2  four sectors of frosted glass, one per career facet, with my
  *            name pinned above the lens and the fashion link below it.
@@ -29,7 +29,7 @@
   });
 
   // Only the kaleidoscope at first; the name surfaces a second later.
-  setTimeout(function () { document.body.classList.add("intro-ready"); }, 1000);
+  setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
 
   /* ---------- the kaleidoscope, backlit ---------- */
 
@@ -63,9 +63,7 @@
     a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
     a.innerHTML =
       '<span class="sector-label">' +
-      '<span class="sector-dot" aria-hidden="true"></span>' +
       '<span class="sector-name">' + Site.esc(f.short) + "</span>" +
-      (f.status === "live" ? "" : '<span class="sector-soon">Coming soon</span>') +
       "</span>";
     bind(a, i);
     pane.appendChild(a);
@@ -129,7 +127,6 @@
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
-      '<span class="cap-dot" style="background:' + f.color + '"></span>' +
       '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
       '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
     );
