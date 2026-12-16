@@ -32,7 +32,8 @@
         speed: 1,
         maxDpr: 1.75,
         sizeScale: 1,
-        pointer: true
+        pointer: true,
+        static: false // freeze the pattern; only hover colour changes animate
       },
       options || {}
     );
@@ -103,6 +104,7 @@
     this.dpr = Math.min(global.devicePixelRatio || 1, this.o.maxDpr);
     this.canvas.width = Math.round(this.w * this.dpr);
     this.canvas.height = Math.round(this.h * this.dpr);
+    this._dirty = true;
     this.R = Math.hypot(this.w, this.h) / 2 + 2;
     this.ds = Math.min(this.dpr, 1.5);
     var span = Math.min(this.theta + 0.02, Math.PI / 2);
@@ -112,6 +114,7 @@
 
   Kaleidoscope.prototype.setFocus = function (i) {
     this.focus = i;
+    this._settled = false;
     if (reduceMotion) {
       for (var k = 0; k < this.shapes.length; k++) {
         var s = this.shapes[k];
@@ -140,7 +143,7 @@
       this.zoom = 1 + 1.1 * p * p;
       if (p >= 1) { var done = this._burst.done; this._burst = null; done(); }
     }
-    if (this.visible) this.render(dt);
+    if (this.visible && (!this.o.static || this._burst || this._dirty || !this._settled)) this.render(dt);
     requestAnimationFrame(this._loop);
   };
 
@@ -183,10 +186,17 @@
     var o = this.o, ctx = this.ctx, sctx = this.sctx;
     var R = this.R, theta = this.theta;
 
-    this.t += dt * o.speed * this.rotVel;
-    this.rot += dt * 0.045 * this.rotVel;
-    this.px += (this.tpx - this.px) * 0.035;
-    this.py += (this.tpy - this.py) * 0.035;
+    this._dirty = false;
+    if (o.static) {
+      // Pattern stays put; only the exit flourish spins it.
+      if (this._burst) this.rot += dt * 0.045 * (this.rotVel - 1);
+    } else {
+      this.t += dt * o.speed * this.rotVel;
+      this.rot += dt * 0.045 * this.rotVel;
+      this.px += (this.tpx - this.px) * 0.035;
+      this.py += (this.tpy - this.py) * 0.035;
+    }
+    var settled = true;
     var t = this.t;
 
     // 1. Paint the source wedge.
@@ -200,6 +210,8 @@
       var s = this.shapes[i];
       var target = this.focus < 0 ? 0 : s.color === this.focus ? 1 : -1;
       if (dt > 0) s.w += (target - s.w) * k;
+      if (Math.abs(target - s.w) > 0.004) settled = false;
+      else s.w = target;
       var boost = Math.max(0, s.w), dim = Math.max(0, -s.w);
 
       var r = (s.r0 + Math.sin(t * s.rSpd + s.phase) * s.rAmp + this.py * 0.04) * R;
@@ -215,6 +227,8 @@
       sctx.globalAlpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
       this._drawShape(sctx, s, x, y, size, t * s.spin + s.phase);
     }
+
+    this._settled = settled;
 
     // 2. Rotate + mirror the wedge around the centre.
     ctx.setTransform(1, 0, 0, 1, 0, 0);

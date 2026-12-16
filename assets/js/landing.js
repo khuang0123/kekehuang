@@ -29,7 +29,8 @@
     sizeScale: 0.85,
     sparkles: 8,
     background: "#0b0a10",
-    alpha: 0.55
+    alpha: 0.55,
+    static: true
   });
 
   var sectors = [];
