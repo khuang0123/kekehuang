@@ -267,16 +267,18 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   z-index: 1;
   display: block;
   width: max-content;
-  max-width: 30cqw;
-  transform: translate(-50%, -50%);
+  max-width: 36cqw;
+  transform: translateY(-50%);
   pointer-events: none;
   transition: opacity 0.4s;
 }
-/* The text block stays centred in its sector; lines align toward the middle seam */
-.sector-tl .sector-label { left: 57.6%; top: 57.6%; text-align: right; }
-.sector-tr .sector-label { left: 42.4%; top: 57.6%; text-align: left; }
-.sector-bl .sector-label { left: 57.6%; top: 42.4%; text-align: right; }
-.sector-br .sector-label { left: 42.4%; top: 42.4%; text-align: left; }
+/* Left column (top-left + bottom-left) shares a right edge; right column
+   shares a left edge. --gap (distance from the centre seam) is measured in
+   landing.js so the widest label sits centred in its sector. */
+.sector-tl .sector-label, .sector-bl .sector-label { right: var(--gap, 6cqw); text-align: right; }
+.sector-tr .sector-label, .sector-br .sector-label { left: var(--gap, 6cqw); text-align: left; }
+.sector-tl .sector-label, .sector-tr .sector-label { top: 57.6%; }
+.sector-bl .sector-label, .sector-br .sector-label { top: 42.4%; }
 /* the same soft pool of light that holds up the name in scene 1 */
 .sector-label::before {
   content: "";

@@ -47,8 +47,8 @@ window.FACETS = [
   {
     id: "data",
     lens: "tl", // position in the lens: tl, tr, bl, br
-    label: "Data",
-    short: "Data",
+    label: "Analytics & Data Science",
+    short: "Analytics & Data Science",
     blurb: "Models, LLM workflows, analytics",
     color: "#fdf5d0",
     status: "soon"
