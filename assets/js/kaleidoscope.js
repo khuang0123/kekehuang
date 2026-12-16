@@ -24,7 +24,7 @@
     this.o = Object.assign(
       {
         segments: 12,
-        palette: ["#f4b3c8", "#a9e2cc", "#aec6f2", "#f8e1a1"],
+        palette: ["#ff7aa8", "#3ddcaa", "#8c9dff", "#ffc444"],
         count: 44,
         sparkles: 8,
         background: "#0b0a10",

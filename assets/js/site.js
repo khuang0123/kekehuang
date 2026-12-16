@@ -36,7 +36,7 @@
   function setAccent(color) {
     var s = document.body.style;
     s.setProperty("--accent", color);
-    s.setProperty("--accent-ink", mix(color, "#ffffff", 0.15));
+    s.setProperty("--accent-ink", mix(color, "#ffffff", 0.55));
   }
 
   /**
@@ -52,8 +52,8 @@
       var el = document.createElement("div");
       el.className = "glass" + (it.id === initial ? " is-on is-instant" : "");
       el.style.setProperty("--c", it.color);
-      el.style.setProperty("--c-light", mix(it.color, "#ffffff", 0.35));
-      el.style.setProperty("--c-deep", mix(it.color, "#000000", 0.22));
+      el.style.setProperty("--c-light", mix(it.color, "#ffffff", 0.3));
+      el.style.setProperty("--c-deep", mix(it.color, "#000000", 0.12));
       el.innerHTML = '<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>';
       host.appendChild(el);
       layers[it.id] = el;

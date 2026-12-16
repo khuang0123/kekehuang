@@ -18,7 +18,7 @@ window.FACETS = [
     short: "Marketing & Growth",
     tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
-    color: "#f4b3c8",
+    color: "#ff7aa8",
     status: "live"
   },
   {
@@ -27,7 +27,7 @@ window.FACETS = [
     label: "Finance",
     short: "Finance",
     blurb: "Markets, valuation, deal research",
-    color: "#a9e2cc",
+    color: "#3ddcaa",
     status: "soon"
   },
   {
@@ -36,7 +36,7 @@ window.FACETS = [
     label: "Consulting",
     short: "Consulting",
     blurb: "Strategy, economics, client impact",
-    color: "#aec6f2",
+    color: "#8c9dff",
     status: "soon"
   },
   {
@@ -45,7 +45,7 @@ window.FACETS = [
     label: "Data",
     short: "Data",
     blurb: "Models, LLM workflows, analytics",
-    color: "#f8e1a1",
+    color: "#ffc444",
     status: "soon"
   }
 ];
@@ -53,5 +53,5 @@ window.FACETS = [
 window.ATELIER = {
   id: "fashion",
   label: "Fashion Design",
-  color: "#d2bff5"
+  color: "#c7a2ff"
 };
