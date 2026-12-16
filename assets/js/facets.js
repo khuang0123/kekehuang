@@ -9,7 +9,10 @@ window.PROFILE = {
   email: "ikhuang6@outlook.com",
   linkedin: "https://www.linkedin.com/in/kekehuang",
   linkedinLabel: "linkedin.com/in/kekehuang",
-  tagline: "One career, seen through many facets."
+  tagline: "One career, seen through many facets.",
+  // Shown in the telescope on the landing page (sorted A–Z automatically).
+  companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Consulting"],
+  schools: ["The University of Chicago", "Vanderbilt University"]
 };
 
 window.FACETS = [

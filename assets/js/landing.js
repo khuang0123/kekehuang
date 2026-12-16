@@ -1,7 +1,10 @@
 /*
- * Landing page: a kaleidoscope lens in the middle, covered by a pane of
- * dimmed glass split into four even sectors, one per career facet.
- * The LinkedIn profile is curved along the top edge of the lens.
+ * Landing page, in two scenes:
+ * 1. A telescope: a circle of sky holding my name, LinkedIn, companies and
+ *    schools. Scrolling lifts it away (zooming slightly into the sky) and
+ *    pins my name + LinkedIn to the top of the page.
+ * 2. A kaleidoscope lens covered by a pane of dimmed glass split into four
+ *    even sectors, one per career facet, with the tagline on its top edge.
  * Hovering a sector clears its glass, tints the kaleidoscope, and turns the
  * page background into a glassy version of that facet's colour.
  */
@@ -20,9 +23,59 @@
   var atelier = document.getElementById("atelier-link");
   var canHover = window.matchMedia("(hover: hover)").matches;
 
-  var liLink = document.getElementById("landing-li");
-  liLink.href = PROFILE.linkedin;
-  liLink.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
+  /* ---------- scene 1: the telescope ---------- */
+
+  var topbar = document.getElementById("topbar");
+  var scope = document.getElementById("scope");
+  var scopeSky = document.getElementById("scope-sky");
+  var scopeContent = document.getElementById("scope-content");
+  var scopeName = scopeContent.querySelector(".scope-name");
+
+  ["scope-li", "topbar-li"].forEach(function (id) {
+    var a = document.getElementById(id);
+    a.href = PROFILE.linkedin;
+    a.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
+  });
+
+  // A–Z, ignoring a leading "The" (so The Brattle Group sorts under B).
+  function az(list) {
+    function key(x) { return x.replace(/^the\s+/i, "").toLowerCase(); }
+    return list.slice().sort(function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; });
+  }
+  function line(id, list) {
+    document.getElementById(id).innerHTML = az(list).map(function (x) { return '<span class="item">' + Site.esc(x) + "</span>"; }).join(' <span class="sep" aria-hidden="true">·</span> ');
+  }
+  line("scope-companies", PROFILE.companies);
+  line("scope-schools", PROFILE.schools);
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var ticking = false;
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+
+  function onScroll() {
+    ticking = false;
+    var barH = topbar.offsetHeight;
+    var r = scope.getBoundingClientRect();
+    // 0 while the telescope is centred, 1 once it has left the screen
+    var p = clamp01(window.scrollY / Math.max(1, r.bottom + window.scrollY));
+    if (!reduce) scopeSky.style.setProperty("--zoom", (1 + p * 0.35).toFixed(4));
+    // ...and the telescope fades as it rises, leaving a clean white page.
+    var fade = clamp01((p - 0.15) / 0.6);
+    scope.style.opacity = (1 - fade * fade * (3 - 2 * fade)).toFixed(3);
+    // The name inside the telescope hands over to the pinned bar as it reaches the top.
+    var nameTop = scopeName.getBoundingClientRect().top;
+    var t = clamp01((barH + 40 - nameTop) / 90);
+    scopeContent.style.opacity = (1 - t).toFixed(3);
+    topbar.style.opacity = t.toFixed(3);
+    var shown = t > 0.02;
+    topbar.classList.toggle("is-shown", shown);
+    topbar.setAttribute("aria-hidden", shown ? "false" : "true");
+    topbar.querySelectorAll("a").forEach(function (a) { a.tabIndex = shown ? 0 : -1; });
+    topbar.classList.toggle("over-scope", r.bottom > barH);
+  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
 
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
@@ -192,6 +245,8 @@
 
   build();
   caption.innerHTML = captionFor(-1);
+  onScroll();
+  window.addEventListener("resize", onScroll);
 
   // Returning with the back button shouldn't show a page frozen mid-transition.
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });

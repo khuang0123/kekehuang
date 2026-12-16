@@ -14,7 +14,8 @@ marketing/ finance/     One folder per facet (thin HTML shells)
 consulting/ data/
 fashion/                Fashion design "atelier" (placeholder lookbook)
 content/<facet>.js      All resume content for each facet  <- edit these
-assets/js/facets.js     Name, contact links, facet list, colours, live/soon status
+assets/js/facets.js     Name, contact links, companies & schools, facet list, colours, live/soon status
+assets/img/sky.webp     The sky inside the landing-page telescope
 assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
 assets/js/site.js       Shared header/footer/helpers
 assets/js/facet-page.js Renders a facet page from its content file
@@ -50,5 +51,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=15"/?v=16"/g' index.html */index.html   # macOS (current: v=15)
+sed -i '' 's/X
 ```

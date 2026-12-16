@@ -90,45 +90,191 @@ html:has(body.landing) { background: #ffffff; }
 .landing-main {
   position: relative;
   z-index: 1;
+  text-align: center;
+}
+
+/* ---------- 1. The telescope ---------- */
+
+.scope-section {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding: 3vh 0;
+}
+.scope {
+  --d: min(94vw, 92vh);
+  --d: min(94vw, 92svh);
+  position: relative;
+  width: var(--d);
+  height: var(--d);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  background: #0a1430;
+  will-change: opacity;
+  /* the eyepiece: a soft dark rim that blurs out into the white page */
+  box-shadow:
+    0 0 calc(var(--d) * 0.025) calc(var(--d) * 0.006) rgba(4, 7, 16, 0.7),
+    0 0 calc(var(--d) * 0.08) calc(var(--d) * 0.01) rgba(4, 7, 16, 0.14);
+}
+.scope-sky {
+  position: absolute;
+  inset: -8%;
+  background: url("../img/sky.webp") center / cover no-repeat;
+  scale: var(--zoom, 1);
+  animation: sky-drift 70s ease-in-out infinite alternate;
+  will-change: scale, translate;
+}
+@keyframes sky-drift {
+  from { translate: -2.5% -1.5%; }
+  to   { translate: 2.5% 1.5%; }
+}
+/* Dark, blurry inner edge: looking down a tube into the sky */
+.scope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side,
+    transparent 66%,
+    rgba(8, 14, 34, 0.14) 76%,
+    rgba(6, 10, 26, 0.45) 86%,
+    rgba(4, 7, 18, 0.82) 94%,
+    #03050c 100%);
+}
+.scope-content {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 14cqw;
+  color: #fff;
+  text-shadow: 0 1px 2px rgba(10, 20, 45, 0.25), 0 2px 22px rgba(10, 22, 52, 0.45);
+  will-change: opacity, transform;
+}
+.scope-name {
+  font-family: var(--serif);
+  font-weight: 350;
+  font-size: clamp(2.4rem, 12.5cqw, 7rem);
+  line-height: 0.95;
+  letter-spacing: -0.035em;
+}
+.scope-li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 2.2cqw;
+  font-size: clamp(0.62rem, 1.75cqw, 0.9rem);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.2rem;
+  transition: border-color 0.3s;
+}
+.scope-li:hover, .scope-li:focus-visible { border-color: currentColor; outline: none; }
+.scope-line {
+  max-width: 70cqw;
+  font-size: clamp(0.8rem, 2.4cqw, 1.25rem);
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.96);
+}
+.scope-companies { margin-top: 6cqw; }
+.scope-schools { margin-top: 1.4cqw; color: rgba(255, 255, 255, 0.86); }
+.scope-line .item { white-space: nowrap; }
+/* Narrow screens: no dangling dots, just wrapped names with breathing room */
+@media (max-width: 640px) {
+  .scope-line { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.9em; }
+  .scope-line .sep { display: none; }
+}
+.scope-line .sep { padding: 0 0.15em; opacity: 0.6; }
+.scope-cue {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.4cqw;
+  margin-top: 6cqw;
+  max-width: 72cqw;
+  font-size: clamp(0.78rem, 2.1cqw, 1.1rem);
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+}
+.scope-arrow { font-size: 1.1em; animation: cue-bob 2.4s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { translate: 0 0; opacity: 0.6; } 50% { translate: 0 0.35em; opacity: 1; } }
+
+/* ---------- Name + LinkedIn pinned to the top ---------- */
+
+.topbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 1rem 1rem 0.85rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  color: #fff;
+  transition: background-color 0.4s var(--ease), color 0.6s var(--ease);
+}
+.topbar.is-shown { visibility: visible; pointer-events: auto; }
+/* while the telescope is still underneath, give the bar a frosted backing */
+.topbar.over-scope { background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72) 45%, rgba(255, 255, 255, 0.3) 75%, rgba(255, 255, 255, 0)); padding-bottom: 2.6rem; }
+.topbar-name {
+  font-family: var(--serif);
+  font-weight: 350;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: inherit;
+  text-decoration: none;
+}
+.topbar-li {
+  display: inline-flex;
+  gap: 0.35em;
+  font-size: 0.68rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: inherit;
+  opacity: 0.72;
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.15rem;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+.topbar-li:hover, .topbar-li:focus-visible { opacity: 1; border-color: currentColor; }
+body.landing.tone-light .topbar, .topbar.over-scope { color: #16141b; }
+
+/* ---------- 2. The kaleidoscope lens ---------- */
+
+.facets-section {
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: clamp(1.5rem, 4vh, 3rem) 0.75rem clamp(1.25rem, 3vh, 2rem);
-  text-align: center;
+  padding: 6.2rem 0.75rem clamp(1.25rem, 3vh, 2rem);
 }
-
-.landing-name {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(2.6rem, 6.4vw, 5rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  transition: opacity 0.4s var(--ease);
-}
-.landing-li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  margin-top: 0.7rem;
-  font: 500 0.78rem/1 var(--sans);
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--muted);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.2rem;
-  transition: color 0.6s var(--ease), border-color 0.3s, opacity 0.4s var(--ease);
-}
-.landing-li:hover, .landing-li:focus-visible { color: var(--text); border-color: currentColor; }
 
 .stage {
   --ar: 1.25;
   position: relative;
-  width: min(96vw, calc((100vh - 290px) * var(--ar)), 900px);
-  width: min(96vw, calc((100svh - 290px) * var(--ar)), 900px);
+  width: min(96vw, calc((100vh - 270px) * var(--ar)), 900px);
+  width: min(96vw, calc((100svh - 270px) * var(--ar)), 900px);
   min-width: min(96vw, 320px);
   aspect-ratio: var(--ar);
   margin-top: 0.4rem;
@@ -361,12 +507,9 @@ html:has(body.landing) { background: #ffffff; }
 .atelier-link:hover .atelier-arrow { transform: translateX(4px); }
 
 /* Hovering a light colour (butter) flips the landing text to dark */
-.landing-name, .caption, .cap-title { transition: color 0.6s var(--ease), opacity 0.4s var(--ease); }
+.caption, .cap-title { transition: color 0.6s var(--ease), opacity 0.4s var(--ease); }
 .tag-text, .top-line { transition: fill 0.6s var(--ease), stroke 0.6s var(--ease); }
-body.landing.tone-light .landing-name { color: #16141b; }
-body.landing.tone-light .landing-li,
 body.landing.tone-light .caption { color: rgba(22, 20, 27, 0.66); }
-body.landing.tone-light .landing-li:hover { color: #16141b; }
 body.landing.tone-light .cap-title { color: #16141b; }
 body.landing.tone-light .cap-sep { color: rgba(22, 20, 27, 0.4); }
 body.landing.tone-light .tag-text { fill: rgba(22, 20, 27, 0.72); }
@@ -387,8 +530,7 @@ body.landing.tone-light .atelier-title em { color: #16141b; }
 
 .noscript-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem; }
 
-body.is-leaving .landing-name,
-body.is-leaving .landing-li,
+body.is-leaving .topbar,
 body.is-leaving .ring,
 body.is-leaving .pane,
 body.is-leaving .caption,
