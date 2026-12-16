@@ -2,7 +2,8 @@
  * Landing page: one kaleidoscope, fixed in the middle of a dark page and
  * held up to a bright light. The lens never moves; scrolling turns the tube
  * and changes what is inside it:
- *   scene 1  my name, LinkedIn, companies and schools
+ *   scene 1  just the kaleidoscope; a second later my name + LinkedIn
+ *            surface in the middle, with a scroll prompt below the lens
  *   scene 2  four sectors of frosted glass, one per career facet, with my
  *            name pinned above the lens and the fashion link below it.
  * Hovering a sector clears its glass, tints the kaleidoscope, and turns the
@@ -12,6 +13,7 @@
   "use strict";
 
   var intro = document.getElementById("intro");
+  var cue = document.getElementById("scroll-cue");
   var pane = document.getElementById("pane");
   var caption = document.getElementById("caption");
   var atelier = document.getElementById("atelier-link");
@@ -26,18 +28,8 @@
     a.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
   });
 
-  // A–Z, ignoring a leading "The" (so The Brattle Group sorts under B).
-  function az(list) {
-    function key(x) { return x.replace(/^the\s+/i, "").toLowerCase(); }
-    return list.slice().sort(function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; });
-  }
-  function line(id, list) {
-    document.getElementById(id).innerHTML = az(list)
-      .map(function (x) { return '<span class="item">' + Site.esc(x) + "</span>"; })
-      .join(' <span class="sep" aria-hidden="true">·</span> ');
-  }
-  line("intro-companies", PROFILE.companies);
-  line("intro-schools", PROFILE.schools);
+  // Only the kaleidoscope at first; the name surfaces a second later.
+  setTimeout(function () { document.body.classList.add("intro-ready"); }, 1000);
 
   /* ---------- the kaleidoscope, backlit ---------- */
 
@@ -95,6 +87,7 @@
   function setInert(el, on) {
     if ("inert" in el) el.inert = on;
     el.style.pointerEvents = on ? "none" : "";
+    if (el.tagName === "A") el.tabIndex = on ? -1 : 0;
     el.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? -1 : 0; });
   }
 
@@ -106,6 +99,7 @@
     var out = ease(clamp01(p / 0.42));          // scene 1 leaves...
     var inn = ease(clamp01((p - 0.42) / 0.45));  // ...then scene 2 arrives
     intro.style.opacity = (1 - out).toFixed(3);
+    cue.style.opacity = (1 - out).toFixed(3);
     intro.style.transform = reduce ? "" : "scale(" + (1 + out * 0.12).toFixed(4) + ")";
     pane.style.opacity = inn.toFixed(3);
     scene2.forEach(function (el) {
@@ -117,6 +111,7 @@
     if (next !== scene) {
       scene = next;
       setInert(intro, scene !== 1);
+      setInert(cue, scene !== 1);
       setInert(pane, scene !== 2);
       scene2.forEach(function (el) { setInert(el, scene !== 2); });
       if (scene !== 2) setActive(-1);
