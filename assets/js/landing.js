@@ -63,7 +63,10 @@
     a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
     a.innerHTML =
       '<span class="sector-label">' +
-      '<span class="sector-name">' + Site.esc(f.short) + "</span>" +
+      // Each line stays whole; `lines` in facets.js sets where a long name breaks.
+      '<span class="sector-name">' + (f.lines || [f.short]).map(function (t) {
+        return '<span class="sector-line">' + Site.esc(t) + "</span>";
+      }).join("") + "</span>" +
       "</span>";
     bind(a, i);
     pane.appendChild(a);

@@ -267,7 +267,6 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   z-index: 1;
   display: block;
   width: max-content;
-  max-width: 36cqw;
   transform: translateY(-50%);
   pointer-events: none;
   transition: opacity 0.4s;
@@ -292,6 +291,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   border-radius: 50%;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0) 100%);
 }
+/* each line of a facet name stays whole; facets.js `lines` sets the breaks */
+.sector-line { display: block; white-space: nowrap; }
 .sector-name {
   display: block;
   font-family: var(--serif);

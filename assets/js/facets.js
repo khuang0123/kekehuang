@@ -21,6 +21,7 @@ window.FACETS = [
     lens: "tr", // position in the lens: tl, tr, bl, br
     label: "Growth Marketing",
     short: "Growth Marketing",
+    lines: ["Growth", "Marketing"], // how the name breaks inside the lens
     tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
     color: "#5e2f2d",
@@ -49,6 +50,7 @@ window.FACETS = [
     lens: "tl", // position in the lens: tl, tr, bl, br
     label: "Analytics & Data Science",
     short: "Analytics & Data Science",
+    lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
     blurb: "Models, LLM workflows, analytics",
     color: "#fdf5d0",
     status: "soon"
