@@ -72,22 +72,6 @@
     pane.appendChild(a);
     sectors[i] = a;
   });
-  // Line the labels up in two columns: the left pair share a right edge, the
-  // right pair share a left edge, the same distance from the centre seam.
-  // That distance centres the widest label on its quarter-disc (centroid at
-  // 4/(3π) of the radius from the middle).
-  function alignLabels() {
-    var lensW = pane.offsetWidth;
-    if (!lensW) return;
-    var widest = 0;
-    pane.querySelectorAll(".sector-label").forEach(function (l) { widest = Math.max(widest, l.offsetWidth); });
-    var centroid = (4 / (3 * Math.PI)) * (lensW / 2);
-    // ...but never closer to the seam than 5% of the lens.
-    pane.style.setProperty("--gap", Math.max(lensW * 0.05, centroid - widest / 2).toFixed(1) + "px");
-  }
-  window.addEventListener("resize", alignLabels);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignLabels);
-
   var jewel = document.createElement("span");
   jewel.className = "lens-jewel";
   jewel.setAttribute("aria-hidden", "true");
@@ -206,7 +190,6 @@
   });
 
   caption.innerHTML = captionFor(-1);
-  alignLabels();
   onScroll();
 
   // Returning with the back button shouldn't show a page frozen mid-transition.

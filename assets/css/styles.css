@@ -153,19 +153,28 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   color: #16141b;
   will-change: opacity, transform;
 }
-.intro::before {
-  content: "";
+/* One circle of light inside the kaleidoscope, shared by both scenes:
+   it holds up the name first, then the four facet names. */
+.inner-light {
   position: absolute;
-  inset: 24% 9%;
-  z-index: -1;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 70cqw;
+  height: 70cqw;
+  translate: -50% -50%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.9) 80%, rgba(255, 255, 255, 0.55) 100%);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 2.6s var(--ease), scale 3.2s var(--ease);
 }
-/* Nothing but the kaleidoscope at first; the name surfaces a second later. */
+body.intro-ready .inner-light { opacity: 1; scale: 1; }
 /* Nothing but the kaleidoscope at first; then the name drifts in from afar:
    small and out of focus, growing closer and sharper. */
 .intro > * {
@@ -174,10 +183,8 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   filter: blur(6px);
   transition: opacity 2.6s var(--ease), transform 3.2s var(--ease), filter 2.6s var(--ease);
 }
-.intro::before { opacity: 0; transform: scale(0.6); transition: opacity 2.6s var(--ease), transform 3.2s var(--ease); }
 .intro-li { transition-delay: 0.35s; }
-body.intro-ready .intro > *,
-body.intro-ready .intro::before { opacity: 1; transform: none; filter: none; }
+body.intro-ready .intro > * { opacity: 1; transform: none; filter: none; }
 .intro-name {
   font-family: var(--serif);
   font-weight: 350;
@@ -255,49 +262,30 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .sector:focus-visible { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
 
-/* Label printed on the glass, centred on the quarter-disc (its centroid sits
-   4/(3π) ≈ 42.4% of the radius out from the middle of the lens). */
+/* Each label tucks into the inner right angle of its sector (where the seams
+   cross), the same distance --g from the horizontal and the vertical seam.
+   Left labels are right-aligned, right labels left-aligned, so the columns
+   share an edge. */
+.pane { --g: 3cqw; }
 .sector-label {
   position: absolute;
   z-index: 1;
   display: block;
   width: max-content;
-  transform: translateY(-50%);
   pointer-events: none;
   transition: opacity 0.4s;
 }
-/* Left column (top-left + bottom-left) shares a right edge; right column
-   shares a left edge. --gap (distance from the centre seam) is measured in
-   landing.js so the widest label sits centred in its sector. */
-.sector-tl .sector-label, .sector-bl .sector-label { right: var(--gap, 6cqw); text-align: right; }
-.sector-tr .sector-label, .sector-br .sector-label { left: var(--gap, 6cqw); text-align: left; }
-.sector-tl .sector-label, .sector-tr .sector-label { top: 57.6%; }
-.sector-bl .sector-label, .sector-br .sector-label { top: 42.4%; }
-/* the same soft pool of light that holds up the name in scene 1 */
-.sector-label::before {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: -1;
-  width: calc(100% + 20cqw);
-  height: calc(100% + 18cqw);
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  /* identical to the frosted pool behind the name on the first page */
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(255, 255, 255, 0) 100%);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
-}
+.sector-tl .sector-label { right: var(--g); bottom: var(--g); text-align: right; }
+.sector-tr .sector-label { left: var(--g); bottom: var(--g); text-align: left; }
+.sector-bl .sector-label { right: var(--g); top: var(--g); text-align: right; }
+.sector-br .sector-label { left: var(--g); top: var(--g); text-align: left; }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {
   display: block;
   font-family: var(--serif);
   font-weight: 400;
-  font-size: clamp(14px, 5.4cqw, 34px);
+  font-size: clamp(13px, 4cqw, 28px);
   line-height: 1.08;
   letter-spacing: -0.01em;
   color: #0d0c10;
