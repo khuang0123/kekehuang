@@ -135,7 +135,8 @@
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
-    document.body.classList.toggle("tone-light", isFacet && Site.isLight(FACETS[i].color));
+    document.body.classList.toggle("tone-light",
+      (isFacet && Site.isLight(FACETS[i].color)) || (i === "fashion" && Site.isLight(ATELIER.color)));
     lens.style.setProperty("--glow", isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "rgba(255,255,255,0.08)");
     caption.innerHTML = captionFor(i);
   }

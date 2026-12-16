@@ -54,5 +54,5 @@ window.FACETS = [
 window.ATELIER = {
   id: "fashion",
   label: "Fashion Design",
-  color: "#9a86b8"
+  color: "#ffffff"
 };

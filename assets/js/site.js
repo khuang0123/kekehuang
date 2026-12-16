@@ -53,6 +53,12 @@
     s.setProperty("--accent", color);
     // Italic accents: a deeper shade on light colours, a paler one on dark colours.
     s.setProperty("--accent-ink", light ? mix(color, "#5a3d14", 0.72) : mix(color, "#ffffff", 0.55));
+    if (luminance(color) > 0.9) {
+      // Near-white (fashion): crisp near-black text instead of warm brown.
+      s.setProperty("--ink-rgb", "22, 20, 26");
+      s.setProperty("--on-ink", "#ffffff");
+      s.setProperty("--accent-ink", "#6e6a73");
+    }
   }
 
   /**
@@ -71,6 +77,7 @@
       el.style.setProperty("--c-light", mix(it.color, "#ffffff", 0.3));
       el.style.setProperty("--c-deep", mix(it.color, "#000000", isLight(it.color) ? 0.06 : 0.18));
       el.style.setProperty("--mix", isLight(it.color) ? "97%" : "90%");
+      el.style.setProperty("--falloff", luminance(it.color) > 0.9 ? "0" : "0.07");
 
       host.appendChild(el);
       layers[it.id] = el;
