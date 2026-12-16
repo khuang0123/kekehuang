@@ -241,24 +241,19 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   color: #16141b;
   text-decoration: none;
   outline: none;
-  background: rgba(255, 255, 255, 0.4);
-  -webkit-backdrop-filter: blur(3px) saturate(125%);
-  backdrop-filter: blur(3px) saturate(125%);
-  transition: background 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+  /* Clear glass, as on the first page: the pattern shows at full colour */
+  background: transparent;
+  transition: background 0.5s var(--ease);
 }
 .sector-tl { left: 0; top: 0; }
 .sector-tr { right: 0; top: 0; }
 .sector-bl { left: 0; bottom: 0; }
 .sector-br { right: 0; bottom: 0; }
 
-/* Hovered sector: the glass clears so the light and colour pour through */
+/* Hovered sector takes a faint tint of its colour; the others mist over slightly */
 .sector.is-active,
-.sector:focus-visible {
-  background: color-mix(in srgb, var(--c) 8%, rgba(255, 255, 255, 0.04));
-  -webkit-backdrop-filter: blur(0) saturate(140%);
-  backdrop-filter: blur(0) saturate(140%);
-}
-.pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.62); }
+.sector:focus-visible { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
 
 /* Label printed on the glass, centred on the quarter-disc (its centroid sits
    4/(3π) ≈ 42.4% of the radius out from the middle of the lens). */
@@ -285,11 +280,16 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   left: 50%;
   top: 50%;
   z-index: -1;
-  width: calc(100% + 18cqw);
-  height: calc(100% + 16cqw);
+  width: calc(100% + 20cqw);
+  height: calc(100% + 18cqw);
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.82) 50%, rgba(255, 255, 255, 0) 100%);
+  /* identical to the frosted pool behind the name on the first page */
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.88) 55%, rgba(255, 255, 255, 0) 100%);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 62%, transparent 100%);
 }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
@@ -301,7 +301,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   line-height: 1.08;
   letter-spacing: -0.01em;
   color: #0d0c10;
-  text-shadow: 0 0 1px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.95);
+  text-shadow: 0 0 1px rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 255, 255, 0.95);
 }
 .pane.has-active .sector:not(.is-active) .sector-label { opacity: 0.5; }
 
