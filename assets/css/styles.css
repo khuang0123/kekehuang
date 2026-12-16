@@ -83,7 +83,8 @@ em { font-style: italic; }
    Landing
    ========================================================================== */
 
-body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
+body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; background: #ffffff; }
+html:has(body.landing) { background: #ffffff; }
 
 .landing-main {
   position: relative;
@@ -106,15 +107,21 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
   letter-spacing: -0.035em;
   transition: opacity 0.4s var(--ease);
 }
-.landing-tagline {
-  margin-top: 0.55rem;
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  font-size: clamp(1rem, 1.6vw, 1.15rem);
+.landing-li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+  margin-top: 0.7rem;
+  font: 500 0.78rem/1 var(--sans);
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  text-decoration: none;
   color: var(--muted);
-  transition: opacity 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+  padding-bottom: 0.2rem;
+  transition: color 0.6s var(--ease), border-color 0.3s, opacity 0.4s var(--ease);
 }
+.landing-li:hover, .landing-li:focus-visible { color: var(--text); border-color: currentColor; }
 
 .stage {
   --ar: 1.25;
@@ -154,16 +161,13 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .ring .hit { fill: none; stroke: transparent; pointer-events: stroke; }
 
 .top-line { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-dasharray: 1 9; stroke-linecap: round; }
-.li-text {
-  font-family: var(--sans);
-  font-weight: 500;
-  letter-spacing: 0.3em;
-  fill: rgba(246, 243, 251, 0.72);
-  transition: fill 0.3s;
+.tag-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  letter-spacing: 0.01em;
+  fill: rgba(246, 243, 251, 0.78);
 }
-.li-link:hover .li-text,
-.li-link:focus-visible .li-text { fill: #fff; }
-.li-link:focus-visible .li-text { text-decoration: underline; }
 
 /* The glass pane over the kaleidoscope: four even sectors */
 .pane {
@@ -181,8 +185,8 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
   text-decoration: none;
   outline: none;
   background: rgba(10, 9, 15, 0.52);
-  -webkit-backdrop-filter: blur(2px) saturate(115%);
-  backdrop-filter: blur(2px) saturate(115%);
+  -webkit-backdrop-filter: blur(2px) saturate(140%);
+  backdrop-filter: blur(2px) saturate(140%);
   transition: background 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
 }
 .sector-tl { left: 0; top: 0; }
@@ -324,25 +328,27 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .atelier-link:hover .atelier-arrow { transform: translateX(4px); }
 
 /* Hovering a light colour (butter) flips the landing text to dark */
-.landing-name, .landing-tagline, .caption, .cap-title { transition: color 0.6s var(--ease), opacity 0.4s var(--ease); }
-.li-text, .top-line { transition: fill 0.6s var(--ease), stroke 0.6s var(--ease); }
-body.landing.tone-light .landing-name { color: #34281a; }
-body.landing.tone-light .landing-tagline,
-body.landing.tone-light .caption { color: rgba(52, 40, 22, 0.75); }
-body.landing.tone-light .cap-title { color: #34281a; }
-body.landing.tone-light .cap-sep { color: rgba(52, 40, 22, 0.45); }
-body.landing.tone-light .li-text { fill: rgba(52, 40, 22, 0.8); }
-body.landing.tone-light .top-line { stroke: rgba(52, 40, 22, 0.35); }
-body.landing.tone-light .atelier-link { color: #34281a; border-color: rgba(52, 40, 22, 0.3); background: rgba(255, 255, 255, 0.3); }
-body.landing.tone-light .atelier-kicker,
-body.landing.tone-light .atelier-arrow { color: rgba(52, 40, 22, 0.7); }
+.landing-name, .caption, .cap-title { transition: color 0.6s var(--ease), opacity 0.4s var(--ease); }
+.tag-text, .top-line { transition: fill 0.6s var(--ease), stroke 0.6s var(--ease); }
+body.landing.tone-light .landing-name { color: #16141b; }
+body.landing.tone-light .landing-li,
+body.landing.tone-light .caption { color: rgba(22, 20, 27, 0.66); }
+body.landing.tone-light .landing-li:hover { color: #16141b; }
+body.landing.tone-light .cap-title { color: #16141b; }
+body.landing.tone-light .cap-sep { color: rgba(22, 20, 27, 0.4); }
+body.landing.tone-light .tag-text { fill: rgba(22, 20, 27, 0.72); }
+body.landing.tone-light .top-line { stroke: rgba(22, 20, 27, 0.3); }
+body.landing.tone-light .lens { box-shadow: 0 0 0 1px rgba(22, 20, 27, 0.18), 0 0 0 9px rgba(22, 20, 27, 0.04), 0 24px 70px -24px var(--glow); }
+body.landing.tone-light .atelier-link { color: #16141b; border-color: rgba(22, 20, 27, 0.25); background: rgba(255, 255, 255, 0.4); }
+body.landing.tone-light .atelier-link:hover { border-color: #16141b; }
+body.landing.tone-light .atelier-kicker { color: rgba(22, 20, 27, 0.6); }
 body.landing.tone-light .atelier-arrow,
-body.landing.tone-light .atelier-title em { color: #34281a; }
+body.landing.tone-light .atelier-title em { color: #16141b; }
 
 .noscript-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem; }
 
 body.is-leaving .landing-name,
-body.is-leaving .landing-tagline,
+body.is-leaving .landing-li,
 body.is-leaving .ring,
 body.is-leaving .pane,
 body.is-leaving .caption,

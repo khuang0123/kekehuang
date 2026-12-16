@@ -20,17 +20,22 @@
   var atelier = document.getElementById("atelier-link");
   var canHover = window.matchMedia("(hover: hover)").matches;
 
+  var liLink = document.getElementById("landing-li");
+  liLink.href = PROFILE.linkedin;
+  liLink.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
+
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
     // Very dark colours (maroon) are lifted a little so they still glow in the lens.
-    palette: FACETS.map(function (f) { return Site.glow(f.color); }),
+    // Lens colours: the facet colours, lifted if very dark and a touch more saturated.
+    palette: FACETS.map(function (f) { return Site.saturate(Site.glow(f.color), 1.45); }),
     segments: 16,
     count: 46,
     sizeScale: 0.85,
     sparkles: 8,
     background: "#0b0a10",
-    alpha: 0.55,
+    alpha: 0.62,
     static: true
   });
 
@@ -81,10 +86,10 @@
 
   function build() {
     var narrow = window.innerWidth < 640;
-    var g = narrow ? { r: 330, top: 27 } : { r: 330, top: 19 };
+    var g = narrow ? { r: 330, top: 36 } : { r: 330, top: 28 };
 
     var rLine = g.r + 12;
-    var rTop = g.r + 26; // LinkedIn baseline (text sits outside it)
+    var rTop = g.r + 24; // tagline baseline (text sits outside it)
     var reach = rTop + g.top + 14;
 
     var vbLeft = C - reach;
@@ -105,14 +110,10 @@
     el("path", { class: "top-line", d: arc(rLine, 0, 359.9, 1) }, svg);
     el("path", { id: "tp-top", d: arc(rTop, 196, 344, 1), fill: "none" }, defs);
 
-    var li = el("a", { href: PROFILE.linkedin, target: "_blank", rel: "noopener", class: "li-link",
-      "aria-label": "LinkedIn profile (opens in a new tab)" }, svg);
-    li.setAttributeNS(XLINK, "xlink:href", PROFILE.linkedin);
-    el("path", { class: "hit", d: arc(rTop + g.top * 0.4, 228, 312, 1), "stroke-width": g.top * 2.4 }, li);
-    var liText = el("text", { class: "li-text", "font-size": g.top }, li);
-    var tp = el("textPath", { href: "#tp-top", startOffset: "50%", "text-anchor": "middle" }, liText);
+    var tag = el("text", { class: "tag-text", "font-size": g.top, "aria-hidden": "true" }, svg);
+    var tp = el("textPath", { href: "#tp-top", startOffset: "50%", "text-anchor": "middle" }, tag);
     tp.setAttributeNS(XLINK, "xlink:href", "#tp-top");
-    tp.textContent = PROFILE.linkedinLabel.toUpperCase() + "  ↗";
+    tp.textContent = PROFILE.tagline;
   }
 
   /* ---------- interaction ---------- */
@@ -135,9 +136,10 @@
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
-    document.body.classList.toggle("tone-light",
-      (isFacet && Site.isLight(FACETS[i].color)) || (i === "fashion" && Site.isLight(ATELIER.color)));
-    lens.style.setProperty("--glow", isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "rgba(255,255,255,0.08)");
+    // Dark text on light backgrounds (the default white page, butter); white text on dark ones.
+    var bg = isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "#ffffff";
+    document.body.classList.toggle("tone-light", Site.isLight(bg));
+    lens.style.setProperty("--glow", isFacet ? Site.glow(FACETS[i].color) : "rgba(0,0,0,0.18)");
     caption.innerHTML = captionFor(i);
   }
 

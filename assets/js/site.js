@@ -37,6 +37,22 @@
     return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
   }
   function isLight(hex) { return luminance(hex) > 0.45; }
+  /** Scale a colour's HSL saturation by `f` (capped at 100%). */
+  function saturate(hex, f) {
+    var h = hex.replace("#", "");
+    var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min, hue = 0, sat = 0;
+    if (d) {
+      sat = d / (1 - Math.abs(2 * l - 1));
+      hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      hue *= 60; if (hue < 0) hue += 360;
+    }
+    sat = Math.min(1, sat * f);
+    var c = (1 - Math.abs(2 * l - 1)) * sat, x = c * (1 - Math.abs(((hue / 60) % 2) - 1)), m = l - c / 2;
+    var rgb = hue < 60 ? [c, x, 0] : hue < 120 ? [x, c, 0] : hue < 180 ? [0, c, x] : hue < 240 ? [0, x, c] : hue < 300 ? [x, 0, c] : [c, 0, x];
+    return "#" + rgb.map(function (v) { return ("0" + Math.round((v + m) * 255).toString(16)).slice(-2); }).join("");
+  }
+
   /** Very dark colours (maroon, espresso) lifted so they stay visible on dark glass. */
   function glow(hex) { return luminance(hex) < 0.06 ? mix(hex, "#ffffff", 0.32) : hex; }
 
@@ -150,6 +166,7 @@
     luminance: luminance,
     isLight: isLight,
     glow: glow,
+    saturate: saturate,
     facetById: facetById,
     setAccent: setAccent,
     glass: glass,

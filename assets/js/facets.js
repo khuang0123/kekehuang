@@ -8,7 +8,8 @@ window.PROFILE = {
   name: "Keke Huang",
   email: "ikhuang6@outlook.com",
   linkedin: "https://www.linkedin.com/in/kekehuang",
-  linkedinLabel: "linkedin.com/in/kekehuang"
+  linkedinLabel: "linkedin.com/in/kekehuang",
+  tagline: "One career, seen through many facets."
 };
 
 window.FACETS = [
@@ -54,5 +55,5 @@ window.FACETS = [
 window.ATELIER = {
   id: "fashion",
   label: "Fashion Design",
-  color: "#ffffff"
+  color: "#0a0a0a"
 };
