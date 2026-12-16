@@ -283,7 +283,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 }
 .arc-name {
   font-family: var(--serif);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: 0.22em;
   fill: #0d0c10;
   transition: opacity 0.4s;

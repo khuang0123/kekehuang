@@ -119,9 +119,10 @@
       g.setAttribute("class", "arc-name");
       arcSvg.appendChild(g); // in the document first, so the text can be measured
       rows.forEach(function (text, row) {
-        // First rows share one band. Top: later rows step inward. Bottom (upright
-        // text hangs toward the centre): later rows step outward. Mirror images.
-        var r = q.top ? R1 - row * lh : R1 + cap + row * lh;
+        // The outermost row of every name shares one band: the first row on top,
+        // the last row on the bottom (upright text hangs toward the centre).
+        // Other rows step inward from it.
+        var r = q.top ? R1 - row * lh : R1 + cap - (rows.length - 1 - row) * lh;
         // letter-spacing leaves trailing space; nudge forward by half of it to stay centred
         var nudge = ((track / 2) / r) * (180 / Math.PI) * (q.top ? 1 : -1);
         var c = q.mid + nudge, a0 = c - 90, a1 = c + 90;
