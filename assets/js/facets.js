@@ -2,6 +2,7 @@
  * Site-wide registry: who you are + the facets of the kaleidoscope.
  * To take a placeholder facet live, fill in its file in /content and
  * flip its `status` here from "soon" to "live".
+ * `lens` sets which quarter of the landing-page lens the facet sits in.
  */
 window.PROFILE = {
   name: "Keke Huang",
@@ -13,7 +14,7 @@ window.PROFILE = {
 window.FACETS = [
   {
     id: "marketing",
-    num: "01",
+    lens: "tr", // position in the lens: tl, tr, bl, br
     label: "Product Marketing & Growth",
     short: "Marketing & Growth",
     tiny: "Marketing",
@@ -23,7 +24,7 @@ window.FACETS = [
   },
   {
     id: "finance",
-    num: "02",
+    lens: "br", // position in the lens: tl, tr, bl, br
     label: "Finance",
     short: "Finance",
     blurb: "Markets, valuation, deal research",
@@ -32,7 +33,7 @@ window.FACETS = [
   },
   {
     id: "consulting",
-    num: "03",
+    lens: "bl", // position in the lens: tl, tr, bl, br
     label: "Consulting",
     short: "Consulting",
     blurb: "Strategy, economics, client impact",
@@ -41,7 +42,7 @@ window.FACETS = [
   },
   {
     id: "data",
-    num: "04",
+    lens: "tl", // position in the lens: tl, tr, bl, br
     label: "Data",
     short: "Data",
     blurb: "Models, LLM workflows, analytics",

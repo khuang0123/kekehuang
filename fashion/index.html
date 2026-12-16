@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=7">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=8">
 </head>
 <body class="facet-page atelier" data-root="../">
   <header class="site-header" id="site-header"></header>
@@ -29,7 +29,7 @@
     </section>
 
     <section class="section">
-      <p class="section-label"><span>01</span>Collections</p>
+      <p class="section-label">Collections</p>
       <h2 class="section-title" data-reveal>Looks <em>coming soon</em></h2>
       <!-- Replace each placeholder <figure> with an <img> once photos are ready, e.g.
            <figure class="look"><img src="../assets/fashion/look-01.jpg" alt="..."><figcaption>...</figcaption></figure> -->
@@ -51,8 +51,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="../assets/js/facets.js?v=7"></script>
-  <script src="../assets/js/site.js?v=7"></script>
+  <script src="../assets/js/facets.js?v=8"></script>
+  <script src="../assets/js/site.js?v=8"></script>
   <script>
     (function () {
       Site.setAccent(ATELIER.color);
@@ -61,7 +61,7 @@
       Site.renderFooter();
       document.getElementById("atelier-explore").innerHTML = FACETS.map(function (f) {
         return '<a class="explore-card" href="../' + f.id + '/" style="--c:' + f.color + '">' +
-          '<span class="explore-num">' + f.num + '</span>' +
+          '<span class="explore-dot" aria-hidden="true"></span>' +
           '<span class="explore-title">' + Site.esc(f.label) + '</span>' +
           '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + '</span></a>';
       }).join("");

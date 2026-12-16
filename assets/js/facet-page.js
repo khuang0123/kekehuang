@@ -17,11 +17,11 @@
   var live = facet.status === "live" && data.experience;
 
   function eyebrow(text) {
-    return '<p class="eyebrow">Facet ' + esc(facet.num) + " · " + esc(text) + "</p>";
+    return '<p class="eyebrow">' + esc(text) + "</p>";
   }
 
-  function sectionLabel(num, text) {
-    return '<p class="section-label"><span>' + num + "</span>" + esc(text) + "</p>";
+  function sectionLabel(text) {
+    return '<p class="section-label">' + esc(text) + "</p>";
   }
 
   function contactButtons() {
@@ -51,7 +51,7 @@
     var cards = others.map(function (f) {
       return (
         '<a class="explore-card" href="' + ROOT + f.id + '/" style="--c:' + f.color + '">' +
-        '<span class="explore-num">' + esc(f.num) + "</span>" +
+        '<span class="explore-dot" aria-hidden="true"></span>' +
         '<span class="explore-title">' + esc(f.label) + "</span>" +
         '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + "</span>" +
         "</a>"
@@ -59,7 +59,7 @@
     }).join("");
     cards +=
       '<a class="explore-card explore-atelier" href="' + ROOT + 'fashion/" style="--c:' + ATELIER.color + '">' +
-      '<span class="explore-num">✦</span>' +
+      '<span class="explore-dot" aria-hidden="true"></span>' +
       '<span class="explore-title">Fashion Design</span>' +
       '<span class="explore-meta">The atelier →</span>' +
       "</a>";
@@ -89,19 +89,16 @@
         "</section>";
     }
 
-    var n = 1;
-    function num() { return ("0" + n++).slice(-2); }
 
     if (data.pillars && data.pillars.length) {
       html +=
         '<section class="section">' +
-        sectionLabel(num(), "Strengths") +
+        sectionLabel("Strengths") +
         '<h2 class="section-title" data-reveal>' + rich(data.pillarsTitle || "What I bring") + "</h2>" +
         '<div class="pillars">' +
         data.pillars.map(function (p, i) {
           return (
             '<article class="pillar" data-reveal style="--d:' + i * 60 + 'ms">' +
-            '<span class="pillar-num">' + ("0" + (i + 1)).slice(-2) + "</span>" +
             "<h3>" + esc(p.title) + "</h3>" +
             "<p>" + esc(p.text) + "</p>" +
             (p.proof ? '<p class="pillar-proof">' + esc(p.proof) + "</p>" : "") +
@@ -113,7 +110,7 @@
 
     html +=
       '<section class="section">' +
-      sectionLabel(num(), "Experience") +
+      sectionLabel("Experience") +
       '<h2 class="section-title" data-reveal>Where I\'ve <em>made an impact</em></h2>' +
       '<ol class="timeline">' +
       data.experience.map(function (job) {
@@ -140,7 +137,7 @@
     html +=
       '<section class="section split">' +
       '<div data-reveal>' +
-      sectionLabel(num(), "Education") +
+      sectionLabel("Education") +
       (data.education || []).map(function (e) {
         return (
           '<article class="edu">' +
@@ -153,7 +150,7 @@
       }).join("") +
       "</div>" +
       '<div data-reveal>' +
-      sectionLabel(num(), "Toolkit") +
+      sectionLabel("Toolkit") +
       (data.skills || []).map(function (s) {
         return (
           '<div class="skill-group"><h3>' + esc(s.group) + "</h3>" +

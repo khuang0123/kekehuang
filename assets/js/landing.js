@@ -35,24 +35,27 @@
   var sectors = [];
   var leaving = false;
 
-  /* ---------- the four sectors (reading order: TL, TR, BL, BR) ---------- */
+  /* ---------- the four sectors (position set by each facet's `lens`) ---------- */
 
-  var POS = ["tl", "tr", "bl", "br"];
-  FACETS.forEach(function (f, i) {
+  var ORDER = { tl: 0, tr: 1, bl: 2, br: 3 };
+  var byPos = FACETS.map(function (f, i) { return i; })
+    .sort(function (a, b) { return ORDER[FACETS[a].lens] - ORDER[FACETS[b].lens]; });
+  byPos.forEach(function (i) {
+    var f = FACETS[i];
     var a = document.createElement("a");
-    a.className = "sector sector-" + POS[i];
+    a.className = "sector sector-" + f.lens;
     a.href = f.id + "/";
     a.style.setProperty("--c", f.color);
     a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
     a.innerHTML =
       '<span class="sector-label">' +
-      '<span class="sector-num">' + Site.esc(f.num) + "</span>" +
+      '<span class="sector-dot" aria-hidden="true"></span>' +
       '<span class="sector-name">' + Site.esc(f.short) + "</span>" +
       (f.status === "live" ? "" : '<span class="sector-soon">Coming soon</span>') +
       "</span>";
     bind(a, i);
     pane.appendChild(a);
-    sectors.push(a);
+    sectors[i] = a;
   });
 
   /* ---------- the ring: LinkedIn on the top contour ---------- */
@@ -116,7 +119,7 @@
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
-      '<span class="cap-num" style="color:' + f.color + '">' + f.num + "</span>" +
+      '<span class="cap-dot" style="background:' + f.color + '"></span>' +
       '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
       '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
     );
@@ -170,7 +173,8 @@
   document.addEventListener("keydown", function (e) {
     if (e.metaKey || e.ctrlKey || e.altKey) return;
     var n = parseInt(e.key, 10);
-    if (n >= 1 && n <= FACETS.length) go(FACETS[n - 1].id + "/", n - 1);
+    // 1–4 follow the lens in reading order: top-left, top-right, bottom-left, bottom-right.
+    if (n >= 1 && n <= byPos.length) go(FACETS[byPos[n - 1]].id + "/", byPos[n - 1]);
   });
 
   var resizeTimer;
