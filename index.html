@@ -7,72 +7,70 @@
   <meta name="description" content="Keke Huang: one career, many facets. Explore experience in product marketing and growth, finance, consulting, and data.">
   <meta property="og:title" content="Keke Huang | One career, many facets">
   <meta property="og:description" content="Explore experience in product marketing and growth, finance, consulting, and data.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=16">
+  <link rel="stylesheet" href="assets/css/styles.css?v=17">
 </head>
-<body class="landing tone-light" data-root="./">
-  <!-- Name + LinkedIn pinned to the top once the telescope scrolls away -->
-  <header class="topbar" id="topbar" aria-hidden="true">
-    <a class="topbar-name" href="#top" tabindex="-1">Keke Huang</a>
-    <a class="topbar-li" id="topbar-li" href="https://www.linkedin.com/in/kekehuang" target="_blank" rel="noopener" tabindex="-1">linkedin.com/in/kekehuang <span aria-hidden="true">↗</span></a>
-  </header>
+<body class="landing" data-root="./">
+  <!-- The viewer never moves: scrolling only changes what is inside the lens. -->
+  <div class="viewer" id="viewer">
+    <header class="topbar scene-2" id="topbar">
+      <a class="topbar-name" href="#top">Keke Huang</a>
+      <a class="topbar-li" id="topbar-li" href="https://www.linkedin.com/in/kekehuang" target="_blank" rel="noopener">linkedin.com/in/kekehuang <span aria-hidden="true">↗</span></a>
+    </header>
 
-  <main class="landing-main">
-    <!-- 1. The telescope: a circle of sky with everything about me in it -->
-    <section class="scope-section" id="top">
-      <div class="scope" id="scope">
-        <div class="scope-sky" id="scope-sky" aria-hidden="true"></div>
-        <div class="scope-content" id="scope-content">
-          <h1 class="scope-name">Keke Huang</h1>
-          <a class="scope-li" id="scope-li" href="https://www.linkedin.com/in/kekehuang" target="_blank" rel="noopener">linkedin.com/in/kekehuang <span aria-hidden="true">↗</span></a>
-          <p class="scope-line scope-companies" id="scope-companies">The Brattle Group · Deloitte Consulting · J.P. Morgan · QYRO</p>
-          <p class="scope-line scope-schools" id="scope-schools">The University of Chicago · Vanderbilt University</p>
-          <a class="scope-cue" href="#facets">
-            <em>Scroll down to explore one career, seen through many facets</em>
-            <span class="scope-arrow" aria-hidden="true">↓</span>
-          </a>
-        </div>
-      </div>
-    </section>
+    <div class="lens" id="lens">
+      <canvas id="kaleido" aria-hidden="true"></canvas>
 
-    <!-- 2. The kaleidoscope lens: pick a facet -->
-    <section class="facets-section" id="facets">
-      <div class="stage" id="stage">
-        <div class="lens" id="lens">
-          <canvas id="kaleido" aria-hidden="true"></canvas>
-          <nav class="pane" id="pane" aria-label="Choose a career facet"></nav>
-          <span class="lens-jewel" aria-hidden="true"></span>
-        </div>
-        <svg class="ring" id="ring" role="img" aria-label="One career, seen through many facets."></svg>
+      <!-- Scene 1: who I am -->
+      <div class="intro" id="intro">
+        <h1 class="intro-name">Keke Huang</h1>
+        <a class="intro-li" id="intro-li" href="https://www.linkedin.com/in/kekehuang" target="_blank" rel="noopener">linkedin.com/in/kekehuang <span aria-hidden="true">↗</span></a>
+        <p class="intro-line intro-companies" id="intro-companies">The Brattle Group · Deloitte Consulting · J.P. Morgan · QYRO</p>
+        <p class="intro-line intro-schools" id="intro-schools">The University of Chicago · Vanderbilt University</p>
+        <a class="intro-cue" href="#facets">
+          <em>Scroll down to explore one career, seen through many facets</em>
+          <span class="intro-arrow" aria-hidden="true">↓</span>
+        </a>
       </div>
 
+      <!-- Scene 2: the four facets -->
+      <nav class="pane" id="pane" aria-label="Choose a career facet"></nav>
+    </div>
+
+    <div class="foot scene-2" id="foot">
       <p class="caption" id="caption" aria-live="polite"></p>
-
       <a class="atelier-link" href="fashion/" id="atelier-link">
         <span class="atelier-kicker">Off the clock</span>
         <span class="atelier-title">Step into the atelier: <em>fashion design</em></span>
         <span class="atelier-arrow" aria-hidden="true">→</span>
       </a>
-    </section>
+    </div>
+  </div>
 
-    <noscript>
-      <nav class="noscript-links">
-        <a href="marketing/">Product Marketing &amp; Growth</a>
-        <a href="finance/">Finance</a>
-        <a href="consulting/">Consulting</a>
-        <a href="data/">Data</a>
-        <a href="https://www.linkedin.com/in/kekehuang">LinkedIn</a>
-      </nav>
-    </noscript>
+  <!-- Two scroll stops that drive the lens -->
+  <main class="scroll-track" aria-hidden="true">
+    <div class="scroll-stop" id="top"></div>
+    <div class="scroll-stop" id="facets"></div>
   </main>
 
-  <script src="assets/js/facets.js?v=16"></script>
-  <script src="assets/js/kaleidoscope.js?v=16"></script>
-  <script src="assets/js/site.js?v=16"></script>
-  <script src="assets/js/landing.js?v=16"></script>
+  <noscript>
+    <nav class="noscript-links">
+      <a href="marketing/">Product Marketing &amp; Growth</a>
+      <a href="finance/">Finance</a>
+      <a href="consulting/">Consulting</a>
+      <a href="data/">Data</a>
+      <a href="fashion/">Fashion Design</a>
+      <a href="https://www.linkedin.com/in/kekehuang">LinkedIn</a>
+    </nav>
+  </noscript>
+
+  <script src="assets/js/facets.js?v=17"></script>
+  <script src="assets/js/kaleidoscope.js?v=17"></script>
+  <script src="assets/js/site.js?v=17"></script>
+  <script src="assets/js/landing.js?v=17"></script>
 </body>
 </html>

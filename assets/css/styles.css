@@ -81,158 +81,280 @@ em { font-style: italic; }
 
 
 /* ==========================================================================
-   Landing
+   Landing: one fixed kaleidoscope, held up to a bright light in a dark room.
+   Scrolling turns the tube and changes what you see through it:
+   scene 1 = who I am, scene 2 = the four facets.
    ========================================================================== */
 
-body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; background: #ffffff; }
-html:has(body.landing) { background: #ffffff; }
+body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; background: #000; }
+html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
 
-.landing-main {
-  position: relative;
+/* The page scrolls past two invisible "stops"; the viewer itself never moves. */
+.scroll-track { position: relative; z-index: 0; }
+.scroll-stop { height: 100vh; height: 100svh; scroll-snap-align: start; }
+
+.viewer {
+  position: fixed;
+  inset: 0;
   z-index: 1;
+  display: grid;
+  grid-template-rows: var(--top, 92px) 1fr var(--foot, 150px);
+  justify-items: center;
+  align-items: center;
+  pointer-events: none;
   text-align: center;
 }
+.viewer > * { pointer-events: auto; }
 
-/* ---------- 1. The telescope ---------- */
+/* ---------- The lens ---------- */
 
-.scope-section {
-  min-height: 100vh;
-  min-height: 100svh;
-  display: grid;
-  place-items: center;
-  padding: 3vh 0;
-}
-.scope {
-  --d: min(94vw, 92vh);
-  --d: min(94vw, 92svh);
+.lens {
+  --D: min(92vw, calc(100vh - var(--top, 92px) - var(--foot, 150px) - 16px));
+  --D: min(92vw, calc(100svh - var(--top, 92px) - var(--foot, 150px) - 16px));
+  grid-row: 2;
   position: relative;
-  width: var(--d);
-  height: var(--d);
+  width: var(--D);
+  height: var(--D);
   border-radius: 50%;
   overflow: hidden;
   isolation: isolate;
   container-type: size;
-  background: #0a1430;
-  will-change: opacity;
-  /* the eyepiece: a soft dark rim that blurs out into the white page */
-  box-shadow:
-    0 0 calc(var(--d) * 0.025) calc(var(--d) * 0.006) rgba(4, 7, 16, 0.7),
-    0 0 calc(var(--d) * 0.08) calc(var(--d) * 0.01) rgba(4, 7, 16, 0.14);
+  background: #000;
 }
-.scope-sky {
-  position: absolute;
-  inset: -8%;
-  background: url("../img/sky.webp") center / cover no-repeat;
-  scale: var(--zoom, 1);
-  animation: sky-drift 70s ease-in-out infinite alternate;
-  will-change: scale, translate;
-}
-@keyframes sky-drift {
-  from { translate: -2.5% -1.5%; }
-  to   { translate: 2.5% 1.5%; }
-}
-/* Dark, blurry inner edge: looking down a tube into the sky */
-.scope::after {
+.lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: circle(calc(50% - 2px)); }
+/* Looking down the tube: all the shadow is inside the circle, none outside */
+.lens::after {
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 1;
+  z-index: 5;
   border-radius: 50%;
   pointer-events: none;
   background: radial-gradient(circle closest-side,
-    transparent 66%,
-    rgba(8, 14, 34, 0.14) 76%,
-    rgba(6, 10, 26, 0.45) 86%,
-    rgba(4, 7, 18, 0.82) 94%,
-    #03050c 100%);
+    transparent 64%,
+    rgba(0, 0, 0, 0.12) 76%,
+    rgba(0, 0, 0, 0.42) 88%,
+    rgba(0, 0, 0, 0.85) 97%,
+    #000 100%);
+  box-shadow: inset 0 0 0 2px #000, inset 0 0 calc(var(--D) * 0.05) calc(var(--D) * 0.012) rgba(0, 0, 0, 0.6);
 }
-.scope-content {
+
+/* ---------- Scene 1: who I am, printed on frosted glass ---------- */
+
+.intro {
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   padding: 0 14cqw;
-  color: #fff;
-  text-shadow: 0 1px 2px rgba(10, 20, 45, 0.25), 0 2px 22px rgba(10, 22, 52, 0.45);
+  color: #16141b;
   will-change: opacity, transform;
 }
-.scope-name {
+.intro::before {
+  content: "";
+  position: absolute;
+  inset: 8%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle closest-side, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.7) 55%, rgba(255, 255, 255, 0) 100%);
+  -webkit-backdrop-filter: blur(5px);
+  backdrop-filter: blur(5px);
+  -webkit-mask-image: radial-gradient(circle closest-side, #000 60%, transparent 100%);
+  mask-image: radial-gradient(circle closest-side, #000 60%, transparent 100%);
+}
+.intro-name {
   font-family: var(--serif);
   font-weight: 350;
-  font-size: clamp(2.4rem, 12.5cqw, 7rem);
+  font-size: clamp(2.2rem, 12.5cqw, 7rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
 }
-.scope-li {
+.intro-li {
   display: inline-flex;
   align-items: center;
   gap: 0.35em;
-  margin-top: 2.2cqw;
-  font-size: clamp(0.62rem, 1.75cqw, 0.9rem);
+  margin-top: 2.4cqw;
+  font-size: clamp(0.6rem, 1.75cqw, 0.9rem);
   letter-spacing: 0.24em;
   text-transform: uppercase;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(22, 20, 27, 0.78);
   border-bottom: 1px solid transparent;
   padding-bottom: 0.2rem;
-  transition: border-color 0.3s;
+  transition: border-color 0.3s, color 0.3s;
 }
-.scope-li:hover, .scope-li:focus-visible { border-color: currentColor; outline: none; }
-.scope-line {
+.intro-li:hover, .intro-li:focus-visible { color: #16141b; border-color: currentColor; outline: none; }
+.intro-line {
   max-width: 70cqw;
-  font-size: clamp(0.8rem, 2.4cqw, 1.25rem);
+  font-size: clamp(0.78rem, 2.4cqw, 1.25rem);
   line-height: 1.4;
-  color: rgba(255, 255, 255, 0.96);
 }
-.scope-companies { margin-top: 6cqw; }
-.scope-schools { margin-top: 1.4cqw; color: rgba(255, 255, 255, 0.86); }
-.scope-line .item { white-space: nowrap; }
-/* Narrow screens: no dangling dots, just wrapped names with breathing room */
+.intro-companies { margin-top: 6cqw; }
+.intro-schools { margin-top: 1.4cqw; color: rgba(22, 20, 27, 0.72); }
+.intro-line .item { white-space: nowrap; }
+.intro-line .sep { padding: 0 0.15em; opacity: 0.45; }
 @media (max-width: 640px) {
-  .scope-line { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.9em; }
-  .scope-line .sep { display: none; }
+  .intro-line { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 0.9em; }
+  .intro-line .sep { display: none; }
 }
-.scope-line .sep { padding: 0 0.15em; opacity: 0.6; }
-.scope-cue {
+.intro-cue {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 1.4cqw;
   margin-top: 6cqw;
   max-width: 72cqw;
-  font-size: clamp(0.78rem, 2.1cqw, 1.1rem);
+  font-size: clamp(0.76rem, 2.1cqw, 1.1rem);
   line-height: 1.35;
-  color: rgba(255, 255, 255, 0.9);
+  color: rgba(22, 20, 27, 0.8);
   text-decoration: none;
 }
-.scope-arrow { font-size: 1.1em; animation: cue-bob 2.4s ease-in-out infinite; }
-@keyframes cue-bob { 0%, 100% { translate: 0 0; opacity: 0.6; } 50% { translate: 0 0.35em; opacity: 1; } }
+.intro-arrow { font-size: 1.1em; animation: cue-bob 2.4s ease-in-out infinite; }
+@keyframes cue-bob { 0%, 100% { translate: 0 0; opacity: 0.55; } 50% { translate: 0 0.35em; opacity: 1; } }
 
-/* ---------- Name + LinkedIn pinned to the top ---------- */
+/* ---------- Scene 2: the four facets on panes of frosted glass ---------- */
 
-.topbar {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 10;
+.pane {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  container-type: size;
+  will-change: opacity;
+}
+.sector {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  display: block;
+  color: #16141b;
+  text-decoration: none;
+  outline: none;
+  background: rgba(255, 255, 255, 0.4);
+  -webkit-backdrop-filter: blur(3px) saturate(125%);
+  backdrop-filter: blur(3px) saturate(125%);
+  transition: background 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+}
+.sector-tl { left: 0; top: 0; }
+.sector-tr { right: 0; top: 0; }
+.sector-bl { left: 0; bottom: 0; }
+.sector-br { right: 0; bottom: 0; }
+
+/* Hovered sector: the glass clears so the light and colour pour through */
+.sector.is-active,
+.sector:focus-visible {
+  background: color-mix(in srgb, var(--c) 8%, rgba(255, 255, 255, 0.04));
+  -webkit-backdrop-filter: blur(0) saturate(140%);
+  backdrop-filter: blur(0) saturate(140%);
+}
+.pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.62); }
+
+/* Label printed on the glass, centred in the visible quarter-disc */
+.sector-label {
+  position: absolute;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  padding: 1rem 1rem 0.85rem;
-  opacity: 0;
-  visibility: hidden;
+  gap: 0.45cqw;
+  width: 34cqw;
+  text-align: center;
+  transform: translate(-50%, -50%);
   pointer-events: none;
-  color: #fff;
-  transition: background-color 0.4s var(--ease), color 0.6s var(--ease);
+  transition: opacity 0.4s;
 }
-.topbar.is-shown { visibility: visible; pointer-events: auto; }
-/* while the telescope is still underneath, give the bar a frosted backing */
-.topbar.over-scope { background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.72) 45%, rgba(255, 255, 255, 0.3) 75%, rgba(255, 255, 255, 0)); padding-bottom: 2.6rem; }
+.sector-tl .sector-label { left: 56%; top: 56%; }
+.sector-tr .sector-label { left: 44%; top: 56%; }
+.sector-bl .sector-label { left: 56%; top: 44%; }
+.sector-br .sector-label { left: 44%; top: 44%; }
+
+.sector-dot {
+  width: clamp(6px, 1.5cqw, 9px);
+  height: clamp(6px, 1.5cqw, 9px);
+  margin-bottom: 0.5cqw;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 0 1px rgba(22, 20, 27, 0.35);
+}
+.sector-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(14px, 5.4cqw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.9), 0 0 14px rgba(255, 255, 255, 0.85);
+}
+.sector-soon {
+  margin-top: 0.6cqw;
+  font-size: clamp(8px, 1.75cqw, 11px);
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(22, 20, 27, 0.62);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+}
+.pane.has-active .sector:not(.is-active) .sector-label { opacity: 0.5; }
+
+/* Mirror seams dividing the four sectors (dark crease, soft shadow, thin catch-light) */
+.pane::before,
+.pane::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.pane::before {
+  left: 50%; top: 0; bottom: 0; width: 18px; transform: translateX(-50%);
+  background: linear-gradient(90deg,
+    transparent 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0.45) 43%,
+    rgba(6, 5, 9, 0.9) 47%, rgba(6, 5, 9, 0.9) 53%,
+    rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.2) 64%, transparent 100%);
+}
+.pane::after {
+  top: 50%; left: 0; right: 0; height: 18px; transform: translateY(-50%);
+  background: linear-gradient(180deg,
+    transparent 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0.45) 43%,
+    rgba(6, 5, 9, 0.9) 47%, rgba(6, 5, 9, 0.9) 53%,
+    rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.2) 64%, transparent 100%);
+}
+/* Each sector reads as its own mirror plate: shade pooling into the seams */
+.sector::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.sector-tl::before { box-shadow: inset -10px -10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 55%); }
+.sector-tr::before { box-shadow: inset 10px -10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(225deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.04) 70%); }
+.sector-bl::before { box-shadow: inset -10px 10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(45deg, rgba(0, 0, 0, 0.05), transparent 60%); }
+.sector-br::before { box-shadow: inset 10px 10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(315deg, rgba(255, 255, 255, 0.08), transparent 55%); }
+.lens-jewel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #06050a;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 6px 1px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+/* ---------- Around the lens (scene 2 only): name on top, caption + fashion below ---------- */
+
+.topbar {
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  color: #fff;
+  transition: color 0.6s var(--ease);
+}
 .topbar-name {
   font-family: var(--serif);
   font-weight: 350;
@@ -256,203 +378,17 @@ html:has(body.landing) { background: #ffffff; }
   transition: opacity 0.3s, border-color 0.3s;
 }
 .topbar-li:hover, .topbar-li:focus-visible { opacity: 1; border-color: currentColor; }
-body.landing.tone-light .topbar, .topbar.over-scope { color: #16141b; }
 
-/* ---------- 2. The kaleidoscope lens ---------- */
-
-.facets-section {
-  min-height: 100vh;
-  min-height: 100svh;
+.foot {
+  grid-row: 3;
+  align-self: start;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 6.2rem 0.75rem clamp(1.25rem, 3vh, 2rem);
+  padding: 0 0.75rem;
 }
-
-.stage {
-  --ar: 1.25;
-  position: relative;
-  width: min(96vw, calc((100vh - 270px) * var(--ar)), 900px);
-  width: min(96vw, calc((100svh - 270px) * var(--ar)), 900px);
-  min-width: min(96vw, 320px);
-  aspect-ratio: var(--ar);
-  margin-top: 0.4rem;
-}
-
-.lens {
-  --glow: rgba(255, 255, 255, 0.08);
-  position: absolute;
-  border-radius: 50%;
-  overflow: hidden;
-  background: var(--night);
-  box-shadow:
-    0 0 0 1.5px rgba(8, 7, 12, 0.9),
-    0 0 0 3px rgba(255, 255, 255, 0.16),
-    0 0 0 4.5px rgba(8, 7, 12, 0.55),
-    0 18px 50px -18px rgba(0, 0, 0, 0.55),
-    0 0 90px -10px var(--glow);
-  transition: box-shadow 0.7s var(--ease);
-}
-.lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.lens::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, transparent 62%, rgba(0, 0, 0, 0.4) 100%);
-  /* inner bevel: dark crease, thin catch-light, then shadow falling inward */
-  box-shadow:
-    inset 0 0 0 1.5px rgba(0, 0, 0, 0.85),
-    inset 0 0 0 2.5px rgba(255, 255, 255, 0.2),
-    inset 0 0 18px 3px rgba(0, 0, 0, 0.55);
-}
-
-.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.ring a { outline: none; cursor: pointer; pointer-events: auto; }
-.ring .hit { fill: none; stroke: transparent; pointer-events: stroke; }
-
-.top-line { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-dasharray: 1 9; stroke-linecap: round; }
-.tag-text {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 300;
-  letter-spacing: 0.01em;
-  fill: rgba(246, 243, 251, 0.78);
-}
-
-/* The glass pane over the kaleidoscope: four even sectors */
-.pane {
-  position: absolute;
-  inset: 0;
-  container-type: size;
-  transition: opacity 0.4s var(--ease);
-}
-.sector {
-  position: absolute;
-  width: 50%;
-  height: 50%;
-  display: block;
-  color: #fff;
-  text-decoration: none;
-  outline: none;
-  background: rgba(10, 9, 15, 0.52);
-  -webkit-backdrop-filter: blur(2px) saturate(140%);
-  backdrop-filter: blur(2px) saturate(140%);
-  transition: background 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
-}
-.sector-tl { left: 0; top: 0; }
-.sector-tr { right: 0; top: 0; }
-.sector-bl { left: 0; bottom: 0; }
-.sector-br { right: 0; bottom: 0; }
-
-/* Hovered sector: the glass clears and takes on the facet's tint */
-.sector.is-active,
-.sector:focus-visible {
-  background: color-mix(in srgb, var(--c) 12%, rgba(10, 9, 15, 0.22));
-  -webkit-backdrop-filter: blur(0) saturate(130%);
-  backdrop-filter: blur(0) saturate(130%);
-}
-.pane.has-active .sector:not(.is-active) { background: rgba(10, 9, 15, 0.68); }
-
-/* Label printed on the glass, centred in the visible quarter-disc */
-.sector-label {
-  position: absolute;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45cqw;
-  width: 34cqw;
-  text-align: center;
-  transform: translate(-50%, -50%);
-  pointer-events: none;
-  transition: transform 0.5s var(--ease), opacity 0.4s;
-}
-.sector-tl .sector-label { left: 56%; top: 56%; }
-.sector-tr .sector-label { left: 44%; top: 56%; }
-.sector-bl .sector-label { left: 56%; top: 44%; }
-.sector-br .sector-label { left: 44%; top: 44%; }
-
-.sector-dot {
-  width: clamp(6px, 1.5cqw, 9px);
-  height: clamp(6px, 1.5cqw, 9px);
-  margin-bottom: 0.5cqw;
-  border-radius: 50%;
-  background: var(--dot, var(--c));
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35), 0 0 12px var(--dot, var(--c));
-}
-.sector-name {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(14px, 5.4cqw, 34px);
-  line-height: 1.08;
-  letter-spacing: -0.01em;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 16px rgba(0, 0, 0, 0.6);
-}
-.sector-soon {
-  margin-top: 0.6cqw;
-  font: 500 clamp(8px, 1.75cqw, 11px)/1 var(--sans);
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.6);
-  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
-}
-.sector.is-active .sector-soon { color: rgba(255, 255, 255, 0.9); }
-.sector.is-active .sector-dot,
-.sector:focus-visible .sector-dot { background: #fff; }
-.pane.has-active .sector:not(.is-active) .sector-label { opacity: 0.55; }
-
-/* Mirror seams dividing the four sectors (dark crease, soft shadow, thin catch-light) */
-.pane::before,
-.pane::after {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  pointer-events: none;
-}
-.pane::before {
-  left: 50%; top: 0; bottom: 0; width: 18px; transform: translateX(-50%);
-  background: linear-gradient(90deg,
-    transparent 0%, rgba(0, 0, 0, 0.26) 28%, rgba(0, 0, 0, 0.62) 43%,
-    rgba(6, 5, 9, 0.95) 47%, rgba(6, 5, 9, 0.95) 53%,
-    rgba(255, 255, 255, 0.3) 56%, rgba(255, 255, 255, 0.06) 64%, transparent 100%);
-}
-.pane::after {
-  top: 50%; left: 0; right: 0; height: 18px; transform: translateY(-50%);
-  background: linear-gradient(180deg,
-    transparent 0%, rgba(0, 0, 0, 0.26) 28%, rgba(0, 0, 0, 0.62) 43%,
-    rgba(6, 5, 9, 0.95) 47%, rgba(6, 5, 9, 0.95) 53%,
-    rgba(255, 255, 255, 0.3) 56%, rgba(255, 255, 255, 0.06) 64%, transparent 100%);
-}
-/* Each sector reads as its own mirror plate: shade pooling into the seams,
-   and a slightly different angle of light on each. */
-.sector::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.sector-tl::before { box-shadow: inset -10px -10px 24px -10px rgba(0, 0, 0, 0.7); background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 55%); }
-.sector-tr::before { box-shadow: inset 10px -10px 24px -10px rgba(0, 0, 0, 0.7); background: linear-gradient(225deg, rgba(255, 255, 255, 0.02), rgba(0, 0, 0, 0.06) 70%); }
-.sector-bl::before { box-shadow: inset -10px 10px 24px -10px rgba(0, 0, 0, 0.7); background: linear-gradient(45deg, rgba(0, 0, 0, 0.08), transparent 60%); }
-.sector-br::before { box-shadow: inset 10px 10px 24px -10px rgba(0, 0, 0, 0.7); background: linear-gradient(315deg, rgba(255, 255, 255, 0.05), transparent 55%); }
-.lens-jewel {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  z-index: 2;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  width: 8px;
-  height: 8px;
-  background: #06050a;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.22), 0 0 8px 2px rgba(0, 0, 0, 0.6);
-  pointer-events: none;
-}
+.scene-2 { opacity: 0; visibility: hidden; }
+.scene-2.is-on { visibility: visible; }
 
 .caption {
   display: flex;
@@ -462,83 +398,53 @@ body.landing.tone-light .topbar, .topbar.over-scope { color: #16141b; }
   gap: 0.2rem 0.55rem;
   min-height: 3.2em;
   max-width: 40rem;
-  margin-top: 0.3rem;
+  margin-top: 0.5rem;
   padding: 0 1rem;
   font-size: 0.95rem;
   line-height: 1.4;
   color: var(--muted);
-  transition: opacity 0.4s var(--ease);
 }
 .cap-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .cap-title { font-family: var(--serif); font-size: 1.15rem; color: var(--text); }
 .cap-sep { color: var(--faint); }
-.cap-soon {
-  margin-left: 0.2rem;
-  padding: 0.22rem 0.55rem;
-  border-radius: 999px;
-  font-size: 0.66rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: var(--text);
-}
 
 .atelier-link {
   display: inline-flex;
   align-items: center;
   gap: 0.85rem;
-  margin-top: 0.6rem;
+  margin-top: 0.4rem;
   padding: 0.7rem 1.2rem 0.7rem 1.3rem;
   border-radius: 999px;
   text-decoration: none;
   color: var(--text);
   border: 1px solid rgba(255, 255, 255, 0.35);
   background: rgba(255, 255, 255, 0.04);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
-  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease), opacity 0.4s;
+  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease), color 0.6s var(--ease);
 }
 .atelier-link:hover, .atelier-link:focus-visible { border-color: #ffffff; background: rgba(255, 255, 255, 0.1); transform: translateY(-2px); }
-.atelier-kicker { font: 500 0.64rem/1 var(--sans); letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255, 255, 255, 0.7); }
+.atelier-kicker { font-size: 0.64rem; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; }
 .atelier-title { font-family: var(--serif); font-size: 1rem; }
-.atelier-title em { color: #ffffff; }
-.atelier-arrow { color: rgba(255, 255, 255, 0.8); transition: transform 0.4s var(--ease); }
+.atelier-arrow { opacity: 0.8; transition: transform 0.4s var(--ease); }
 .atelier-link:hover .atelier-arrow { transform: translateX(4px); }
 
-/* Hovering a light colour (butter) flips the landing text to dark */
-.caption, .cap-title { transition: color 0.6s var(--ease), opacity 0.4s var(--ease); }
-.tag-text, .top-line { transition: fill 0.6s var(--ease), stroke 0.6s var(--ease); }
+/* Hovering a light colour (butter) flips the text around the lens to dark */
+.caption, .cap-title { transition: color 0.6s var(--ease); }
+body.landing.tone-light .topbar { color: #16141b; }
 body.landing.tone-light .caption { color: rgba(22, 20, 27, 0.66); }
 body.landing.tone-light .cap-title { color: #16141b; }
 body.landing.tone-light .cap-sep { color: rgba(22, 20, 27, 0.4); }
-body.landing.tone-light .tag-text { fill: rgba(22, 20, 27, 0.72); }
-body.landing.tone-light .top-line { stroke: rgba(22, 20, 27, 0.3); }
-body.landing.tone-light .lens {
-  box-shadow:
-    0 0 0 1.5px rgba(8, 7, 12, 0.9),
-    0 0 0 3px rgba(255, 255, 255, 0.7),
-    0 0 0 4.5px rgba(8, 7, 12, 0.35),
-    0 22px 60px -22px rgba(0, 0, 0, 0.45),
-    0 24px 70px -24px var(--glow);
-}
-body.landing.tone-light .atelier-link { color: #16141b; border-color: rgba(22, 20, 27, 0.25); background: rgba(255, 255, 255, 0.4); }
+body.landing.tone-light .cap-dot { box-shadow: 0 0 0 1px rgba(22, 20, 27, 0.3); }
+body.landing.tone-light .atelier-link { color: #16141b; border-color: rgba(22, 20, 27, 0.25); background: rgba(255, 255, 255, 0.3); }
 body.landing.tone-light .atelier-link:hover { border-color: #16141b; }
-body.landing.tone-light .atelier-kicker { color: rgba(22, 20, 27, 0.6); }
-body.landing.tone-light .atelier-arrow,
-body.landing.tone-light .atelier-title em { color: #16141b; }
 
-.noscript-links { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; margin-top: 1rem; }
+.noscript-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: 1rem; }
+.noscript-links a { color: #fff; }
 
-body.is-leaving .topbar,
-body.is-leaving .ring,
-body.is-leaving .pane,
-body.is-leaving .caption,
-body.is-leaving .atelier-link { opacity: 0; transition: opacity 0.4s var(--ease); }
+body.is-leaving .scene-2,
+body.is-leaving .pane { opacity: 0 !important; transition: opacity 0.4s var(--ease); }
 
 @media (max-width: 640px) {
-  .landing-main { justify-content: flex-start; padding-top: 3rem; }
-  .stage { margin-top: 1rem; }
+  .viewer { --top: 84px; --foot: 170px; }
   .atelier-link { flex-wrap: wrap; justify-content: center; border-radius: 22px; gap: 0.35rem 0.7rem; }
 }
 

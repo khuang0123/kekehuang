@@ -5,6 +5,8 @@
  * rotated and mirrored around the centre to build the full pattern.
  * Each shape belongs to one palette colour; setFocus(i) makes the shapes of
  * colour i swell while the others dim (used to preview a facet on hover).
+ * `light: true` backlights the glass with white light (coloured pieces filter
+ * the light, like a kaleidoscope pointed at a lamp); setTurn(v) turns the tube.
  */
 (function (global) {
   "use strict";
@@ -33,7 +35,8 @@
         maxDpr: 1.75,
         sizeScale: 1,
         pointer: true,
-        static: false // freeze the pattern; only hover colour changes animate
+        static: false, // freeze the pattern; only hover colour changes animate
+        light: false // white light behind the glass instead of a dark field
       },
       options || {}
     );
@@ -50,6 +53,8 @@
     this.zoom = 1;
     this.px = 0; this.py = 0; this.tpx = 0; this.tpy = 0;
     this.visible = true;
+    this.t0 = this.t;
+    this.rot0 = this.rot;
 
     this.shapes = [];
     for (var i = 0; i < this.o.count; i++) this.shapes.push(this._makeShape(i % this.o.palette.length));
@@ -122,6 +127,14 @@
       }
       this.render(0);
     }
+  };
+
+  /** Turn the tube: v is any number (e.g. scroll progress); the pattern follows it. */
+  Kaleidoscope.prototype.setTurn = function (v) {
+    this.rot = this.rot0 + v * 1.1;
+    this.t = this.t0 + v * 9;
+    this._dirty = true;
+    if (reduceMotion) this.render(0);
   };
 
   /** Spin up and zoom in; resolves when the flourish is done. */
@@ -203,7 +216,8 @@
     sctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
     sctx.globalCompositeOperation = "source-over";
     sctx.clearRect(0, 0, this.src.width, this.src.height);
-    sctx.globalCompositeOperation = "lighter";
+    // Dark field: colours add up like light. Backlit: they filter it like tinted glass.
+    sctx.globalCompositeOperation = o.light ? "multiply" : "lighter";
 
     var k = Math.min(1, dt * 4);
     for (var i = 0; i < this.shapes.length; i++) {
@@ -221,6 +235,7 @@
       var x = r * Math.cos(a), y = r * Math.sin(a);
       var size = s.size * R * (1 + 0.5 * boost) * (0.88 + 0.12 * Math.sin(t * 0.7 + s.phase));
 
+      if (s.color < 0 && o.light) continue; // no sparkles against white light
       var color = s.color < 0 ? "#ffffff" : o.palette[s.color];
       sctx.fillStyle = color;
       sctx.strokeStyle = color;
@@ -234,7 +249,16 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-    if (o.background) {
+    if (o.light) {
+      // A bright lamp behind the glass: white hot in the middle, softly warmer outward.
+      var cx = this.canvas.width / 2, cy = this.canvas.height / 2;
+      var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(cx, cy));
+      g.addColorStop(0, "#ffffff");
+      g.addColorStop(0.55, "#fffdf8");
+      g.addColorStop(1, "#f1ebdf");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    } else if (o.background) {
       ctx.fillStyle = o.background;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     } else {
@@ -258,6 +282,7 @@
       ctx.arc(0, 0, R, -eps, theta + eps);
       ctx.closePath();
       ctx.clip();
+      if (o.light) ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(this.src, 0, 0, sw, sh);
       ctx.restore();
     }

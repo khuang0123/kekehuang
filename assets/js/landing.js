@@ -1,37 +1,26 @@
 /*
- * Landing page, in two scenes:
- * 1. A telescope: a circle of sky holding my name, LinkedIn, companies and
- *    schools. Scrolling lifts it away (zooming slightly into the sky) and
- *    pins my name + LinkedIn to the top of the page.
- * 2. A kaleidoscope lens covered by a pane of dimmed glass split into four
- *    even sectors, one per career facet, with the tagline on its top edge.
+ * Landing page: one kaleidoscope, fixed in the middle of a dark page and
+ * held up to a bright light. The lens never moves; scrolling turns the tube
+ * and changes what is inside it:
+ *   scene 1  my name, LinkedIn, companies and schools
+ *   scene 2  four sectors of frosted glass, one per career facet, with my
+ *            name pinned above the lens and the fashion link below it.
  * Hovering a sector clears its glass, tints the kaleidoscope, and turns the
- * page background into a glassy version of that facet's colour.
+ * page background into that facet's colour.
  */
 (function () {
   "use strict";
 
-  var NS = "http://www.w3.org/2000/svg";
-  var XLINK = "http://www.w3.org/1999/xlink";
-  var C = 500; // centre of the 1000-unit-wide drawing
-
-  var stage = document.getElementById("stage");
-  var svg = document.getElementById("ring");
-  var lens = document.getElementById("lens");
+  var intro = document.getElementById("intro");
   var pane = document.getElementById("pane");
   var caption = document.getElementById("caption");
   var atelier = document.getElementById("atelier-link");
+  var scene2 = [document.getElementById("topbar"), document.getElementById("foot")];
   var canHover = window.matchMedia("(hover: hover)").matches;
 
-  /* ---------- scene 1: the telescope ---------- */
+  /* ---------- scene 1 content (from PROFILE) ---------- */
 
-  var topbar = document.getElementById("topbar");
-  var scope = document.getElementById("scope");
-  var scopeSky = document.getElementById("scope-sky");
-  var scopeContent = document.getElementById("scope-content");
-  var scopeName = scopeContent.querySelector(".scope-name");
-
-  ["scope-li", "topbar-li"].forEach(function (id) {
+  ["intro-li", "topbar-li"].forEach(function (id) {
     var a = document.getElementById(id);
     a.href = PROFILE.linkedin;
     a.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
@@ -43,60 +32,33 @@
     return list.slice().sort(function (a, b) { return key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : 0; });
   }
   function line(id, list) {
-    document.getElementById(id).innerHTML = az(list).map(function (x) { return '<span class="item">' + Site.esc(x) + "</span>"; }).join(' <span class="sep" aria-hidden="true">·</span> ');
+    document.getElementById(id).innerHTML = az(list)
+      .map(function (x) { return '<span class="item">' + Site.esc(x) + "</span>"; })
+      .join(' <span class="sep" aria-hidden="true">·</span> ');
   }
-  line("scope-companies", PROFILE.companies);
-  line("scope-schools", PROFILE.schools);
+  line("intro-companies", PROFILE.companies);
+  line("intro-schools", PROFILE.schools);
 
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var ticking = false;
-  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
-
-  function onScroll() {
-    ticking = false;
-    var barH = topbar.offsetHeight;
-    var r = scope.getBoundingClientRect();
-    // 0 while the telescope is centred, 1 once it has left the screen
-    var p = clamp01(window.scrollY / Math.max(1, r.bottom + window.scrollY));
-    if (!reduce) scopeSky.style.setProperty("--zoom", (1 + p * 0.35).toFixed(4));
-    // ...and the telescope fades as it rises, leaving a clean white page.
-    var fade = clamp01((p - 0.15) / 0.6);
-    scope.style.opacity = (1 - fade * fade * (3 - 2 * fade)).toFixed(3);
-    // The name inside the telescope hands over to the pinned bar as it reaches the top.
-    var nameTop = scopeName.getBoundingClientRect().top;
-    var t = clamp01((barH + 40 - nameTop) / 90);
-    scopeContent.style.opacity = (1 - t).toFixed(3);
-    topbar.style.opacity = t.toFixed(3);
-    var shown = t > 0.02;
-    topbar.classList.toggle("is-shown", shown);
-    topbar.setAttribute("aria-hidden", shown ? "false" : "true");
-    topbar.querySelectorAll("a").forEach(function (a) { a.tabIndex = shown ? 0 : -1; });
-    topbar.classList.toggle("over-scope", r.bottom > barH);
-  }
-  window.addEventListener("scroll", function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
-  }, { passive: true });
+  /* ---------- the kaleidoscope, backlit ---------- */
 
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
-    // Very dark colours (maroon) are lifted a little so they still glow in the lens.
-    // Lens colours: the facet colours, lifted if very dark and a touch more saturated.
-    palette: FACETS.map(function (f) { return Site.saturate(Site.glow(f.color), 1.45); }),
+    palette: FACETS.map(function (f) { return Site.lensTone(f.color); }),
     segments: 16,
-    count: 46,
-    sizeScale: 0.85,
-    sparkles: 8,
-    background: "#0b0a10",
-    alpha: 0.62,
-    static: true
+    count: 52,
+    sizeScale: 0.9,
+    sparkles: 0,
+    alpha: 0.58,
+    light: true,
+    static: true,
+    pointer: false
   });
+
+  /* ---------- scene 2: the four sectors (position set by each facet's `lens`) ---------- */
 
   var sectors = [];
   var leaving = false;
-
-  /* ---------- the four sectors (position set by each facet's `lens`) ---------- */
-
   var ORDER = { tl: 0, tr: 1, bl: 2, br: 3 };
   var byPos = FACETS.map(function (f, i) { return i; })
     .sort(function (a, b) { return ORDER[FACETS[a].lens] - ORDER[FACETS[b].lens]; });
@@ -106,7 +68,6 @@
     a.className = "sector sector-" + f.lens;
     a.href = f.id + "/";
     a.style.setProperty("--c", f.color);
-    a.style.setProperty("--dot", Site.glow(f.color));
     a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
     a.innerHTML =
       '<span class="sector-label">' +
@@ -118,56 +79,53 @@
     pane.appendChild(a);
     sectors[i] = a;
   });
+  var jewel = document.createElement("span");
+  jewel.className = "lens-jewel";
+  jewel.setAttribute("aria-hidden", "true");
+  pane.appendChild(jewel);
 
-  /* ---------- the ring: LinkedIn on the top contour ---------- */
+  /* ---------- scrolling turns the tube ---------- */
 
-  function pt(r, deg) {
-    var a = (deg * Math.PI) / 180;
-    return (C + r * Math.cos(a)).toFixed(2) + " " + (C + r * Math.sin(a)).toFixed(2);
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var scene = 0;
+  var ticking = false;
+  function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function ease(v) { return v * v * (3 - 2 * v); }
+
+  function setInert(el, on) {
+    if ("inert" in el) el.inert = on;
+    el.style.pointerEvents = on ? "none" : "";
+    el.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? -1 : 0; });
   }
-  // Screen angles: 0 = right, 90 = bottom, 180 = left, 270 = top.
-  function arc(r, from, to, sweep) {
-    var large = Math.abs(to - from) > 180 ? 1 : 0;
-    return "M " + pt(r, from) + " A " + r + " " + r + " 0 " + large + " " + sweep + " " + pt(r, to);
+
+  function onScroll() {
+    ticking = false;
+    var p = clamp01(window.scrollY / Math.max(1, window.innerHeight)); // 0 = scene 1, 1 = scene 2
+    k.setTurn(p);
+
+    var out = ease(clamp01(p / 0.42));          // scene 1 leaves...
+    var inn = ease(clamp01((p - 0.42) / 0.45));  // ...then scene 2 arrives
+    intro.style.opacity = (1 - out).toFixed(3);
+    intro.style.transform = reduce ? "" : "scale(" + (1 + out * 0.12).toFixed(4) + ")";
+    pane.style.opacity = inn.toFixed(3);
+    scene2.forEach(function (el) {
+      el.style.opacity = inn.toFixed(3);
+      el.classList.toggle("is-on", inn > 0.01);
+    });
+
+    var next = p > 0.5 ? 2 : 1;
+    if (next !== scene) {
+      scene = next;
+      setInert(intro, scene !== 1);
+      setInert(pane, scene !== 2);
+      scene2.forEach(function (el) { setInert(el, scene !== 2); });
+      if (scene !== 2) setActive(-1);
+    }
   }
-  function el(name, attrs, parent) {
-    var n = document.createElementNS(NS, name);
-    for (var key in attrs) n.setAttribute(key, attrs[key]);
-    if (parent) parent.appendChild(n);
-    return n;
-  }
-
-  function build() {
-    var narrow = window.innerWidth < 640;
-    var g = narrow ? { r: 330, top: 36 } : { r: 330, top: 28 };
-
-    var rLine = g.r + 12;
-    var rTop = g.r + 24; // tagline baseline (text sits outside it)
-    var reach = rTop + g.top + 14;
-
-    var vbLeft = C - reach;
-    var vbW = 2 * reach;
-    var vbTop = C - reach;
-    var vbH = reach + g.r + 22;
-
-    svg.innerHTML = "";
-    svg.setAttribute("viewBox", [vbLeft, vbTop, vbW, vbH].map(function (v) { return v.toFixed(1); }).join(" "));
-    stage.style.setProperty("--ar", (vbW / vbH).toFixed(4));
-
-    lens.style.left = (((C - g.r - vbLeft) / vbW) * 100) + "%";
-    lens.style.width = (((2 * g.r) / vbW) * 100) + "%";
-    lens.style.top = (((C - g.r - vbTop) / vbH) * 100) + "%";
-    lens.style.height = (((2 * g.r) / vbH) * 100) + "%";
-
-    var defs = el("defs", {}, svg);
-    el("path", { class: "top-line", d: arc(rLine, 0, 359.9, 1) }, svg);
-    el("path", { id: "tp-top", d: arc(rTop, 196, 344, 1), fill: "none" }, defs);
-
-    var tag = el("text", { class: "tag-text", "font-size": g.top, "aria-hidden": "true" }, svg);
-    var tp = el("textPath", { href: "#tp-top", startOffset: "50%", "text-anchor": "middle" }, tag);
-    tp.setAttributeNS(XLINK, "xlink:href", "#tp-top");
-    tp.textContent = PROFILE.tagline;
-  }
+  window.addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  window.addEventListener("resize", onScroll);
 
   /* ---------- interaction ---------- */
 
@@ -176,7 +134,7 @@
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
-      '<span class="cap-dot" style="background:' + Site.glow(f.color) + '"></span>' +
+      '<span class="cap-dot" style="background:' + f.color + '"></span>' +
       '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
       '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
     );
@@ -189,10 +147,9 @@
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
-    // Dark text on light backgrounds (the default white page, butter); white text on dark ones.
-    var bg = isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "#ffffff";
+    // The page is black by default; light colours (butter) flip the text around the lens to dark.
+    var bg = isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "#000000";
     document.body.classList.toggle("tone-light", Site.isLight(bg));
-    lens.style.setProperty("--glow", isFacet ? Site.glow(FACETS[i].color) : "rgba(0,0,0,0.18)");
     caption.innerHTML = captionFor(i);
   }
 
@@ -231,22 +188,14 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || scene !== 2) return;
     var n = parseInt(e.key, 10);
     // 1–4 follow the lens in reading order: top-left, top-right, bottom-left, bottom-right.
     if (n >= 1 && n <= byPos.length) go(FACETS[byPos[n - 1]].id + "/", byPos[n - 1]);
   });
 
-  var resizeTimer;
-  window.addEventListener("resize", function () {
-    clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(build, 150);
-  });
-
-  build();
   caption.innerHTML = captionFor(-1);
   onScroll();
-  window.addEventListener("resize", onScroll);
 
   // Returning with the back button shouldn't show a page frozen mid-transition.
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
