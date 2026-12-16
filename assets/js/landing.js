@@ -6,7 +6,8 @@
  *            surface in the middle, with a scroll prompt below the lens
  *   scene 2  four sectors of frosted glass, one per career facet, with my
  *            name pinned above the lens and the fashion link below it.
- * Hovering a sector clears its glass, tints the kaleidoscope, and turns the
+ * Hovering a sector turns the tube so it points straight up (or down), makes
+ * its pattern brighter and more vivid, tints the kaleidoscope, and turns the
  * page background into that facet's colour.
  */
 (function () {
@@ -223,9 +224,23 @@
     );
   }
 
+  /* Hovering turns the tube so that sector points straight up (top sectors)
+     or straight down (bottom sectors); leaving turns it back. */
+  var TURN = { tl: 45, tr: -45, br: 45, bl: -45 };
+  var BASE = { br: 0, bl: 90, tl: 180, tr: 270 };   // where each quarter starts, clockwise from 3 o'clock
+  var turnables = [pane, document.getElementById("kaleido")];
+  var current = -1;
+
+  function turnTo(deg) {
+    if (reduce) deg = 0;
+    turnables.forEach(function (el) { el.style.rotate = deg + "deg"; });
+  }
+
   function setActive(i) {
     if (leaving) return;
     var isFacet = typeof i === "number" && i >= 0;
+    current = isFacet ? i : -1;
+    turnTo(isFacet ? TURN[FACETS[i].lens] : 0);
     pane.classList.toggle("has-active", isFacet);
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     arcGroups.forEach(function (g, j) { g.classList.toggle("is-active", j === i); });
@@ -250,16 +265,44 @@
   }
 
   function bind(a, i) {
-    a.addEventListener("pointerenter", function () { setActive(i); });
-    a.addEventListener("pointerleave", function () { setActive(-1); });
-    a.addEventListener("focus", function () { setActive(i); });
-    a.addEventListener("blur", function () { setActive(-1); });
+    // Pointer hover is worked out from the pointer's angle (below), since the
+    // sectors turn underneath it; keyboard focus still picks a sector directly.
+    a.addEventListener("focus", function () { if (a.matches(":focus-visible")) setActive(i); });
+    a.addEventListener("blur", function () { if (current === i) setActive(-1); });
     a.addEventListener("click", function (e) {
       if (!plainClick(e)) return;
       e.preventDefault();
-      go(FACETS[i].id + "/", i);
+      // a click goes to the lit sector, wherever the turn has left it
+      var j = e.detail && current >= 0 ? current : i;
+      go(FACETS[j].id + "/", j);
     });
   }
+
+  function inArc(a, start) { return ((a - start) % 360 + 360) % 360 < 90; }
+
+  // Which sector the pointer means. The lit sector stays lit while the pointer
+  // is over it either where it started or where it has turned to, so the turn
+  // can never knock the pointer into another sector and set off a loop.
+  function sectorAt(e) {
+    var r = pane.parentNode.getBoundingClientRect();
+    var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+    if (Math.sqrt(dx * dx + dy * dy) > r.width / 2) return -1;
+    var a = (Math.atan2(dy, dx) * 180) / Math.PI;
+    if (current >= 0) {
+      var L = FACETS[current].lens;
+      if (inArc(a, BASE[L]) || inArc(a, BASE[L] + TURN[L])) return current;
+    }
+    for (var j = 0; j < FACETS.length; j++) if (inArc(a, BASE[FACETS[j].lens])) return j;
+    return -1;
+  }
+  function track(e) {
+    if (scene !== 2 || leaving) return;
+    var j = sectorAt(e);
+    if (j !== current) setActive(j);
+  }
+  pane.addEventListener("pointermove", track);
+  pane.addEventListener("pointerdown", track);
+  pane.addEventListener("pointerleave", function () { if (!leaving) setActive(-1); });
 
   atelier.addEventListener("pointerenter", function () { setActive("fashion"); });
   atelier.addEventListener("pointerleave", function () { setActive(-1); });

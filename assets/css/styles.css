@@ -121,7 +121,7 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   container-type: size;
   background: #000;
 }
-.lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: circle(calc(50% - 2px)); }
+.lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: circle(calc(50% - 2px)); transition: rotate 0.8s var(--ease); }
 /* Looking down the tube: all the shadow is inside the circle, none outside */
 .lens::after {
   content: "";
@@ -238,7 +238,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   inset: 0;
   z-index: 2;
   container-type: size;
-  will-change: opacity;
+  /* turned by landing.js on hover so the lit sector points straight up or down */
+  transition: rotate 0.8s var(--ease);
 }
 .sector {
   position: absolute;
@@ -250,16 +251,21 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   outline: none;
   /* Clear glass, as on the first page: the pattern shows at full colour */
   background: transparent;
-  transition: background 0.5s var(--ease);
+  transition: background 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
 }
 .sector-tl { left: 0; top: 0; }
 .sector-tr { right: 0; top: 0; }
 .sector-bl { left: 0; bottom: 0; }
 .sector-br { right: 0; bottom: 0; }
 
-/* Hovered sector takes a faint tint of its colour; the others mist over slightly */
+/* Hovered sector lights up: the pattern behind it turns brighter and more
+   vivid (no tint, which would only grey the light); the others mist over */
 .sector.is-active,
-.sector:focus-visible { background: color-mix(in srgb, var(--c) 8%, transparent); }
+.sector:focus-visible {
+  background: transparent;
+  -webkit-backdrop-filter: saturate(1.9) brightness(1.12) contrast(1.06);
+  backdrop-filter: saturate(1.9) brightness(1.12) contrast(1.06);
+}
 .pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
 
 /* The facet names are drawn as curved small capitals along the inner circle
