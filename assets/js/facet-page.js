@@ -50,7 +50,7 @@
     var others = FACETS.filter(function (f) { return f.id !== id; });
     var cards = others.map(function (f) {
       return (
-        '<a class="explore-card" href="' + ROOT + f.id + '/" style="--c:' + f.color + '">' +
+        '<a class="explore-card" href="' + ROOT + f.id + '/" style="--c:' + f.color + ";--dot:" + Site.glow(f.color) + '">' +
         '<span class="explore-dot" aria-hidden="true"></span>' +
         '<span class="explore-title">' + esc(f.label) + "</span>" +
         '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + "</span>" +

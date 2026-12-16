@@ -23,7 +23,8 @@
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
-    palette: FACETS.map(function (f) { return f.color; }),
+    // Very dark colours (maroon) are lifted a little so they still glow in the lens.
+    palette: FACETS.map(function (f) { return Site.glow(f.color); }),
     segments: 16,
     count: 46,
     sizeScale: 0.85,
@@ -47,6 +48,7 @@
     a.className = "sector sector-" + f.lens;
     a.href = f.id + "/";
     a.style.setProperty("--c", f.color);
+    a.style.setProperty("--dot", Site.glow(f.color));
     a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
     a.innerHTML =
       '<span class="sector-label">' +
@@ -120,7 +122,7 @@
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
-      '<span class="cap-dot" style="background:' + f.color + '"></span>' +
+      '<span class="cap-dot" style="background:' + Site.glow(f.color) + '"></span>' +
       '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
       '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
     );
@@ -133,6 +135,7 @@
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
+    document.body.classList.toggle("tone-light", isFacet && Site.isLight(FACETS[i].color));
     lens.style.setProperty("--glow", isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "rgba(255,255,255,0.08)");
     caption.innerHTML = captionFor(i);
   }

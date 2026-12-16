@@ -27,6 +27,19 @@
     }).join("");
   }
 
+  /** Relative luminance (0 = black, 1 = white). */
+  function luminance(hex) {
+    var h = hex.replace("#", "");
+    var c = [0, 2, 4].map(function (i) {
+      var v = parseInt(h.substr(i, 2), 16) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function isLight(hex) { return luminance(hex) > 0.45; }
+  /** Very dark colours (maroon, espresso) lifted so they stay visible on dark glass. */
+  function glow(hex) { return luminance(hex) < 0.06 ? mix(hex, "#ffffff", 0.32) : hex; }
+
   function facetById(id) {
     for (var i = 0; i < global.FACETS.length; i++) if (global.FACETS[i].id === id) return global.FACETS[i];
     return null;
@@ -35,8 +48,11 @@
   /** Set the accent CSS variables for a colour on <body>. */
   function setAccent(color) {
     var s = document.body.style;
+    var light = isLight(color);
+    document.body.classList.toggle("tone-light", light);
     s.setProperty("--accent", color);
-    s.setProperty("--accent-ink", mix(color, "#ffffff", 0.55));
+    // Italic accents: a deeper shade on light colours, a paler one on dark colours.
+    s.setProperty("--accent-ink", light ? mix(color, "#5a3d14", 0.72) : mix(color, "#ffffff", 0.55));
   }
 
   /**
@@ -53,8 +69,9 @@
       el.className = "glass" + (it.id === initial ? " is-on is-instant" : "");
       el.style.setProperty("--c", it.color);
       el.style.setProperty("--c-light", mix(it.color, "#ffffff", 0.3));
-      el.style.setProperty("--c-deep", mix(it.color, "#000000", 0.12));
-      el.innerHTML = '<span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span><span class="orb o4"></span>';
+      el.style.setProperty("--c-deep", mix(it.color, "#000000", isLight(it.color) ? 0.06 : 0.18));
+      el.style.setProperty("--mix", isLight(it.color) ? "97%" : "90%");
+
       host.appendChild(el);
       layers[it.id] = el;
     });
@@ -78,7 +95,7 @@
     var tabs = global.FACETS.map(function (f) {
       var current = f.id === currentId ? ' aria-current="page"' : "";
       return (
-        '<a class="facet-tab" href="' + ROOT + f.id + '/"' + current + ' style="--c:' + f.color + '">' +
+        '<a class="facet-tab" href="' + ROOT + f.id + '/"' + current + ' style="--c:' + f.color + ";--dot:" + glow(f.color) + '">' +
         '<span class="dot" aria-hidden="true"></span>' + esc(f.short) + "</a>"
       );
     }).join("");
@@ -123,6 +140,9 @@
     esc: esc,
     rich: rich,
     mix: mix,
+    luminance: luminance,
+    isLight: isLight,
+    glow: glow,
     facetById: facetById,
     setAccent: setAccent,
     glass: glass,
