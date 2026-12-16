@@ -262,23 +262,33 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .sector:focus-visible { background: color-mix(in srgb, var(--c) 8%, transparent); }
 .pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
 
-/* Each label tucks into the inner right angle of its sector (where the seams
-   cross), the same distance --g from the horizontal and the vertical seam.
-   Left labels are right-aligned, right labels left-aligned, so the columns
-   share an edge. */
-.pane { --g: 3cqw; }
+/* The facet names are drawn as curved small capitals along the inner circle
+   (an SVG built in landing.js). The HTML labels stay for screen readers. */
 .sector-label {
   position: absolute;
-  z-index: 1;
-  display: block;
-  width: max-content;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.arc-names {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
   pointer-events: none;
+}
+.arc-name {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  fill: #0d0c10;
   transition: opacity 0.4s;
 }
-.sector-tl .sector-label { right: var(--g); bottom: var(--g); text-align: right; }
-.sector-tr .sector-label { left: var(--g); bottom: var(--g); text-align: left; }
-.sector-bl .sector-label { right: var(--g); top: var(--g); text-align: right; }
-.sector-br .sector-label { left: var(--g); top: var(--g); text-align: left; }
+.pane.has-active .arc-name:not(.is-active) { opacity: 0.45; }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {

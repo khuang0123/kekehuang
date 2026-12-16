@@ -72,6 +72,88 @@
     pane.appendChild(a);
     sectors[i] = a;
   });
+  /* ---------- facet names: curved small capitals on the inner circle ----------
+   Dividers are numbered clockwise from the top: 1 top, 2 right, 3 bottom,
+   4 left. Each name hugs the next divider clockwise from its sector
+   (top-left -> 1, top-right -> 2, bottom-right -> 3, bottom-left -> 4), so the
+   letter at that end stands parallel to the divider. Text always reads
+   upright; two-row names line up at the same divider. */
+
+  var NS = "http://www.w3.org/2000/svg";
+  var arcSvg = document.createElementNS(NS, "svg");
+  arcSvg.setAttribute("class", "arc-names");
+  arcSvg.setAttribute("viewBox", "0 0 1000 1000");
+  arcSvg.setAttribute("aria-hidden", "true");
+  pane.appendChild(arcSvg);
+  var arcGroups = [];
+
+  // Quarter of the circle for each sector, in screen degrees (0 = right, 90 = bottom).
+  var QUAD = {
+    tl: { from: 180, to: 270, top: true },  // pinned at divider 1 (270)
+    tr: { from: 270, to: 360, top: true },  // pinned at divider 2 (360)
+    br: { from: 90,  to: 0,   top: false }, // pinned at divider 3 (90), reads up toward 2
+    bl: { from: 180, to: 90,  top: false }  // pinned at divider 4 (180), reads down toward 3
+  };
+
+  function pt(r, deg) {
+    var a = (deg * Math.PI) / 180;
+    return (500 + r * Math.cos(a)).toFixed(2) + " " + (500 + r * Math.sin(a)).toFixed(2);
+  }
+
+  function buildArcs() {
+    var lensPx = pane.offsetWidth || 600;
+    var fs = Math.max(20, (9 * 1000) / lensPx);   // ~2% of the lens, never under 9px
+    var track = 0.22 * fs;                          // letter-spacing
+    var cap = 0.68 * fs, lh = 1.8 * fs;
+    var Rb = 228;                                   // inner edge of the text band
+    var gap = 16 + 0.4 * fs;                        // distance kept from the divider
+    arcSvg.innerHTML = "";
+    var defs = document.createElementNS(NS, "defs");
+    arcSvg.appendChild(defs);
+    arcGroups = [];
+
+    FACETS.forEach(function (f, i) {
+      var q = QUAD[f.lens];
+      var rows = (f.lines || [f.short]).map(function (t) { return t.toUpperCase(); });
+      var g = document.createElementNS(NS, "g");
+      g.setAttribute("class", "arc-name");
+      rows.forEach(function (text, row) {
+        // Top: first row on the outside. Bottom (upright text hangs inward): first row on the inside.
+        var r = q.top
+          ? Rb + (rows.length - 1 - row) * lh
+          : Rb + cap + row * lh;
+        var gapDeg = ((q.top ? gap + track : gap) / r) * (180 / Math.PI);
+        var id = "arc-" + f.id + "-" + row, d;
+        if (q.top) {
+          // clockwise, ending just short of the divider at `to`
+          d = "M " + pt(r, q.from + 2) + " A " + r + " " + r + " 0 0 1 " + pt(r, q.to - gapDeg);
+        } else {
+          // counter-clockwise (so the text stays upright), starting just past the divider at `from`
+          d = "M " + pt(r, q.from - gapDeg) + " A " + r + " " + r + " 0 0 0 " + pt(r, q.to + 2);
+        }
+        var path = document.createElementNS(NS, "path");
+        path.setAttribute("id", id);
+        path.setAttribute("d", d);
+        path.setAttribute("fill", "none");
+        defs.appendChild(path);
+        var t = document.createElementNS(NS, "text");
+        t.setAttribute("font-size", fs.toFixed(1));
+        var tp = document.createElementNS(NS, "textPath");
+        tp.setAttribute("href", "#" + id);
+        tp.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", "#" + id);
+        tp.setAttribute("startOffset", q.top ? "100%" : "0%");
+        tp.setAttribute("text-anchor", q.top ? "end" : "start");
+        tp.textContent = text;
+        t.appendChild(tp);
+        g.appendChild(t);
+      });
+      arcSvg.appendChild(g);
+      arcGroups[i] = g;
+    });
+  }
+  var arcTimer;
+  window.addEventListener("resize", function () { clearTimeout(arcTimer); arcTimer = setTimeout(buildArcs, 120); });
+
   var jewel = document.createElement("span");
   jewel.className = "lens-jewel";
   jewel.setAttribute("aria-hidden", "true");
@@ -140,6 +222,7 @@
     var isFacet = typeof i === "number" && i >= 0;
     pane.classList.toggle("has-active", isFacet);
     sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
+    arcGroups.forEach(function (g, j) { g.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
     // The page is black by default; light colours (butter) flip the text around the lens to dark.
@@ -190,6 +273,7 @@
   });
 
   caption.innerHTML = captionFor(-1);
+  buildArcs();
   onScroll();
 
   // Returning with the back button shouldn't show a page frozen mid-transition.
