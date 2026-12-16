@@ -1,12 +1,12 @@
 /*
- * Facet 01: Product Marketing & Growth
+ * Facet 01: Growth Marketing
  * Source: Keke_Huang_Resume_mkt.pdf
  *
  * Text wrapped in *asterisks* is rendered in the accent italic.
  */
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.marketing = {
-  pageTitle: "Product Marketing & Growth",
+  pageTitle: "Growth Marketing",
   headline: "Turning market insight into *positioning, launches,* and growth.",
   summary:
     "I work where market research, data, and storytelling meet. I've sized a new category for investors, " +

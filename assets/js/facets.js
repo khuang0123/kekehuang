@@ -19,8 +19,8 @@ window.FACETS = [
   {
     id: "marketing",
     lens: "tr", // position in the lens: tl, tr, bl, br
-    label: "Product Marketing & Growth",
-    short: "Marketing & Growth",
+    label: "Growth Marketing",
+    short: "Growth Marketing",
     tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
     color: "#5e2f2d",

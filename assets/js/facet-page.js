@@ -179,7 +179,7 @@
         '<p class="hero-summary">' + esc(data.teaser || "") + "</p>" +
         '<p class="soon-badge"><span class="pulse" aria-hidden="true"></span>This facet is still being cut and polished.</p>' +
         '<div class="hero-actions">' +
-        '<a class="btn btn-solid" href="' + ROOT + 'marketing/">See Marketing &amp; Growth →</a>' +
+        '<a class="btn btn-solid" href="' + ROOT + 'marketing/">See Growth Marketing →</a>' +
         '<a class="btn btn-ghost" href="mailto:' + esc(P.email) + '">Get in touch</a>' +
         "</div>"
       ) + explore()
