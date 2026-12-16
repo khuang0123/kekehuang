@@ -1,8 +1,9 @@
 /*
- * Landing page: a kaleidoscope lens in the middle, LinkedIn curved along the
- * top edge of the lens, and the four career facets curved around the bottom
- * edge. Hovering a facet tints the lens and turns the background into a
- * glassy version of that facet's colour.
+ * Landing page: a kaleidoscope lens in the middle, covered by a pane of
+ * dimmed glass split into four even sectors, one per career facet.
+ * The LinkedIn profile is curved along the top edge of the lens.
+ * Hovering a sector clears its glass, tints the kaleidoscope, and turns the
+ * page background into a glassy version of that facet's colour.
  */
 (function () {
   "use strict";
@@ -14,6 +15,7 @@
   var stage = document.getElementById("stage");
   var svg = document.getElementById("ring");
   var lens = document.getElementById("lens");
+  var pane = document.getElementById("pane");
   var caption = document.getElementById("caption");
   var atelier = document.getElementById("atelier-link");
   var canHover = window.matchMedia("(hover: hover)").matches;
@@ -30,11 +32,30 @@
     alpha: 0.55
   });
 
-  var segs = [];
-  var active = -1;
+  var sectors = [];
   var leaving = false;
 
-  /* ---------- geometry helpers ---------- */
+  /* ---------- the four sectors (reading order: TL, TR, BL, BR) ---------- */
+
+  var POS = ["tl", "tr", "bl", "br"];
+  FACETS.forEach(function (f, i) {
+    var a = document.createElement("a");
+    a.className = "sector sector-" + POS[i];
+    a.href = f.id + "/";
+    a.style.setProperty("--c", f.color);
+    a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
+    a.innerHTML =
+      '<span class="sector-label">' +
+      '<span class="sector-num">' + Site.esc(f.num) + "</span>" +
+      '<span class="sector-name">' + Site.esc(f.short) + "</span>" +
+      (f.status === "live" ? "" : '<span class="sector-soon">Coming soon</span>') +
+      "</span>";
+    bind(a, i);
+    pane.appendChild(a);
+    sectors.push(a);
+  });
+
+  /* ---------- the ring: LinkedIn on the top contour ---------- */
 
   function pt(r, deg) {
     var a = (deg * Math.PI) / 180;
@@ -51,39 +72,19 @@
     if (parent) parent.appendChild(n);
     return n;
   }
-  function link(href, parent) {
-    var a = el("a", { href: href }, parent);
-    a.setAttributeNS(XLINK, "xlink:href", href);
-    return a;
-  }
-
-  function measure(text, cls, size) {
-    var t = el("text", { class: cls, "font-size": size, x: 0, y: -9999 }, svg);
-    t.textContent = text;
-    var w = t.getComputedTextLength();
-    svg.removeChild(t);
-    return w;
-  }
-
-  /* ---------- build the ring ---------- */
 
   function build() {
     var narrow = window.innerWidth < 640;
-    var g = narrow
-      ? { r: 282, label: 31, top: 23, hit: 66 }
-      : { r: 330, label: 30, top: 19, hit: 66 };
+    var g = narrow ? { r: 330, top: 27 } : { r: 330, top: 19 };
 
     var rLine = g.r + 12;
-    var rTop = g.r + 26;                       // LinkedIn baseline (text sits outside it)
-    var rLabel = g.r + 20 + g.label * 0.78;    // facet baseline (text hangs inward from it)
-    var rHitOuter = g.r + g.hit;
+    var rTop = g.r + 26; // LinkedIn baseline (text sits outside it)
+    var reach = rTop + g.top + 14;
 
-    // On phones, crop the drawing to the ring so the lens can fill the width.
-    var vbLeft = narrow ? C - rHitOuter - 8 : 0;
-    var vbW = 1000 - 2 * vbLeft;
-    var vbTop = C - (rTop + g.top) - 14;
-    var vbBottom = C + rHitOuter + 6;
-    var vbH = vbBottom - vbTop;
+    var vbLeft = C - reach;
+    var vbW = 2 * reach;
+    var vbTop = C - reach;
+    var vbH = reach + g.r + 22;
 
     svg.innerHTML = "";
     svg.setAttribute("viewBox", [vbLeft, vbTop, vbW, vbH].map(function (v) { return v.toFixed(1); }).join(" "));
@@ -95,74 +96,17 @@
     lens.style.height = (((2 * g.r) / vbH) * 100) + "%";
 
     var defs = el("defs", {}, svg);
-
-    /* Top contour: LinkedIn */
-    el("path", { class: "top-line", d: arc(rLine, 186, 354, 1) }, svg);
+    el("path", { class: "top-line", d: arc(rLine, 0, 359.9, 1) }, svg);
     el("path", { id: "tp-top", d: arc(rTop, 196, 344, 1), fill: "none" }, defs);
-    var li = link(PROFILE.linkedin, svg);
-    li.setAttribute("target", "_blank");
-    li.setAttribute("rel", "noopener");
-    li.setAttribute("class", "li-link");
-    li.setAttribute("aria-label", "LinkedIn profile (opens in a new tab)");
-    el("path", { class: "hit", d: arc(rTop + g.top * 0.4, 232, 308, 1), "stroke-width": g.top * 2.4 }, li);
+
+    var li = el("a", { href: PROFILE.linkedin, target: "_blank", rel: "noopener", class: "li-link",
+      "aria-label": "LinkedIn profile (opens in a new tab)" }, svg);
+    li.setAttributeNS(XLINK, "xlink:href", PROFILE.linkedin);
+    el("path", { class: "hit", d: arc(rTop + g.top * 0.4, 228, 312, 1), "stroke-width": g.top * 2.4 }, li);
     var liText = el("text", { class: "li-text", "font-size": g.top }, li);
-    var liPath = el("textPath", { href: "#tp-top", startOffset: "50%", "text-anchor": "middle" }, liText);
-    liPath.setAttributeNS(XLINK, "xlink:href", "#tp-top");
-    liPath.textContent = PROFILE.linkedinLabel.toUpperCase() + "  ↗";
-
-    /* Bottom contour: the four facets */
-    var endPad = 4, gap = 3, innerPad = 2.5;
-    var available = 180 - 2 * endPad - gap * (FACETS.length - 1);
-    var levels = ["label", "short", "tiny"];
-    var texts, needs;
-    for (var L = 0; L < levels.length; L++) {
-      texts = FACETS.map(function (f) { return f[levels[L]] || f.short || f.label; });
-      needs = texts.map(function (t, i) {
-        var w = measure(FACETS[i].num + "  " + t, "seg-label", g.label);
-        return (w / rLabel) * (180 / Math.PI) + 2 * innerPad;
-      });
-      var total = needs.reduce(function (a, b) { return a + b; }, 0);
-      if (total <= available) break;
-    }
-    // Still too long even with the shortest labels: shrink the type to fit.
-    var sumNeeds = needs.reduce(function (a, b) { return a + b; }, 0);
-    if (sumNeeds > available) {
-      var shrink = (available - 2 * innerPad * FACETS.length) / (sumNeeds - 2 * innerPad * FACETS.length);
-      g.label *= shrink * 0.98;
-      needs = needs.map(function (n) { return (n - 2 * innerPad) * shrink * 0.98 + 2 * innerPad; });
-    }
-    var extra = Math.max(0, available - needs.reduce(function (a, b) { return a + b; }, 0)) / FACETS.length;
-
-    segs = [];
-    var cur = 180 - endPad;
-    FACETS.forEach(function (f, i) {
-      var a0 = cur, a1 = cur - needs[i] - extra;
-      cur = a1 - gap;
-
-      el("path", { id: "tp-" + f.id, d: arc(rLabel, a0, a1, 0), fill: "none" }, defs);
-
-      var a = link(f.id + "/", svg);
-      a.setAttribute("class", "seg");
-      a.setAttribute("style", "--c:" + f.color);
-      a.setAttribute("aria-label", f.label + (f.status === "live" ? "" : " (coming soon)"));
-      a.setAttribute("data-index", i);
-
-      el("path", { class: "hit", d: arc((g.r + rHitOuter) / 2, a0, a1, 0), "stroke-width": g.hit }, a);
-      el("path", { class: "seg-line", d: arc(rLine, a0 - 0.6, a1 + 0.6, 0) }, a);
-
-      var text = el("text", { class: "seg-label", "font-size": g.label }, a);
-      var tp = el("textPath", { href: "#tp-" + f.id, startOffset: "50%", "text-anchor": "middle" }, text);
-      tp.setAttributeNS(XLINK, "xlink:href", "#tp-" + f.id);
-      var num = el("tspan", { class: "seg-num" }, tp);
-      num.textContent = f.num + "  ";
-      var lab = el("tspan", {}, tp);
-      lab.textContent = texts[i];
-
-      bind(a, i);
-      segs.push(a);
-    });
-
-    setActive(active, true);
+    var tp = el("textPath", { href: "#tp-top", startOffset: "50%", "text-anchor": "middle" }, liText);
+    tp.setAttributeNS(XLINK, "xlink:href", "#tp-top");
+    tp.textContent = PROFILE.linkedinLabel.toUpperCase() + "  ↗";
   }
 
   /* ---------- interaction ---------- */
@@ -174,18 +118,15 @@
     return (
       '<span class="cap-num" style="color:' + f.color + '">' + f.num + "</span>" +
       '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
-      '<span class="cap-sep">·</span>' + Site.esc(f.blurb) +
-      (f.status === "live" ? "" : '<span class="cap-soon">Coming soon</span>')
+      '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
     );
   }
 
-  function setActive(i, quiet) {
+  function setActive(i) {
     if (leaving) return;
-    active = i;
     var isFacet = typeof i === "number" && i >= 0;
-    stage.classList.toggle("has-active", isFacet);
-    segs.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
-    if (quiet && i === -1) { caption.innerHTML = captionFor(-1); return; }
+    pane.classList.toggle("has-active", isFacet);
+    sectors.forEach(function (s, j) { s.classList.toggle("is-active", j === i); });
     k.setFocus(isFacet ? i : -1);
     glass.show(isFacet ? FACETS[i].id : i === "fashion" ? "fashion" : null);
     lens.style.setProperty("--glow", isFacet ? FACETS[i].color : i === "fashion" ? ATELIER.color : "rgba(255,255,255,0.08)");
@@ -239,11 +180,7 @@
   });
 
   build();
-  // Re-measure once the display font has loaded (fallback fonts are wider).
-  if (document.fonts && document.fonts.load) {
-    document.fonts.load('400 30px "Fraunces"').then(build, function () {});
-  }
-  window.addEventListener("load", build);
+  caption.innerHTML = captionFor(-1);
 
   // Returning with the back button shouldn't show a page frozen mid-transition.
   window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });

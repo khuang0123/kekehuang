@@ -164,6 +164,7 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 3;
   border-radius: 50%;
   pointer-events: none;
   background:
@@ -171,8 +172,8 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
     radial-gradient(circle, transparent 60%, rgba(0, 0, 0, 0.45) 100%);
 }
 
-.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.ring a { outline: none; cursor: pointer; }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.ring a { outline: none; cursor: pointer; pointer-events: auto; }
 .ring .hit { fill: none; stroke: transparent; pointer-events: stroke; }
 
 .top-line { fill: none; stroke: rgba(255, 255, 255, 0.28); stroke-width: 1.5; stroke-dasharray: 1 9; stroke-linecap: round; }
@@ -187,28 +188,109 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 .li-link:focus-visible .li-text { fill: #fff; }
 .li-link:focus-visible .li-text { text-decoration: underline; }
 
-.seg { transition: opacity 0.4s var(--ease); }
-.seg-line {
-  fill: none;
-  stroke: var(--c);
-  stroke-width: 3;
-  stroke-linecap: round;
-  opacity: 0.7;
-  transition: stroke-width 0.35s var(--ease), opacity 0.35s;
+/* The glass pane over the kaleidoscope: four even sectors */
+.pane {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  transition: opacity 0.4s var(--ease);
 }
-.seg-label {
+.sector {
+  position: absolute;
+  width: 50%;
+  height: 50%;
+  display: block;
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  background: rgba(10, 9, 15, 0.64);
+  -webkit-backdrop-filter: blur(2px) saturate(115%);
+  backdrop-filter: blur(2px) saturate(115%);
+  transition: background 0.5s var(--ease), -webkit-backdrop-filter 0.5s var(--ease), backdrop-filter 0.5s var(--ease);
+}
+.sector-tl { left: 0; top: 0; }
+.sector-tr { right: 0; top: 0; }
+.sector-bl { left: 0; bottom: 0; }
+.sector-br { right: 0; bottom: 0; }
+
+/* Hovered sector: the glass clears and takes on the facet's tint */
+.sector.is-active,
+.sector:focus-visible {
+  background: color-mix(in srgb, var(--c) 12%, rgba(10, 9, 15, 0.22));
+  -webkit-backdrop-filter: blur(0) saturate(130%);
+  backdrop-filter: blur(0) saturate(130%);
+}
+.pane.has-active .sector:not(.is-active) { background: rgba(10, 9, 15, 0.78); }
+
+/* Label printed on the glass, centred in the visible quarter-disc */
+.sector-label {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45cqw;
+  width: 34cqw;
+  text-align: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: transform 0.5s var(--ease), opacity 0.4s;
+}
+.sector-tl .sector-label { left: 56%; top: 56%; }
+.sector-tr .sector-label { left: 44%; top: 56%; }
+.sector-bl .sector-label { left: 56%; top: 44%; }
+.sector-br .sector-label { left: 44%; top: 44%; }
+
+.sector-num {
+  font: 600 clamp(9px, 2.3cqw, 13px)/1 var(--sans);
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: var(--c);
+}
+.sector-name {
   font-family: var(--serif);
   font-weight: 400;
-  fill: rgba(246, 243, 251, 0.86);
-  transition: fill 0.3s;
+  font-size: clamp(14px, 5.4cqw, 34px);
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 2px 16px rgba(0, 0, 0, 0.6);
 }
-.seg-num { font-family: var(--sans); font-weight: 600; font-size: 0.55em; letter-spacing: 0.12em; fill: var(--c); }
-.seg.is-active .seg-line,
-.seg:focus-visible .seg-line { stroke-width: 8; opacity: 1; }
-.seg.is-active .seg-label,
-.seg:focus-visible .seg-label { fill: #fff; }
-.seg.is-active .seg-num { fill: #fff; }
-.stage.has-active .seg:not(.is-active) { opacity: 0.38; }
+.sector-soon {
+  margin-top: 0.6cqw;
+  font: 500 clamp(8px, 1.75cqw, 11px)/1 var(--sans);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+.sector.is-active .sector-soon { color: rgba(255, 255, 255, 0.9); }
+.sector.is-active .sector-num,
+.sector:focus-visible .sector-num { color: #fff; }
+.pane.has-active .sector:not(.is-active) .sector-label { opacity: 0.55; }
+
+/* Etched cross dividing the four sectors, plus a centre jewel */
+.pane::before,
+.pane::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  background: rgba(255, 255, 255, 0.32);
+}
+.pane::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-0.5px); }
+.pane::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-0.5px); }
+.lens-jewel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: #0b0a10;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+}
 
 .caption {
   display: flex;
@@ -267,6 +349,7 @@ body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; }
 body.is-leaving .landing-name,
 body.is-leaving .landing-tagline,
 body.is-leaving .ring,
+body.is-leaving .pane,
 body.is-leaving .caption,
 body.is-leaving .atelier-link { opacity: 0; transition: opacity 0.4s var(--ease); }
 
