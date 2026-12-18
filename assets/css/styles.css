@@ -80,15 +80,20 @@ em { font-style: italic; }
 }
 
 
-/* Landing: the colour that fills the page on hover is a still water surface:
-   smooth and glowing, with no pattern or grain. Light gathers softly around
-   the lens and along the top, and the colour deepens gently towards the
-   bottom. Nothing moves. */
+/* Landing: the colour that fills the page on hover looks like clear glass
+   (think of a glass sphere): smooth and see-through, with no pattern or
+   texture. Light passes through and gathers at the bottom, a soft highlight
+   sits up at the top, and the edges catch a bright rim. Static. */
 body.landing .glass {
   background:
-    radial-gradient(ellipse 62% 62% at 50% 46%, rgba(255, 255, 255, 0.32), rgba(255, 255, 255, 0.15) 52%, transparent 80%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 42%, rgba(0, 0, 0, 0.1) 100%),
+    radial-gradient(ellipse 95% 60% at 50% 0%, rgba(255, 255, 255, 0.2), transparent 70%),
+    radial-gradient(ellipse 95% 55% at 50% 100%, rgba(255, 255, 255, 0.26), transparent 72%),
+    linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
     var(--c);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 0 28px rgba(255, 255, 255, 0.26),
+    inset 0 0 160px rgba(255, 255, 255, 0.12);
 }
 body.landing .glass::after { content: none; }
 
