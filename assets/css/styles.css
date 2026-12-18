@@ -930,9 +930,27 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .brand-copy { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
 .brand-line { line-height: 1.45; margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
-/* under the tagline, a pencil ground line from one of the sketches, drawn in left to right */
+/* the pencil ground line from one of the sketches: its two halves flank the
+   tagline, drawn in left to right as if one stroke passes behind the words.
+   On narrow screens the whole stroke sits under the tagline instead. */
+.brand-line { display: flex; align-items: baseline; justify-content: center; gap: 0.8em; }
+.brand-line span { white-space: nowrap; }
+.brand-z {
+  flex: none;
+  height: 1.25em;
+  width: auto;
+  opacity: 0.75;
+  animation: stroke-draw 0.9s cubic-bezier(0.6, 0, 0.3, 1) 0.5s both;
+}
+.brand-z-right { animation-delay: 1.2s; }
+.brand-stroke { display: none; }
+@media (max-width: 900px) {
+  .brand-line { display: block; }
+  .brand-line span { white-space: normal; }
+  .brand-z { display: none; }
+  .brand-stroke { display: block; }
+}
 .brand-stroke {
-  display: block;
   width: clamp(220px, 24vw, 330px);
   height: auto;
   margin-top: 0.7rem;
