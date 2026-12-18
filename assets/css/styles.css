@@ -888,25 +888,24 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 html:has(body.atelier), body.atelier { background: #fff; }
 .atelier-hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
 
-/* The brand: logo beside the name */
+/* The brand: logo on top, everything centred on the page */
 .brand-hero {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(1.4rem, 4vw, 3.2rem);
+  text-align: center;
+  gap: clamp(1.4rem, 3vw, 2.2rem);
 }
 .brand-logo {
   flex: none;
-  width: clamp(120px, 15vw, 200px);
+  width: clamp(130px, 14vw, 190px);
   height: auto;
   border-radius: 50%;
   box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
 }
-.brand-copy .eyebrow { margin-bottom: 0.9rem; }
+.brand-copy { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
 .brand-line { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
 .brand-rights { margin-top: 1.1rem; font-size: clamp(0.82rem, 1.1vw, 0.95rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #000; }
-@media (max-width: 600px) {
-  .brand-hero { flex-direction: column; align-items: flex-start; }
-}
 
 /* Series intro, set like a gallery wall label */
 .wall-label { max-width: 40rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
