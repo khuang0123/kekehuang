@@ -19,7 +19,7 @@ window.HER_TRIPLETS = [
     medium: "Origami",
     statement:
       "In Mandarin Chinese, blood is often mispronounced as snow. There seem to be a gothic instinct in " +
-      "treating the two motions of life as one.",
+      "treating the two mediums of life motions as one.",
     looks: [
       {
         figureAlt: "a dress of folded white paper spiralling diagonally around the body, with dark red hair and red strapped boots.",
@@ -92,7 +92,7 @@ window.HER_TRIPLETS = [
     note: "(“Omen” 2023 reimagined)",
     medium: "Origami",
     statement:
-      "A series inspired by Dune. Reimagining the crossbred of Bene Gesserit and the Harkonnens.",
+      "A series inspired by Dune. Reimagining the “cross-breed” of Bene Gesserit and the Harkonnens.",
     looks: [
       {
         figureAlt: "a long black paper dress with a full, sharply pleated skirt and a cream band wrapping the shoulders and crossing the chest, under a grey halo of looping lines.",
