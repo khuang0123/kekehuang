@@ -1,10 +1,10 @@
 /*
  * Her Triplets (the fashion pages), built from content/fashion.js.
  *
- *   fashion/          every series as an overview card, three to a row. Each
- *                     card's panel steps through the series' three looks (two
- *                     seconds each); hovering shows the series statement, and
- *                     a click opens the series.
+ *   fashion/          every series as an overview card, three to a row, under
+ *                     its year. Each card's panel steps through the series'
+ *                     three looks (three seconds each); hovering shows the
+ *                     series statement, and a click opens the series.
  *   fashion/series/   one series (?s=<slug>): its wall label, then the three
  *                     looks, each a two-slide carousel (the look on the
  *                     figure, then the origami it was folded from).
@@ -16,7 +16,12 @@
   var SERIES = global.HER_TRIPLETS || [];
   var esc = global.Site.esc;
   var reduceMotion = global.matchMedia && global.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var STEP_MS = 2000;
+  var STEP_MS = 3000;
+  // Every image is framed on one canvas by tools/frame_fashion.py, so the
+  // sketched model stands in the same place, at the same size, in every look.
+  var FRAME = [1025, 1770];
+  var DIMS = ' width="' + FRAME[0] + '" height="' + FRAME[1] + '"';
+  var AR = (FRAME[0] / FRAME[1]).toFixed(4);
   var VIEWS = ["On the figure", "The origami"];
 
   function two(n) { return (n < 10 ? "0" : "") + n; }
@@ -28,13 +33,13 @@
 
   function card(s, i) {
     var looks = s.looks.map(function (l, k) {
-      return '<img class="card-look' + (k === 0 ? " is-on" : "") + '" src="' + img(s, k + 1) + '" width="' + l.figure[0] +
-        '" height="' + l.figure[1] + '" alt=""' + (k === 0 ? "" : ' loading="lazy"') + ">";
+      return '<img class="card-look' + (k === 0 ? " is-on" : "") + '" src="' + img(s, k + 1) + '"' + DIMS +
+        ' alt=""' + (k === 0 ? "" : ' loading="lazy"') + ">";
     }).join("");
     var ticks = s.looks.map(function (_, k) { return "<i" + (k === 0 ? ' class="is-on"' : "") + "></i>"; }).join("");
     return (
       '<a class="series-card" href="' + seriesHref(s) + '" data-reveal>' +
-        '<span class="card-head"><span class="card-title">' + quoted(s) + "</span>, " + esc(s.year) + "</span>" +
+        '<span class="card-head"><span class="card-title">' + quoted(s) + "</span></span>" +
         '<span class="card-panel">' +
           looks +
           '<span class="card-ticks" aria-hidden="true">' + ticks + "</span>" +
@@ -96,14 +101,13 @@
 
   function look(s, l, k) {
     var n = two(k), name = esc(s.title) + ", look " + n;
-    var ar = Math.max(l.figure[0] / l.figure[1], l.origami[0] / l.origami[1]).toFixed(4);
     return (
-      '<figure class="series-look" style="--ar:' + ar + '" data-reveal>' +
+      '<figure class="series-look" data-reveal>' +
         '<div class="look-slides">' +
-          '<div class="look-slide"><img src="' + img(s, k) + '" width="' + l.figure[0] + '" height="' + l.figure[1] +
-            '" alt="' + name + ", on the figure: " + esc(l.figureAlt) + '"></div>' +
-          '<div class="look-slide"><img src="' + img(s, k, "origami") + '" width="' + l.origami[0] + '" height="' + l.origami[1] +
-            '" loading="lazy" alt="' + name + ", the origami: " + esc(l.origamiAlt) + '"></div>' +
+          '<div class="look-slide"><img src="' + img(s, k) + '"' + DIMS +
+            ' alt="' + name + ", on the figure: " + esc(l.figureAlt) + '"></div>' +
+          '<div class="look-slide"><img src="' + img(s, k, "origami") + '"' + DIMS +
+            ' loading="lazy" alt="' + name + ", the origami: " + esc(l.origamiAlt) + '"></div>' +
         "</div>" +
         '<button class="look-nav look-prev" type="button" aria-label="' + name + ': show the look on the figure" hidden>←</button>' +
         '<button class="look-nav look-next" type="button" aria-label="' + name + ': show the origami" hidden>→</button>' +
@@ -118,7 +122,7 @@
   }
 
   function neighbour(s, label, cls) {
-    return s ? '<a class="series-step ' + cls + '" href="' + seriesHref(s) + '"><span>' + label + "</span>" + quoted(s) + ", " + esc(s.year) + "</a>" : "<span></span>";
+    return s ? '<a class="series-step ' + cls + '" href="' + seriesHref(s) + '"><span>' + label + "</span>" + quoted(s) + "</a>" : "<span></span>";
   }
 
   function renderSeries(el) {
@@ -141,7 +145,7 @@
         '<hr class="wall-rule">' +
         '<p class="wall-statement">' + esc(s.statement) + "</p>" +
       "</div>" +
-      '<div class="series-row">' + s.looks.map(function (l, k) { return look(s, l, k + 1); }).join("") + "</div>" +
+      '<div class="series-row" style="--ar:' + AR + '">' + s.looks.map(function (l, k) { return look(s, l, k + 1); }).join("") + "</div>" +
       '<nav class="series-steps" aria-label="Other series">' +
         neighbour(SERIES[i - 1], "← Previous series", "is-prev") +
         neighbour(SERIES[i + 1], "Next series →", "is-next") +
