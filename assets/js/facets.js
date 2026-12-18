@@ -15,25 +15,17 @@ window.PROFILE = {
   schools: ["The University of Chicago", "Vanderbilt University"]
 };
 
+// Listed in the order the header tabs show them; each facet's place in the
+// kaleidoscope is set by its own `lens`, not by this order.
 window.FACETS = [
   {
-    id: "marketing",
-    lens: "br", // position in the lens: tl, tr, bl, br
-    label: "Growth Marketing",
-    short: "Growth Marketing",
-    lines: ["Growth", "Marketing"], // how the name breaks inside the lens
-    tiny: "Marketing",
-    blurb: "Positioning, launches, campaign ROI",
-    color: "#5e2f2d",
-    status: "live"
-  },
-  {
-    id: "finance",
-    lens: "bl", // position in the lens: tl, tr, bl, br
-    label: "Finance",
-    short: "Finance",
-    blurb: "Markets, valuation, deal research",
-    color: "#36230c",
+    id: "data",
+    lens: "tl", // position in the lens: tl, tr, bl, br
+    label: "Analytics & Data Science",
+    short: "Analytics & Data Science",
+    lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
+    blurb: "Models, LLM workflows, analytics",
+    color: "#fdf5d0",
     status: "soon"
   },
   {
@@ -46,14 +38,24 @@ window.FACETS = [
     status: "soon"
   },
   {
-    id: "data",
-    lens: "tl", // position in the lens: tl, tr, bl, br
-    label: "Analytics & Data Science",
-    short: "Analytics & Data Science",
-    lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
-    blurb: "Models, LLM workflows, analytics",
-    color: "#fdf5d0",
+    id: "finance",
+    lens: "bl", // position in the lens: tl, tr, bl, br
+    label: "Finance",
+    short: "Finance",
+    blurb: "Markets, valuation, deal research",
+    color: "#36230c",
     status: "soon"
+  },
+  {
+    id: "marketing",
+    lens: "br", // position in the lens: tl, tr, bl, br
+    label: "Growth Marketing",
+    short: "Growth Marketing",
+    lines: ["Growth", "Marketing"], // how the name breaks inside the lens
+    tiny: "Marketing",
+    blurb: "Positioning, launches, campaign ROI",
+    color: "#5e2f2d",
+    status: "live"
   }
 ];
 
