@@ -11,8 +11,15 @@ clothes change. Origami photos are fitted, centred, into the same canvas.
     python3 tools/frame_fashion.py figure  <source image> <out.webp>
     python3 tools/frame_fashion.py origami <source image> <out.webp>
 
+A look drawn on a different model (another pose) can't be matched line for
+line. Read off its chin (x, y) and the bottom of its feet (y) in the source
+image instead; the model is then scaled and placed so its chin and feet
+land where the reference model's do:
+
+    python3 tools/frame_fashion.py figure-at <source image> <out.webp> <chin x> <chin y> <feet y>
+
 Needs Pillow and numpy. The reference is assets/fashion/earthlings-01.webp,
-which is already framed. Canvas: 1025 x 1770 px, pure white.
+which is already framed. Canvas: 1025 x 1830 px, pure white.
 """
 import os
 import sys
@@ -22,7 +29,9 @@ from PIL import Image, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REF = os.path.join(HERE, "..", "assets", "fashion", "earthlings-01.webp")
-W, H = 1025, 1770            # the shared canvas
+W, H = 1025, 1830            # the shared canvas
+REF_CHIN = (545, 288)        # the reference model's chin on the canvas
+REF_FEET = 1760              # ... and the bottom of its feet
 ORIGAMI_BOX = (0.86, 0.82)   # origami fits inside this share of the canvas
 
 
@@ -95,6 +104,21 @@ def frame_figure(src):
     return canvas
 
 
+def frame_figure_at(src, chin_x, chin_y, feet_y):
+    im = Image.open(src).convert("RGB")
+    im = clean_outside(im, content_box(im))
+    s = (REF_FEET - REF_CHIN[1]) / float(feet_y - chin_y)
+    dx, dy = REF_CHIN[0] - s * chin_x, REF_CHIN[1] - s * chin_y
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    x0, y0, x1, y1 = content_box(im)
+    if x0 + dx < 0 or y0 + dy < 0 or x1 + dx > W or y1 + dy > H:
+        print("warning: the look runs past the canvas edge and will be cropped", file=sys.stderr)
+    canvas = Image.new("RGB", (W, H), (255, 255, 255))
+    canvas.paste(im, (round(dx), round(dy)))
+    print("figure: scale %.3f, offset (%d, %d)" % (s, dx, dy))
+    return canvas
+
+
 def frame_origami(src):
     im = Image.open(src).convert("RGB")
     x0, y0, x1, y1 = content_box(im)
@@ -108,10 +132,15 @@ def frame_origami(src):
 
 
 def main():
-    if len(sys.argv) != 4 or sys.argv[1] not in ("figure", "origami"):
+    kind = sys.argv[1] if len(sys.argv) > 1 else ""
+    if kind == "figure-at" and len(sys.argv) == 7:
+        src, out = sys.argv[2:4]
+        img = frame_figure_at(src, *[float(v) for v in sys.argv[4:]])
+    elif kind in ("figure", "origami") and len(sys.argv) == 4:
+        src, out = sys.argv[2:]
+        img = frame_figure(src) if kind == "figure" else frame_origami(src)
+    else:
         sys.exit(__doc__)
-    kind, src, out = sys.argv[1:]
-    img = frame_figure(src) if kind == "figure" else frame_origami(src)
     # pure white stays pure white (no faint ringing round the edges)
     a = np.asarray(img).copy()
     a[(a >= 251).all(2)] = 255

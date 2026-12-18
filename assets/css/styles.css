@@ -940,6 +940,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   line-height: 1;
   letter-spacing: -0.035em;
 }
+.series-note { margin-top: 0.9rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(var(--ink-rgb), 0.7); }
 .wall-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1.4rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
 .wall-meta span:last-child { font-style: italic; }
 .wall-rule { width: 2.2rem; margin: 1.4rem 0; border: 0; border-top: 1px solid currentColor; opacity: 0.6; }
@@ -962,7 +963,9 @@ html:has(body.atelier), body.atelier { background: #fff; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
 }
-.series-card { display: block; color: #000; text-decoration: none; outline: none; }
+/* cards in a row line their panels up, even when one title runs longer */
+.series-card { display: flex; flex-direction: column; color: #000; text-decoration: none; outline: none; }
+.series-card .card-panel { margin-top: auto; }
 .card-head {
   display: block;
   margin-bottom: 0.9rem;
@@ -972,6 +975,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   text-align: left;
 }
 .card-title { font-weight: 500; }
+.card-note { display: block; margin-top: 0.2rem; font-style: italic; font-size: 0.72em; color: rgba(var(--ink-rgb), 0.65); }
 /* the panel steps through the three looks; all looks stand on its floor */
 .card-panel {
   position: relative;
@@ -1075,7 +1079,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
    canvas's width / height, set in atelier.js. */
 .series { max-width: 1240px; }
 .series-row {
-  --H: min(74vh, 616px);
+  --H: min(76.5vh, 637px);
   display: flex;
   justify-content: center;
   align-items: flex-end;

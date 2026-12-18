@@ -7,6 +7,7 @@
  * Frame each image first, so the model lines up with every other look:
  *   python3 tools/frame_fashion.py figure  <source> assets/fashion/<slug>-01.webp
  *   python3 tools/frame_fashion.py origami <source> assets/fashion/<slug>-01-origami.webp
+ * A note (optional) shows under the title, e.g. "(“Omen” 2023 reimagined)".
  * For each look give a short description of both images for screen readers.
  * Series show in the order listed.
  */
@@ -81,6 +82,29 @@ window.HER_TRIPLETS = [
       {
         figureAlt: "a pale-pink strapless dress with sculpted folds standing out at the bust and a long panel trailing out to one side at the hem, with braided red hair and red strappy shoes.",
         origamiAlt: "the folded pink paper on its own: a tall piece with fanned folds at the top and a folded panel kicking out at the bottom."
+      }
+    ]
+  },
+  {
+    slug: "persona-maze",
+    title: "Persona Maze",
+    year: "2025",
+    note: "(“Omen” 2023 reimagined)",
+    medium: "Origami",
+    statement:
+      "A series inspired by Dune. Reimagining the crossbred of Bene Gesserit and the Harkonnens.",
+    looks: [
+      {
+        figureAlt: "a long black paper dress with a full, sharply pleated skirt and a cream band wrapping the shoulders and crossing the chest, under a grey halo of looping lines.",
+        origamiAlt: "the folded black-and-cream paper on its own: a cream collar crossing over a black bodice that falls into a long, flared column of pleats."
+      },
+      {
+        figureAlt: "a short black paper dress with a wide cream collar folding down one side and an angular black panel jutting out at the hip, with a grey horned headpiece and looped bracelets.",
+        origamiAlt: "the folded black-and-cream paper on its own: a cream hooded collar over a slim black column, with a folded black panel stepping out at one side."
+      },
+      {
+        figureAlt: "a long black-and-cream paper robe with a cream front panel folding diagonally across the body and long black pleats below, with a tall grey geometric headdress and hair falling in long loops to the floor.",
+        origamiAlt: "the folded black-and-cream paper on its own: a cream wrap folding diagonally over a black robe, with long black pleats to the hem."
       }
     ]
   }

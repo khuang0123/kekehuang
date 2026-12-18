@@ -19,7 +19,7 @@
   var STEP_MS = 3000;
   // Every image is framed on one canvas by tools/frame_fashion.py, so the
   // sketched model stands in the same place, at the same size, in every look.
-  var FRAME = [1025, 1770];
+  var FRAME = [1025, 1830];
   var DIMS = ' width="' + FRAME[0] + '" height="' + FRAME[1] + '"';
   var AR = (FRAME[0] / FRAME[1]).toFixed(4);
   var VIEWS = ["On the figure", "The origami"];
@@ -39,7 +39,8 @@
     var ticks = s.looks.map(function (_, k) { return "<i" + (k === 0 ? ' class="is-on"' : "") + "></i>"; }).join("");
     return (
       '<a class="series-card" href="' + seriesHref(s) + '" data-reveal>' +
-        '<span class="card-head"><span class="card-title">' + quoted(s) + "</span></span>" +
+        '<span class="card-head"><span class="card-title">' + quoted(s) + "</span>" +
+          (s.note ? '<span class="card-note">' + esc(s.note) + "</span>" : "") + "</span>" +
         '<span class="card-panel">' +
           looks +
           '<span class="card-ticks" aria-hidden="true">' + ticks + "</span>" +
@@ -141,6 +142,7 @@
       '<div class="wall-label" data-reveal>' +
         '<p class="section-label">Series ' + two(i + 1) + "</p>" +
         '<h1 class="series-title">' + quoted(s) + "</h1>" +
+        (s.note ? '<p class="series-note">' + esc(s.note) + "</p>" : "") +
         '<p class="wall-meta"><span>' + esc(s.year) + "</span><span>" + esc(s.medium) + "</span></p>" +
         '<hr class="wall-rule">' +
         '<p class="wall-statement">' + esc(s.statement) + "</p>" +
