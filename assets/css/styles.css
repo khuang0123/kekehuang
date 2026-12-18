@@ -903,6 +903,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .brand-copy .eyebrow { margin-bottom: 0.9rem; }
 .brand-line { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
+.brand-rights { margin-top: 0.9rem; font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(var(--ink-rgb), 0.7); }
 @media (max-width: 600px) {
   .brand-hero { flex-direction: column; align-items: flex-start; }
 }

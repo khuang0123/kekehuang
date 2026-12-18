@@ -215,7 +215,7 @@
   /* ---------- interaction ---------- */
 
   function captionFor(i) {
-    if (i === "fashion") return '<span class="cap-title">The Triplets</span><span class="cap-sep">·</span>Fashion design: three pieces, one paper';
+    if (i === "fashion") return '<span class="cap-title">Her Triplets</span><span class="cap-sep">·</span>Original fashion design in origami';
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
