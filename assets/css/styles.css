@@ -258,14 +258,29 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .sector-bl { left: 0; bottom: 0; }
 .sector-br { right: 0; bottom: 0; }
 
-/* Hovered sector lights up: the pattern behind it turns brighter and more
-   vivid (no tint, which would only grey the light); the others mist over */
+/* Hovered sector turns to wet glass: the colour behind it goes vivid and a
+   touch soft, a sheen of light runs across the glass, and dew beads on it.
+   The others mist over. */
 .sector.is-active,
 .sector:focus-visible {
-  background: transparent;
-  -webkit-backdrop-filter: saturate(1.9) brightness(1.12) contrast(1.06);
-  backdrop-filter: saturate(1.9) brightness(1.12) contrast(1.06);
+  background: linear-gradient(155deg,
+    rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.08) 30%,
+    rgba(255, 255, 255, 0) 52%, rgba(255, 255, 255, 0.05) 78%, rgba(255, 255, 255, 0.16) 100%);
+  -webkit-backdrop-filter: blur(1.2px) saturate(1.85) brightness(1.1) contrast(1.05);
+  backdrop-filter: blur(1.2px) saturate(1.85) brightness(1.1) contrast(1.05);
 }
+/* dew: a tile of droplets (assets/img/dew.webp), fading in with the hover */
+.sector::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: url("../img/dew.webp") 0 0 / 240px 240px repeat;
+  transition: opacity 0.7s var(--ease);
+}
+.sector.is-active::after,
+.sector:focus-visible::after { opacity: 0.95; }
 .pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
 
 /* The facet names are drawn as curved small capitals along the inner circle
@@ -999,9 +1014,13 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 /* cards in a row line their panels up, even when one title runs longer */
 .series-card { display: flex; flex-direction: column; color: #000; text-decoration: none; outline: none; }
-.series-card .card-panel { margin-top: auto; }
 .card-head {
-  display: block;
+  /* grows to the row's tallest head; the text sits at its foot, so every
+     title in a row shares a bottom line, notes or not */
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   margin-bottom: 0.9rem;
   font-family: var(--serif);
   font-size: clamp(1.15rem, 1.6vw, 1.45rem);
