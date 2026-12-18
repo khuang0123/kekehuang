@@ -12,7 +12,7 @@ Plain HTML/CSS/JS. No build step, no dependencies.
 index.html              Landing page: one fixed kaleidoscope; scrolling changes what is inside it
 marketing/ finance/     One folder per facet (thin HTML shells)
 consulting/ data/
-fashion/                Fashion design "atelier" (placeholder lookbook)
+fashion/                Fashion design "atelier": the Snow Stains series (images in assets/fashion/)
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, facet list, colours, live/soon status
 assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
@@ -50,5 +50,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=28"/?v=29"/g' index.html */index.html   # macOS (current: v=28)
+sed -i '' 's/?v=29"/?v=30"/g' index.html */index.html   # macOS (current: v=29)
 ```

@@ -884,7 +884,45 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
    Atelier (fashion)
    ========================================================================== */
 
+/* The atelier is white all the way down, even past the ends of the page */
+html:has(body.atelier), body.atelier { background: #fff; }
 .atelier-hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+
+/* Series intro, set like a gallery wall label */
+.wall-label { max-width: 40rem; }
+.wall-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1.4rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
+.wall-meta span:last-child { font-style: italic; }
+.wall-rule { width: 2.2rem; margin: 1.4rem 0; border: 0; border-top: 1px solid currentColor; opacity: 0.6; }
+.wall-statement { max-width: 34rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.6; color: rgba(var(--ink-rgb), 0.85); }
+
+/* The looks: drawn on white, so they sit straight on the white page, unframed,
+   all the same height and standing on one ground line */
+.series { max-width: 1400px; padding-top: 0; }
+.series-row {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(1rem, 4vw, 4.5rem);
+}
+.series-look { margin: 0; text-align: center; }
+.series-look img {
+  display: block;
+  width: auto;
+  height: min(78vh, 820px);
+  max-width: 100%;
+  margin: 0 auto;
+}
+.series-look figcaption {
+  margin-top: 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+@media (max-width: 860px) {
+  .series-row { flex-direction: column; align-items: center; gap: 3.5rem; }
+  .series-look img { height: auto; width: min(78vw, 420px); max-height: 82svh; object-fit: contain; }
+}
 
 .lookbook {
   display: grid;

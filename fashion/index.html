@@ -4,42 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atelier: Fashion Design | Keke Huang</title>
-  <meta name="description" content="Keke Huang: fashion design portfolio. Collections, sketches and process.">
+  <meta name="description" content="Keke Huang: fashion design. Snow Stains (2026), a series of three origami looks.">
   <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=28">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=29">
 </head>
 <body class="facet-page atelier" data-root="../">
   <header class="site-header" id="site-header"></header>
 
   <main>
     <section class="hero atelier-hero">
-      <div class="hero-copy" data-reveal>
+      <div class="hero-copy wall-label" data-reveal>
         <p class="eyebrow">Off the clock · Fashion Design</p>
-        <h1>The <em>Atelier</em></h1>
-        <p class="hero-summary">
-          A separate room in the kaleidoscope for collections, sketches, and process: the design side of
-          the same curiosity that drives my work.
+        <h1>“Snow Stains”</h1>
+        <p class="wall-meta"><span>2026</span><span>Origami</span></p>
+        <hr class="wall-rule">
+        <p class="wall-statement">
+          In Mandarin Chinese, blood is often mispronounced as snow. There seem to be a gothic instinct in
+          treating the two motions of life as one.
         </p>
-        <p class="soon-badge"><span class="pulse" aria-hidden="true"></span>The first collection is on the cutting table.</p>
       </div>
     </section>
 
-    <section class="section">
-      <p class="section-label">Collections</p>
-      <h2 class="section-title" data-reveal>Looks <em>coming soon</em></h2>
-      <!-- Replace each placeholder <figure> with an <img> once photos are ready, e.g.
-           <figure class="look"><img src="../assets/fashion/look-01.jpg" alt="..."><figcaption>...</figcaption></figure> -->
-      <div class="lookbook">
-        <figure class="look look-1" data-reveal><div class="look-frame"></div><figcaption><span>Look 01</span>Coming soon</figcaption></figure>
-        <figure class="look look-2" data-reveal><div class="look-frame"></div><figcaption><span>Look 02</span>Coming soon</figcaption></figure>
-        <figure class="look look-3" data-reveal><div class="look-frame"></div><figcaption><span>Look 03</span>Coming soon</figcaption></figure>
-        <figure class="look look-4" data-reveal><div class="look-frame"></div><figcaption><span>Sketchbook</span>Coming soon</figcaption></figure>
-        <figure class="look look-5" data-reveal><div class="look-frame"></div><figcaption><span>Process</span>Coming soon</figcaption></figure>
-        <figure class="look look-6" data-reveal><div class="look-frame"></div><figcaption><span>Materials</span>Coming soon</figcaption></figure>
+    <section class="section series" aria-label="Snow Stains, three looks">
+      <!-- To add a look: drop the image in assets/fashion/ and copy one <figure>. -->
+      <div class="series-row">
+        <figure class="series-look" data-reveal>
+          <img src="../assets/fashion/snow-stains-01.webp" width="1094" height="1766" loading="eager"
+               alt="Look 01: a dress of folded white paper spiralling diagonally around the body, with dark red hair and red strapped boots.">
+          <figcaption>Look 01</figcaption>
+        </figure>
+        <figure class="series-look" data-reveal>
+          <img src="../assets/fashion/snow-stains-02.webp" width="906" height="1780" loading="eager"
+               alt="Look 02: a white origami dress with a high folded collar and a wide, angular skirt flaring to one side, with red ribbon-tied shoes.">
+          <figcaption>Look 02</figcaption>
+        </figure>
+        <figure class="series-look" data-reveal>
+          <img src="../assets/fashion/snow-stains-03.webp" width="744" height="1742" loading="eager"
+               alt="Look 03: a white origami shift with fan pleats across the chest and a folded panel at the hip, with red knee-high boots.">
+          <figcaption>Look 03</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -51,8 +58,8 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="../assets/js/facets.js?v=28"></script>
-  <script src="../assets/js/site.js?v=28"></script>
+  <script src="../assets/js/facets.js?v=29"></script>
+  <script src="../assets/js/site.js?v=29"></script>
   <script>
     (function () {
       Site.setAccent(ATELIER.color);
