@@ -888,8 +888,34 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 html:has(body.atelier), body.atelier { background: #fff; }
 .atelier-hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
 
+/* The brand: logo beside the name */
+.brand-hero {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.4rem, 4vw, 3.2rem);
+}
+.brand-logo {
+  flex: none;
+  width: clamp(120px, 15vw, 200px);
+  height: auto;
+  border-radius: 50%;
+  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
+}
+.brand-copy .eyebrow { margin-bottom: 0.9rem; }
+.brand-line { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
+@media (max-width: 600px) {
+  .brand-hero { flex-direction: column; align-items: flex-start; }
+}
+
 /* Series intro, set like a gallery wall label */
-.wall-label { max-width: 40rem; }
+.wall-label { max-width: 40rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.series-title {
+  font-family: var(--serif);
+  font-weight: 350;
+  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
 .wall-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1.4rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
 .wall-meta span:last-child { font-style: italic; }
 .wall-rule { width: 2.2rem; margin: 1.4rem 0; border: 0; border-top: 1px solid currentColor; opacity: 0.6; }
@@ -899,7 +925,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
    all the same height and standing on one ground line. Each look is a
    two-slide carousel (the look, then its origami); --ar is the box's
    width / height, set per look in the HTML. */
-.series { max-width: 1400px; padding-top: 0; }
+.series { max-width: 1240px; }
 .series-row {
   --H: min(74vh, 800px);
   display: flex;
