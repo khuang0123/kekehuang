@@ -890,12 +890,36 @@ html:has(body.atelier), body.atelier { background: #fff; }
 
 /* The brand: logo on top, everything centred on the page */
 .brand-hero {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   text-align: center;
   gap: clamp(1.4rem, 3vw, 2.2rem);
+  /* on arrival, only the brand: it fills the first screen */
+  min-height: calc(100vh - var(--header-h, 76px));
+  min-height: calc(100svh - var(--header-h, 76px));
+  padding-top: 3rem;
+  padding-bottom: 5rem;
 }
+.brand-cue {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(1.2rem, 4vh, 2.4rem);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.6);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.brand-cue span { animation: cue-bob 2.4s ease-in-out infinite; }
+.brand-cue:hover { color: #000; }
 .brand-logo {
   flex: none;
   width: clamp(130px, 14vw, 190px);
@@ -922,20 +946,30 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .wall-statement { max-width: 34rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.6; color: rgba(var(--ink-rgb), 0.85); }
 
 /* ---------- The series overview: three cards to a row ---------- */
-.series-index { padding-top: 0; }
+.series-index { max-width: 1560px; padding-top: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: var(--header-h, 76px); }
+.year-group + .year-group { margin-top: clamp(3.5rem, 8vw, 6rem); }
+.year-title {
+  margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
+  font-family: var(--serif);
+  font-weight: 350;
+  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-align: left;
+}
 .series-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1.2rem, 3vw, 2.6rem);
+  gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
 }
 .series-card { display: block; color: #000; text-decoration: none; outline: none; }
 .card-head {
   display: block;
   margin-bottom: 0.9rem;
   font-family: var(--serif);
-  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
   line-height: 1.2;
-  text-align: center;
+  text-align: left;
 }
 .card-title { font-weight: 500; }
 /* the panel steps through the three looks; all looks stand on its floor */
@@ -951,9 +985,9 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .card-look {
   position: absolute;
-  inset: 6% 6% 9%;
-  width: 88%;
-  height: 85%;
+  inset: 4% 4% 7%;
+  width: 92%;
+  height: 89%;
   object-fit: contain;
   object-position: center bottom;
   opacity: 0;
@@ -963,7 +997,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .card-ticks {
   position: absolute;
   left: 50%;
-  bottom: 4%;
+  bottom: 2.6%;
   display: flex;
   gap: 6px;
   translate: -50% 0;

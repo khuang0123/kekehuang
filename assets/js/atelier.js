@@ -65,9 +65,31 @@
     }, offset);
   }
 
+  // Series grouped by year, newest year first (within a year, in list order).
   function renderGrid(el) {
-    el.innerHTML = SERIES.map(card).join("");
-    el.querySelectorAll(".series-card").forEach(function (c, k) { cycle(c, (k % 3) * (STEP_MS / 3)); });
+    var years = [];
+    SERIES.forEach(function (s) { if (years.indexOf(s.year) < 0) years.push(s.year); });
+    years.sort(function (a, b) { return b.localeCompare(a, undefined, { numeric: true }); });
+    el.innerHTML = years.map(function (y) {
+      return (
+        '<section class="year-group" aria-labelledby="year-' + esc(y) + '">' +
+          '<h2 class="year-title" id="year-' + esc(y) + '" data-reveal>' + esc(y) + "</h2>" +
+          '<div class="series-grid">' + SERIES.filter(function (s) { return s.year === y; }).map(card).join("") + "</div>" +
+        "</section>"
+      );
+    }).join("");
+    el.querySelectorAll(".series-grid").forEach(function (g) {
+      g.querySelectorAll(".series-card").forEach(function (c, k) { cycle(c, (k % 3) * (STEP_MS / 3)); });
+    });
+    fitHero();
+  }
+
+  // The brand block fills the first screen (below the sticky header).
+  function fitHero() {
+    var header = document.getElementById("site-header");
+    function set() { document.documentElement.style.setProperty("--header-h", (header ? header.offsetHeight : 0) + "px"); }
+    set();
+    global.addEventListener("resize", set);
   }
 
   /* ---------- one series ---------- */

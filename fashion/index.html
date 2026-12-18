@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=37">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=38">
 </head>
 <body class="facet-page atelier" data-root="../">
   <header class="site-header" id="site-header"></header>
@@ -24,11 +24,12 @@
         <p class="brand-rights">Original fashion design in origami ©&nbsp;2014</p>
         <p class="brand-line">Every series is three pieces, all made from one kind of paper.</p>
       </div>
+      <a class="brand-cue" href="#collections">The collections <span aria-hidden="true">↓</span></a>
     </section>
 
-    <!-- Every series, three to a row. The list lives in content/fashion.js. -->
-    <section class="section series-index" aria-label="The series">
-      <div class="series-grid" id="series-grid"></div>
+    <!-- Every series, grouped by year (newest first), three to a row. The list lives in content/fashion.js. -->
+    <section class="section series-index" id="collections" aria-label="The collections">
+      <div class="series-years" id="series-grid"></div>
       <noscript><p class="wall-statement">The series need JavaScript to show.</p></noscript>
     </section>
 
@@ -40,10 +41,10 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="../assets/js/facets.js?v=37"></script>
-  <script src="../assets/js/site.js?v=37"></script>
-  <script src="../content/fashion.js?v=37"></script>
-  <script src="../assets/js/atelier.js?v=37"></script>
+  <script src="../assets/js/facets.js?v=38"></script>
+  <script src="../assets/js/site.js?v=38"></script>
+  <script src="../content/fashion.js?v=38"></script>
+  <script src="../assets/js/atelier.js?v=38"></script>
   <script>
     (function () {
       Site.setAccent(ATELIER.color);
