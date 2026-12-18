@@ -8,6 +8,7 @@
  *   python3 tools/frame_fashion.py figure  <source> assets/fashion/<slug>-01.webp
  *   python3 tools/frame_fashion.py origami <source> assets/fashion/<slug>-01-origami.webp
  * A note (optional) shows under the title, e.g. "(“Omen” 2023 reimagined)".
+ * The statement is optional too: leave it out until there is one.
  * For each look give a short description of both images for screen readers.
  * Series show in the order listed.
  */
@@ -105,6 +106,26 @@ window.HER_TRIPLETS = [
       {
         figureAlt: "a long black-and-cream paper robe with a cream front panel folding diagonally across the body and long black pleats below, with a tall grey geometric headdress and hair falling in long loops to the floor.",
         origamiAlt: "the folded black-and-cream paper on its own: a cream wrap folding diagonally over a black robe, with long black pleats to the hem."
+      }
+    ]
+  },
+  {
+    slug: "samsara",
+    title: "Samsara",
+    year: "2025",
+    medium: "Origami",
+    looks: [
+      {
+        figureAlt: "a short cream-and-white paper dress folded diagonally from one shoulder, with a white lapel at the chest and folded points at the hem, with a beaded rust-red headpiece, cuff and anklets.",
+        origamiAlt: "the folded cream-and-white paper on its own: a tall wrapped column with a white lapel near the top and folded points at the bottom."
+      },
+      {
+        figureAlt: "a long cream paper gown with a folded cape at one shoulder, a fan of pleats at the waist and a high split opening onto the white reverse, with a beaded rust-red headpiece, cuffs, thigh band and laced boots.",
+        origamiAlt: "the folded cream paper on its own: a folded cape at the top, fanned pleats at the waist and a long column falling to a white hem."
+      },
+      {
+        figureAlt: "a cream paper dress with a folded collar and a white tie at the chest, wrapping into a full, angular drape at one hip, with rust-red beaded headpiece and armbands and dotted lines traced down the body.",
+        origamiAlt: "the folded cream paper on its own: a folded collar with a white tie, above a wrapped body that swells into an angular drape at one side."
       }
     ]
   }

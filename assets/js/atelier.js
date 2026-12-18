@@ -4,7 +4,8 @@
  *   fashion/          every series as an overview card, three to a row, under
  *                     its year. Each card's panel steps through the series'
  *                     three looks (three seconds each); hovering shows the
- *                     series statement, and a click opens the series.
+ *                     series statement (if it has one), and a click opens the
+ *                     series.
  *   fashion/series/   one series (?s=<slug>): its wall label, then the three
  *                     looks, each a two-slide carousel (the look on the
  *                     figure, then the origami it was folded from).
@@ -45,7 +46,7 @@
           looks +
           '<span class="card-ticks" aria-hidden="true">' + ticks + "</span>" +
           '<span class="card-hover">' +
-            '<span class="card-statement">' + esc(s.statement) + "</span>" +
+            (s.statement ? '<span class="card-statement">' + esc(s.statement) + "</span>" : "") +
             '<span class="card-cta" aria-hidden="true">View the series →</span>' +
           "</span>" +
         "</span>" +
@@ -143,8 +144,7 @@
         '<h1 class="series-title">' + quoted(s) + "</h1>" +
         (s.note ? '<p class="series-note">' + esc(s.note) + "</p>" : "") +
         '<p class="wall-meta"><span>' + esc(s.year) + "</span><span>" + esc(s.medium) + "</span></p>" +
-        '<hr class="wall-rule">' +
-        '<p class="wall-statement">' + esc(s.statement) + "</p>" +
+        (s.statement ? '<hr class="wall-rule"><p class="wall-statement">' + esc(s.statement) + "</p>" : "") +
       "</div>" +
       '<div class="series-row" style="--ar:' + AR + '">' + s.looks.map(function (l, k) { return look(s, l, k + 1); }).join("") + "</div>" +
       '<nav class="series-steps" aria-label="Other series">' +
