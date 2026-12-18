@@ -128,5 +128,25 @@ window.HER_TRIPLETS = [
         origamiAlt: "the folded cream paper on its own: a folded collar with a white tie, above a wrapped body that swells into an angular drape at one side."
       }
     ]
+  },
+  {
+    slug: "sinking-in-dawn",
+    title: "Sinking in Dawn",
+    year: "2025",
+    medium: "Origami",
+    looks: [
+      {
+        figureAlt: "a long slate-blue paper dress with a folded collar at the neck and angular panels layered down the body to a pointed, asymmetric hem, with blue slicked-back hair, earrings and strapped shoes.",
+        origamiAlt: "the folded blue paper on its own: a slim column with a folded collar, layered panels and a pointed hem."
+      },
+      {
+        figureAlt: "a short slate-blue paper dress with a ruffle of folded triangles down the front and a flared, pleated skirt kicking out to one side, with blue curled hair and ribbon-laced shoes.",
+        origamiAlt: "the folded blue paper on its own: stacked triangular folds down the front of a bodice that flares into a fanned, pleated skirt."
+      },
+      {
+        figureAlt: "a long slate-blue paper halter gown with a tall folded neck and a wide panel wrapping diagonally around the body to the floor, with blue patterned hair, earrings and beaded anklets.",
+        origamiAlt: "the folded blue paper on its own: a tall column with a high folded neck and a broad panel twisting diagonally down to the hem."
+      }
+    ]
   }
 ];
