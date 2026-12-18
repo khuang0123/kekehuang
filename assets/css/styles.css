@@ -929,8 +929,6 @@ html:has(body.atelier), body.atelier { background: #fff; }
   box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
 }
 .brand-copy { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
-/* two lines on wide screens; on phones the text wraps where it fits */
-@media (max-width: 700px) { .brand-break { display: none; } }
 .brand-line { line-height: 1.45; margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
 /* under the tagline, a pencil ground line from one of the sketches, drawn in left to right */
 .brand-stroke {
