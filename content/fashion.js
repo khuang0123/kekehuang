@@ -170,6 +170,26 @@ window.HER_TRIPLETS = [
     ]
   },
   {
+    slug: "midas-of-the-forest",
+    title: "Midas of the Forest",
+    year: "2025",
+    medium: "Origami",
+    looks: [
+      {
+        figureAlt: "a moss-green paper midi dress flecked with gold leaf, with a fan of pleats across the neckline, a folded cuff on one arm and pleats gathered at the waist that flare into a wide skirt, with rust swept-up hair, drop earrings and wavy laced sandals.",
+        origamiAlt: "the folded green paper on its own: a column with a fanned, pleated top, a small folded tab at one side and gold flecks down the front."
+      },
+      {
+        figureAlt: "a long moss-green paper gown in deep vertical pleats with a panel draping from one shoulder, flecked with gold leaf, with a huge scribbled rust hat, a tied choker and strapped sandals.",
+        origamiAlt: "the folded green paper on its own: a column of deep pleats under a folded neckline, with a panel draped off to one side."
+      },
+      {
+        figureAlt: "a short asymmetric moss-green paper dress with a folded collar, an envelope fold at the chest marked with a patch of gold leaf and a hem sweeping out diagonally to one side, with a looped rust headpiece, an armband and lace-up sandals.",
+        origamiAlt: "the folded green paper on its own: a column with a folded collar, an envelope fold holding a patch of gold leaf and a long flap sweeping out at the bottom."
+      }
+    ]
+  },
+  {
     slug: "petal-shell",
     title: "Petal Shell",
     year: "2024",
