@@ -80,22 +80,24 @@ em { font-style: italic; }
 }
 
 
-/* Landing: the colour that fills the page on hover looks like clear glass
-   (think of a glass sphere): smooth and see-through, with no pattern or
-   texture. Light passes through and gathers at the bottom, a soft highlight
-   sits up at the top, and the edges catch a bright rim. Static. */
-body.landing .glass {
-  background:
-    radial-gradient(ellipse 95% 60% at 50% 0%, rgba(255, 255, 255, 0.2), transparent 70%),
-    radial-gradient(ellipse 95% 55% at 50% 100%, rgba(255, 255, 255, 0.26), transparent 72%),
-    linear-gradient(rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.05)),
-    var(--c);
+/* Landing: the solid colour stays exactly as it is, with a clear pane of
+   glass laid over the whole page. The pane doesn't tint the colour: it only
+   shows as a fine bright rim around its edges and a soft gloss where light
+   catches its top. Static, with no pattern. */
+body.landing .glass::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 18%,
+    rgba(255, 255, 255, 0.015) 34%, rgba(255, 255, 255, 0) 46%);
   box-shadow:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.4),
-    inset 0 0 28px rgba(255, 255, 255, 0.26),
-    inset 0 0 160px rgba(255, 255, 255, 0.12);
+    inset 0 0 0 1px rgba(255, 255, 255, 0.3),
+    inset 0 2px 0 rgba(255, 255, 255, 0.22),
+    inset 0 0 22px rgba(255, 255, 255, 0.1);
 }
-body.landing .glass::after { content: none; }
 
 /* ==========================================================================
    Landing: one fixed kaleidoscope, held up to a bright light in a dark room.
