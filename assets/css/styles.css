@@ -900,8 +900,9 @@ html:has(body.atelier), body.atelier { background: #fff; }
   /* on arrival, only the brand: it fills the first screen */
   min-height: calc(100vh - var(--header-h, 76px));
   min-height: calc(100svh - var(--header-h, 76px));
-  padding-top: 3rem;
-  padding-bottom: 5rem;
+  /* more room below than above, so the brand sits a little above centre */
+  padding-top: 2rem;
+  padding-bottom: clamp(6rem, 17vh, 10rem);
 }
 .brand-cue {
   position: absolute;
@@ -929,6 +930,16 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .brand-copy { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
 .brand-line { margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
+/* under the tagline, a pencil ground line from one of the sketches, drawn in left to right */
+.brand-stroke {
+  display: block;
+  width: clamp(220px, 24vw, 330px);
+  height: auto;
+  margin-top: 0.7rem;
+  opacity: 0.75;
+  animation: stroke-draw 1.6s cubic-bezier(0.6, 0, 0.3, 1) 0.5s both;
+}
+@keyframes stroke-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .brand-rights { margin-top: 1.7rem; font-size: clamp(0.82rem, 1.1vw, 0.95rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #000; }
 
 /* Series intro, set like a gallery wall label */
@@ -1043,7 +1054,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 @media (max-width: 600px) { .series-grid { gap: 1.8rem 0.9rem; } .card-head { font-size: 0.98rem; margin-bottom: 0.55rem; text-wrap: balance; } }
 
 /* ---------- One series page ---------- */
-.series-back { max-width: 1240px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.6rem) var(--pad) 0; }
+.series-back { max-width: 1480px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.6rem) var(--pad) 0; }
 .series-back a {
   display: inline-flex;
   align-items: center;
@@ -1077,13 +1088,13 @@ html:has(body.atelier), body.atelier { background: #fff; }
    same size in every series and the model is the same height throughout.
    Each look is a two-slide carousel (the look, then its origami); --ar is the
    canvas's width / height, set in atelier.js. */
-.series { max-width: 1240px; }
+.series { max-width: 1480px; }
 .series-row {
-  --H: min(76.5vh, 637px);
+  --H: min(82vh, 760px);
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  gap: clamp(1rem, 2.5vw, 3rem);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
 }
 .series-look {
   position: relative;
@@ -1166,8 +1177,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .look-dots button[aria-current="true"]::before { background: #000; }
 @media (max-width: 860px) {
-  .series-row { flex-direction: column; align-items: center; gap: 3.5rem; }
-  .series-look { flex: none; width: min(84vw, 440px, calc(var(--ar) * 82svh)); }
+  .series-row { flex-direction: column; align-items: center; gap: 4.5rem; }
+  .series-look { flex: none; width: min(88vw, 480px, calc(var(--ar) * 84svh)); }
 }
 
 /* ==========================================================================

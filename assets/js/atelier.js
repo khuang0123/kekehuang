@@ -140,7 +140,6 @@
     document.title = "“" + s.title + "”, " + s.year + " | Her Triplets | Keke Huang";
     el.innerHTML =
       '<div class="wall-label" data-reveal>' +
-        '<p class="section-label">Series ' + two(i + 1) + "</p>" +
         '<h1 class="series-title">' + quoted(s) + "</h1>" +
         (s.note ? '<p class="series-note">' + esc(s.note) + "</p>" : "") +
         '<p class="wall-meta"><span>' + esc(s.year) + "</span><span>" + esc(s.medium) + "</span></p>" +
