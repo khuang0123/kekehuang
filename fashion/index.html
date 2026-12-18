@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../assets/css/styles.css?v=29">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=30">
 </head>
 <body class="facet-page atelier" data-root="../">
   <header class="site-header" id="site-header"></header>
@@ -29,23 +29,55 @@
       </div>
     </section>
 
-    <section class="section series" aria-label="Snow Stains, three looks">
-      <!-- To add a look: drop the image in assets/fashion/ and copy one <figure>. -->
+    <section class="section series" aria-label="Snow Stains, three looks, each with its origami">
+      <!-- Each look is a two-slide carousel: the look on the figure, then the origami.
+           To add a look: put both images in assets/fashion/ and copy one <figure>;
+           set --ar to the wider of the two images' width / height. -->
       <div class="series-row">
-        <figure class="series-look" data-reveal>
-          <img src="../assets/fashion/snow-stains-01.webp" width="1094" height="1766" loading="eager"
-               alt="Look 01: a dress of folded white paper spiralling diagonally around the body, with dark red hair and red strapped boots.">
-          <figcaption>Look 01</figcaption>
+        <figure class="series-look" style="--ar:0.6195" data-reveal>
+          <div class="look-slides">
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-01.webp" width="1094" height="1766"
+                 alt="Look 01, on the figure: a dress of folded white paper spiralling diagonally around the body, with dark red hair and red strapped boots."></div>
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-01-origami.webp" width="962" height="1738" loading="lazy"
+                 alt="Look 01, the origami: the folded paper piece on its own: a tall column that turns into a fan of pleats at the middle and tapers to a point."></div>
+          </div>
+          <button class="look-nav look-prev" type="button" aria-label="Look 01: show the look on the figure" hidden>←</button>
+          <button class="look-nav look-next" type="button" aria-label="Look 01: show the origami" hidden>→</button>
+          <figcaption>
+            <span class="look-title">Look 01</span>
+            <span class="look-view" aria-live="polite">On the figure</span>
+            <span class="look-dots"><button type="button" aria-label="Look 01: on the figure" aria-current="true"></button><button type="button" aria-label="Look 01: the origami"></button></span>
+          </figcaption>
         </figure>
-        <figure class="series-look" data-reveal>
-          <img src="../assets/fashion/snow-stains-02.webp" width="906" height="1780" loading="eager"
-               alt="Look 02: a white origami dress with a high folded collar and a wide, angular skirt flaring to one side, with red ribbon-tied shoes.">
-          <figcaption>Look 02</figcaption>
+        <figure class="series-look" style="--ar:0.6982" data-reveal>
+          <div class="look-slides">
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-02.webp" width="906" height="1780"
+                 alt="Look 02, on the figure: a white origami dress with a high folded collar and a wide, angular skirt flaring to one side, with red ribbon-tied shoes."></div>
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-02-origami.webp" width="1180" height="1690" loading="lazy"
+                 alt="Look 02, the origami: the folded paper piece on its own: a folded collar above broad, crumpled panels that fan out to one side."></div>
+          </div>
+          <button class="look-nav look-prev" type="button" aria-label="Look 02: show the look on the figure" hidden>←</button>
+          <button class="look-nav look-next" type="button" aria-label="Look 02: show the origami" hidden>→</button>
+          <figcaption>
+            <span class="look-title">Look 02</span>
+            <span class="look-view" aria-live="polite">On the figure</span>
+            <span class="look-dots"><button type="button" aria-label="Look 02: on the figure" aria-current="true"></button><button type="button" aria-label="Look 02: the origami"></button></span>
+          </figcaption>
         </figure>
-        <figure class="series-look" data-reveal>
-          <img src="../assets/fashion/snow-stains-03.webp" width="744" height="1742" loading="eager"
-               alt="Look 03: a white origami shift with fan pleats across the chest and a folded panel at the hip, with red knee-high boots.">
-          <figcaption>Look 03</figcaption>
+        <figure class="series-look" style="--ar:0.6272" data-reveal>
+          <div class="look-slides">
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-03.webp" width="744" height="1742"
+                 alt="Look 03, on the figure: a white origami shift with fan pleats across the chest and a folded panel at the hip, with red knee-high boots."></div>
+            <div class="look-slide"><img src="../assets/fashion/snow-stains-03-origami.webp" width="1060" height="1690" loading="lazy"
+                 alt="Look 03, the origami: the folded paper piece on its own: fan pleats under two folded points at the top, with a textured band wrapping round the bottom."></div>
+          </div>
+          <button class="look-nav look-prev" type="button" aria-label="Look 03: show the look on the figure" hidden>←</button>
+          <button class="look-nav look-next" type="button" aria-label="Look 03: show the origami" hidden>→</button>
+          <figcaption>
+            <span class="look-title">Look 03</span>
+            <span class="look-view" aria-live="polite">On the figure</span>
+            <span class="look-dots"><button type="button" aria-label="Look 03: on the figure" aria-current="true"></button><button type="button" aria-label="Look 03: the origami"></button></span>
+          </figcaption>
         </figure>
       </div>
     </section>
@@ -58,8 +90,9 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="../assets/js/facets.js?v=29"></script>
-  <script src="../assets/js/site.js?v=29"></script>
+  <script src="../assets/js/facets.js?v=30"></script>
+  <script src="../assets/js/site.js?v=30"></script>
+  <script src="../assets/js/atelier.js?v=30"></script>
   <script>
     (function () {
       Site.setAccent(ATELIER.color);
