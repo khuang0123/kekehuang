@@ -18,7 +18,7 @@ window.HER_TRIPLETS = [
     year: "2026",
     medium: "Origami",
     statement:
-      "In Mandarin Chinese, blood is often mispronounced as snow. There seem to be a gothic instinct in " +
+      "In Mandarin Chinese, blood is often mispronounced as snow. There seems to be a gothic instinct in " +
       "treating the two mediums of life motions as one.",
     looks: [
       {
