@@ -280,18 +280,15 @@
 
   function inArc(a, start) { return ((a - start) % 360 + 360) % 360 < 90; }
 
-  // Which sector the pointer means. The lit sector stays lit while the pointer
-  // is over it either where it started or where it has turned to, so the turn
-  // can never knock the pointer into another sector and set off a loop.
+  // Which sector the pointer means. The sector the pointer first enters stays
+  // selected (and the lens stays turned to it) for as long as the pointer is
+  // inside the circle; to pick another, leave the circle and come back in.
   function sectorAt(e) {
     var r = pane.parentNode.getBoundingClientRect();
     var dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
     if (Math.sqrt(dx * dx + dy * dy) > r.width / 2) return -1;
+    if (typeof current === "number" && current >= 0) return current;
     var a = (Math.atan2(dy, dx) * 180) / Math.PI;
-    if (current >= 0) {
-      var L = FACETS[current].lens;
-      if (inArc(a, BASE[L]) || inArc(a, BASE[L] + TURN[L])) return current;
-    }
     for (var j = 0; j < FACETS.length; j++) if (inArc(a, BASE[FACETS[j].lens])) return j;
     return -1;
   }
