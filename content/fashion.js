@@ -148,5 +148,25 @@ window.HER_TRIPLETS = [
         origamiAlt: "the folded blue paper on its own: a tall column with a high folded neck and a broad panel twisting diagonally down to the hem."
       }
     ]
+  },
+  {
+    slug: "abandoned-lake",
+    title: "What Happens to an Abandoned Lake?",
+    year: "2025",
+    medium: "Origami",
+    looks: [
+      {
+        figureAlt: "a short lilac paper dress folded in one long column from a high collar, gathering into an angular, boxy fold at one hip, with a violet scribbled halo and ribbon-tied shoes.",
+        origamiAlt: "the folded lilac paper on its own: a tall narrow column with a folded collar, turning into a boxy fold at the bottom."
+      },
+      {
+        figureAlt: "a long lilac paper dress with a folded panel at one shoulder and fine pleats fanning down to a long, diagonal hem, with violet tied-up hair, drop earrings and looped sandals.",
+        origamiAlt: "the folded lilac paper on its own: a column with a folded flap at the top and long pleats fanning out towards the hem."
+      },
+      {
+        figureAlt: "a short one-shoulder lilac paper dress cut by one long diagonal fold, with a pointed flap at the hem, with violet handwritten loops for a headpiece and loops tied around the legs.",
+        origamiAlt: "the folded lilac paper on its own: a long column crossed by a diagonal fold, with a folded point at the shoulder and a flap at the bottom."
+      }
+    ]
   }
 ];
