@@ -62,5 +62,32 @@ window.HER_TRIPLETS = [
         origamiAlt: "the folded paper on its own: a tall narrow column with a folded collar at the top and a pale zigzag fold down its length."
       }
     ]
+  },
+  {
+    slug: "blooming",
+    title: "Blooming",
+    year: "2026",
+    medium: "Origami",
+    statement:
+      "To bloom is to tip toe into revealing and exposing. To feel the cure and lure from reflected lights. " +
+      "To be nourished, to be blinded. To wait for an exclamatory harvest, to hope for an elegant goodbye. " +
+      "The climax of a finite, a grain of the infinite. A cruel realization. A beautiful actualization.",
+    looks: [
+      {
+        figure: [1144, 1772], origami: [1264, 1590],
+        figureAlt: "a long pale-pink paper dress with a boxy bodice and a skirt of fanned diagonal pleats swinging out to one side, with red hair, earrings and strappy shoes.",
+        origamiAlt: "the folded pink paper on its own: a V-necked top falling into a wide fan of pleats that sweeps out to one side."
+      },
+      {
+        figure: [964, 1756], origami: [782, 1614],
+        figureAlt: "a pale-pink one-shoulder dress with a folded collar and fine pleats gathered at the waist, falling to an angular, layered hem, with red hair, earrings and knotted shoes.",
+        origamiAlt: "the folded pink paper on its own: a slim column with a folded collar, fine pleats gathering at the waist and pointed folds at the hem."
+      },
+      {
+        figure: [936, 1736], origami: [1144, 1586],
+        figureAlt: "a pale-pink strapless dress with sculpted folds standing out at the bust and a long panel trailing out to one side at the hem, with braided red hair and red strappy shoes.",
+        origamiAlt: "the folded pink paper on its own: a tall piece with fanned folds at the top and a folded panel kicking out at the bottom."
+      }
+    ]
   }
 ];
