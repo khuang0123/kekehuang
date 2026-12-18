@@ -921,6 +921,119 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .wall-rule { width: 2.2rem; margin: 1.4rem 0; border: 0; border-top: 1px solid currentColor; opacity: 0.6; }
 .wall-statement { max-width: 34rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.6; color: rgba(var(--ink-rgb), 0.85); }
 
+/* ---------- The series overview: three cards to a row ---------- */
+.series-index { padding-top: 0; }
+.series-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1.2rem, 3vw, 2.6rem);
+}
+.series-card { display: block; color: #000; text-decoration: none; outline: none; }
+.card-head {
+  display: block;
+  margin-bottom: 0.9rem;
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  line-height: 1.2;
+  text-align: center;
+}
+.card-title { font-weight: 500; }
+/* the panel steps through the three looks; all looks stand on its floor */
+.card-panel {
+  position: relative;
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 4px;
+  background: #fff;
+  transition: border-color 0.4s var(--ease);
+}
+.card-look {
+  position: absolute;
+  inset: 6% 6% 9%;
+  width: 88%;
+  height: 85%;
+  object-fit: contain;
+  object-position: center bottom;
+  opacity: 0;
+  transition: opacity 0.7s var(--ease);
+}
+.card-look.is-on { opacity: 1; }
+.card-ticks {
+  position: absolute;
+  left: 50%;
+  bottom: 4%;
+  display: flex;
+  gap: 6px;
+  translate: -50% 0;
+}
+.card-ticks i { display: block; width: 18px; height: 2px; background: rgba(0, 0, 0, 0.15); transition: background 0.4s; }
+.card-ticks i.is-on { background: #000; }
+/* hovering (or focusing) a card shows the series statement */
+.card-hover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.3rem;
+  padding: 10% 11%;
+  background: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.card-statement {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 14;
+  overflow: hidden;
+  font-family: var(--serif);
+  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
+  line-height: 1.6;
+  color: #111;
+}
+.card-cta { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
+.series-card:hover .card-hover,
+.series-card:focus-visible .card-hover { opacity: 1; }
+.series-card:hover .card-panel,
+.series-card:focus-visible .card-panel { border-color: #000; }
+@media (hover: none) { .card-hover { display: none; } }
+@media (max-width: 960px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .series-grid { gap: 1.8rem 0.9rem; } .card-head { font-size: 0.98rem; margin-bottom: 0.55rem; text-wrap: balance; } }
+
+/* ---------- One series page ---------- */
+.series-back { max-width: 1240px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.6rem) var(--pad) 0; }
+.series-back a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: #000;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+.series-back img { width: 40px; height: 40px; border-radius: 50%; }
+.series-back a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.atelier-series .series { padding-top: clamp(2rem, 5vw, 3.5rem); }
+.atelier-series main { padding-bottom: clamp(3.5rem, 8vw, 6rem); }
+.series-steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(3rem, 7vw, 5rem);
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.12);
+}
+.series-step { display: flex; flex-direction: column; gap: 0.3rem; color: #000; text-decoration: none; font-family: var(--serif); font-size: 1.15rem; }
+.series-step span { font-family: var(--sans); font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+.series-step.is-next { text-align: right; margin-left: auto; }
+.series-step:hover { text-decoration: underline; text-underline-offset: 5px; }
+
 /* The looks: drawn on white, so they sit straight on the white page, unframed,
    all the same height and standing on one ground line. Each look is a
    two-slide carousel (the look, then its origami); --ar is the box's

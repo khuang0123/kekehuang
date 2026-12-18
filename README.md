@@ -12,7 +12,9 @@ Plain HTML/CSS/JS. No build step, no dependencies.
 index.html              Landing page: one fixed kaleidoscope; scrolling changes what is inside it
 marketing/ finance/     One folder per facet (thin HTML shells)
 consulting/ data/
-fashion/                Her Triplets, original fashion design in origami: series of three, one paper each (images in assets/fashion/)
+fashion/                Her Triplets, original fashion design in origami: every series as an overview card
+fashion/series/         One series (?s=<slug>), its three looks with their origami
+content/fashion.js      The Her Triplets series list  <- add a series here (images in assets/fashion/)
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, facet list, colours, live/soon status
 assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
@@ -50,5 +52,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=36"/?v=37"/g' index.html */index.html   # macOS (current: v=36)
+sed -i '' 's/?v=37"/?v=38"/g' index.html */index.html */*/index.html   # macOS (current: v=37)
 ```

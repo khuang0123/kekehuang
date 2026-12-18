@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Series | Her Triplets | Keke Huang</title>
+  <meta name="description" content="A series from Her Triplets: original fashion design in origami by Keke Huang. Three looks, one kind of paper.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../assets/css/styles.css?v=37">
+</head>
+<body class="facet-page atelier atelier-series" data-root="../../">
+  <header class="site-header" id="site-header"></header>
+
+  <main>
+    <div class="series-back">
+      <a href="../"><img src="../../assets/fashion/her-triplets-logo.webp" width="640" height="640" alt=""><span>← Her Triplets</span></a>
+    </div>
+    <section class="section series" id="series-detail">
+      <noscript><p class="wall-statement">This page needs JavaScript. <a href="../">Back to Her Triplets</a></p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="../../assets/js/facets.js?v=37"></script>
+  <script src="../../assets/js/site.js?v=37"></script>
+  <script src="../../content/fashion.js?v=37"></script>
+  <script src="../../assets/js/atelier.js?v=37"></script>
+  <script>
+    (function () {
+      Site.setAccent(ATELIER.color);
+      Site.glass([{ id: "fashion", color: ATELIER.color }], "fashion");
+      Site.renderHeader("fashion");
+      Site.renderFooter();
+      Atelier.renderSeries(document.getElementById("series-detail"));
+      Site.reveal();
+    })();
+  </script>
+</body>
+</html>
