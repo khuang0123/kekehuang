@@ -168,5 +168,26 @@ window.HER_TRIPLETS = [
         origamiAlt: "the folded lilac paper on its own: a long column crossed by a diagonal fold, with a folded point at the shoulder and a flap at the bottom."
       }
     ]
+  },
+  {
+    slug: "petal-shell",
+    title: "Petal Shell",
+    year: "2025",
+    note: "(2024 reimagined)",
+    medium: "Origami",
+    looks: [
+      {
+        figureAlt: "a long one-shoulder peach paper dress with a boxy folded panel across the chest and a skirt split into two pointed, overlapping hems, with oxblood swept-up hair, drop earrings and strapped shoes.",
+        origamiAlt: "the folded peach paper on its own: a column with a square flap folded over the chest and two long pointed panels crossing at the bottom."
+      },
+      {
+        figureAlt: "a short peach paper dress with a folded collar at one shoulder, an oxblood panel down the bodice and an oxblood flare kicking out at one hip, with oxblood slicked-back hair and lace-up gladiator sandals.",
+        origamiAlt: "the folded peach-and-oxblood paper on its own: a tall column with a folded point at the top, an oxblood panel inside and an oxblood triangle flaring out at the side."
+      },
+      {
+        figureAlt: "a peach paper dress with a folded flap at one shoulder and soft pleats draping diagonally across the body to a pointed hem, with oxblood curls and strapped heels.",
+        origamiAlt: "the folded peach paper on its own: a column with a folded flap at the top and long pleats falling diagonally to a point."
+      }
+    ]
   }
 ];
