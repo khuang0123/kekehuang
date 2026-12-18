@@ -172,7 +172,7 @@ window.HER_TRIPLETS = [
   {
     slug: "petal-shell",
     title: "Petal Shell",
-    year: "2025",
+    year: "2024",
     note: "(2024 reimagined)",
     medium: "Origami",
     looks: [
