@@ -921,6 +921,11 @@ html:has(body.atelier), body.atelier { background: #fff; }
 }
 .brand-cue span { animation: cue-bob 2.4s ease-in-out infinite; }
 .brand-cue:hover { color: #000; }
+/* the logo links to Instagram */
+.brand-logo-link { flex: none; display: block; border-radius: 50%; }
+.brand-logo-link .brand-logo { display: block; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
+.brand-logo-link:hover .brand-logo { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.5); }
+.brand-logo-link:focus-visible { outline: 2px solid #000; outline-offset: 6px; }
 .brand-logo {
   flex: none;
   width: clamp(130px, 14vw, 190px);
