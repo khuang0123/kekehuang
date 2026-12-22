@@ -350,8 +350,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 /* the selected facet's name goes bold: the handwriting has no bold weight, so
    its letters are traced round in the same ink to thicken them */
 .arc-name.is-active { stroke-width: 2.6px; }
-/* every name is outlined in espresso (so butter, nearly white, reads on the light) */
-.arc-name { filter: drop-shadow(0 0 0.8px #36230c) drop-shadow(0 0 0.8px #36230c) drop-shadow(0 0 0.5px #36230c) drop-shadow(0 0 0.5px #36230c); }
+/* every name has an outline in a colour that suits it (facets.js `outline`) */
+.arc-name { filter: drop-shadow(0 0 0.8px var(--o)) drop-shadow(0 0 0.8px var(--o)) drop-shadow(0 0 0.5px var(--o)) drop-shadow(0 0 0.5px var(--o)); }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {

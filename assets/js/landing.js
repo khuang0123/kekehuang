@@ -207,9 +207,10 @@
       var q = QUAD[f.lens];
       var rows = (f.lines || [f.short]).map(function (t) { return t.toUpperCase(); });
       var g = document.createElementNS(NS, "g");
-      // each name in its facet's own colour, outlined in espresso (styles.css)
+      // each name in its facet's own colour, with its own outline colour
       g.setAttribute("class", "arc-name");
       g.style.setProperty("--c", f.color);
+      g.style.setProperty("--o", f.outline || "#36230c");
       arcSvg.appendChild(g); // in the document first, so the text can be measured
       rows.forEach(function (text, row) {
         // The outermost row of every name shares one band: the first row on top,

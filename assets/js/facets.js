@@ -46,6 +46,7 @@ window.FACETS = [
     lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
     blurb: "Models, LLM workflows, analytics",
     color: "#fdf5d0",
+    outline: "#8f6c12", // outline of the name on the lens: deep honey
     status: "soon"
   },
   {
@@ -55,6 +56,7 @@ window.FACETS = [
     short: "Consulting",
     blurb: "Strategy, economics, client impact",
     color: "#7684a2",
+    outline: "#28304a", // dark navy
     status: "soon"
   },
   {
@@ -64,6 +66,7 @@ window.FACETS = [
     short: "Finance",
     blurb: "Markets, valuation, deal research",
     color: "#36230c",
+    outline: "#c08a4a", // warm caramel
     status: "soon"
   },
   {
@@ -75,6 +78,7 @@ window.FACETS = [
     tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
     color: "#5e2f2d",
+    outline: "#d0898a", // dusty rose
     status: "live"
   }
 ];
