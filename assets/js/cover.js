@@ -457,6 +457,8 @@
   /* ---------- opening ---------- */
 
   function finish() {
+    var lensEl = document.getElementById("lens");
+    if (lensEl) lensEl.style.transform = "";
     root.classList.remove("cover-on");
     if ("inert" in viewer) viewer.inert = false;
     cover.remove();
@@ -478,10 +480,29 @@
     }
     var keys = keyframes();
     keys[0].p = restPose();
+    // What you see through the eyepiece grows with it: the lens behind the
+    // cover fills the hole and is scaled up with it until it reaches its real
+    // size; it is in its real place by the last frame.
+    var lensEl = document.getElementById("lens");
+    var holeOf = function (h) {
+      var x = 0, y = 0, a = 0;
+      for (var i = 0, j = h.length - 1; i < h.length; j = i++) {
+        var c = h[j][0] * h[i][1] - h[i][0] * h[j][1];
+        a += c; x += (h[j][0] + h[i][0]) * c; y += (h[j][1] + h[i][1]) * c;
+      }
+      return a ? { x: x / (3 * a), y: y / (3 * a), r: Math.sqrt(Math.abs(a / 2) / Math.PI) } : null;
+    };
+    var lensR = lensEl ? lensEl.offsetWidth / 2 : 0;
     var D = 3000, t0 = performance.now();
     var frame = function (now) {
       var t = Math.min(1, (now - t0) / D);
-      render(poseAt(keys, t));
+      var h = render(poseAt(keys, t));
+      var c = h && holeOf(h);
+      if (lensR && c) {
+        lensEl.style.transform = t < 1
+          ? "translate(" + (c.x - lensC[0]).toFixed(1) + "px," + (c.y - lensC[1]).toFixed(1) + "px) scale(" + Math.min(1, (c.r * 1.04) / lensR).toFixed(4) + ")"
+          : "";
+      }
       if (t < 1) requestAnimationFrame(frame);
       else finish();
     };

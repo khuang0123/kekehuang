@@ -1,11 +1,12 @@
 /*
  * Landing page: one kaleidoscope, fixed in the middle of a dark page and
  * held up to a bright light. The lens never moves; scrolling turns the tube
- * and changes what is inside it:
- *   scene 1  just the kaleidoscope; half a second later my name + LinkedIn
- *            surface in the middle, with a scroll prompt below the lens
- *   scene 2  four sectors of frosted glass, one per career facet, with my
- *            name pinned above the lens and the fashion link below it.
+ * (one way going down, back the other way going up) and changes what is in it:
+ *   stop 0     just the kaleidoscope, with "scroll to read Keke's story" below
+ *   stops 1-3  my story, one passage per scroll (PROFILE.story)
+ *   stop 4     four sectors of frosted glass, one per career facet, my name
+ *              above the lens, and fashion design in a small half-lens at the
+ *              right edge of the screen (the bottom edge on phones).
  * Hovering a sector turns the tube so it points straight up (or down), makes
  * its pattern brighter and more vivid, tints the kaleidoscope, and turns the
  * page background into that facet's colour.
@@ -13,24 +14,32 @@
 (function () {
   "use strict";
 
-  var intro = document.getElementById("intro");
   var cue = document.getElementById("scroll-cue");
+  var light = document.getElementById("inner-light");
+  var storyBox = document.getElementById("story");
   var pane = document.getElementById("pane");
   var caption = document.getElementById("caption");
   var atelier = document.getElementById("atelier-link");
-  var scene2 = [document.getElementById("topbar"), document.getElementById("foot")];
+  var lastScene = [document.getElementById("topbar"), document.getElementById("foot"), atelier];
+  var STOPS = 4; // stop 4 (the facets) is the last
   var canHover = window.matchMedia("(hover: hover)").matches;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- scene 1 content (from PROFILE) ---------- */
+  /* ---------- content (from PROFILE) ---------- */
 
-  ["intro-li", "topbar-li"].forEach(function (id) {
-    var a = document.getElementById(id);
-    a.href = PROFILE.linkedin;
-    a.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
+  var topLi = document.getElementById("topbar-li");
+  topLi.href = PROFILE.linkedin;
+  topLi.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
+
+  var passages = (PROFILE.story || []).slice(0, 3).map(function (text) {
+    var el = document.createElement("p");
+    el.className = "story-text";
+    el.textContent = text;
+    storyBox.appendChild(el);
+    return el;
   });
 
-  // Only the kaleidoscope at first; the name surfaces a second later.
+  // Only the kaleidoscope at first; the scroll prompt comes in below it.
   function startIntro() {
     setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
   }
@@ -62,7 +71,20 @@
     pointer: false
   });
 
-  /* ---------- scene 2: the four sectors (position set by each facet's `lens`) ---------- */
+  // fashion design: a smaller kaleidoscope in the original paper colours
+  var kA = new Kaleidoscope(document.getElementById("kaleido-atelier"), {
+    palette: ["#e0507f", "#2c9c82", "#6474db", "#e39a2c"],
+    segments: 12,
+    count: 30,
+    sizeScale: 1,
+    sparkles: 0,
+    alpha: 0.5,
+    light: true,
+    static: true,
+    pointer: false
+  });
+
+  /* ---------- stop 4: the four sectors (position set by each facet's `lens`) ---------- */
 
   var sectors = [];
   var leaving = false;
@@ -116,9 +138,10 @@
   function buildArcs(scale) {
     scale = scale || 1;
     var lensPx = pane.offsetWidth || 600;
-    var fs = Math.max(26.5, 11000 / lensPx) * scale; // ~2.65% of the lens, never under 11px
-    var track = 0.22 * fs;                            // letter-spacing
-    var cap = 0.68 * fs, lh = 1.75 * fs;
+    // sized for the handwriting, whose capitals are small for its size
+    var fs = Math.max(40, 16000 / lensPx) * scale;   // ~4% of the lens, never under ~16px
+    var track = 0.12 * fs;                            // letter-spacing
+    var cap = 0.55 * fs, lh = 1.2 * fs;
     var R1 = 262;                                     // first row: same band in every sector
     var gap = 14 + 0.3 * fs;                          // clearance kept from each divider
     arcSvg.innerHTML = "";
@@ -183,7 +206,7 @@
   /* ---------- scrolling turns the tube ---------- */
 
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var scene = 0;
+  var scene = -1;
   var ticking = false;
   function clamp01(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
   function ease(v) { return v * v * (3 - 2 * v); }
@@ -195,30 +218,41 @@
     el.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? -1 : 0; });
   }
 
+  // How much of something to show at scroll position p, peaking at `at`.
+  function near(p, at, half) { return ease(clamp01(1 - Math.abs(p - at) / half)); }
+
   function onScroll() {
     ticking = false;
-    var p = clamp01(window.scrollY / Math.max(1, window.innerHeight)); // 0 = scene 1, 1 = scene 2
+    // 0 = just the lens, 1-3 = the story, 4 = the facets
+    var p = Math.max(0, Math.min(STOPS, window.scrollY / Math.max(1, window.innerHeight)));
     k.setTurn(p);
+    kA.setTurn(-p * 0.6);
 
-    var out = ease(clamp01(p / 0.42));          // scene 1 leaves...
-    var inn = ease(clamp01((p - 0.42) / 0.45));  // ...then scene 2 arrives
-    intro.style.opacity = (1 - out).toFixed(3);
-    cue.style.opacity = (1 - out).toFixed(3);
-    intro.style.transform = reduce ? "" : "scale(" + (1 + out * 0.12).toFixed(4) + ")";
+    cue.style.opacity = (1 - ease(clamp01(p / 0.4))).toFixed(3);
+    // the circle of light the words sit on comes up with the first passage
+    light.style.opacity = ease(clamp01((p - 0.15) / 0.6)).toFixed(3);
+    passages.forEach(function (el, i) {
+      var v = near(p, i + 1, 0.62);
+      el.style.opacity = v.toFixed(3);
+      el.style.transform = reduce ? "" : "scale(" + (0.9 + 0.1 * v).toFixed(4) + ")";
+      el.style.filter = reduce || v > 0.98 ? "" : "blur(" + ((1 - v) * 5).toFixed(2) + "px)";
+    });
+    var inn = ease(clamp01((p - (STOPS - 0.62)) / 0.62));
     pane.style.opacity = inn.toFixed(3);
-    scene2.forEach(function (el) {
+    lastScene.forEach(function (el) {
       el.style.opacity = inn.toFixed(3);
       el.classList.toggle("is-on", inn > 0.01);
     });
+    atelier.style.setProperty("--in", inn.toFixed(3));
 
-    var next = p > 0.5 ? 2 : 1;
+    var next = Math.round(p);
     if (next !== scene) {
       scene = next;
-      setInert(intro, scene !== 1);
-      setInert(cue, scene !== 1);
-      setInert(pane, scene !== 2);
-      scene2.forEach(function (el) { setInert(el, scene !== 2); });
-      if (scene !== 2) setActive(-1);
+      setInert(cue, scene !== 0);
+      passages.forEach(function (el, i) { el.setAttribute("aria-hidden", scene === i + 1 ? "false" : "true"); });
+      setInert(pane, scene !== STOPS);
+      lastScene.forEach(function (el) { setInert(el, scene !== STOPS); });
+      if (scene !== STOPS) setActive(-1);
     }
   }
   window.addEventListener("scroll", function () {
@@ -271,7 +305,7 @@
     setActive(i);
     leaving = true;
     document.body.classList.add("is-leaving");
-    k.burst(650).then(function () { window.location.href = href; });
+    (i === "fashion" ? kA : k).burst(650).then(function () { window.location.href = href; });
   }
 
   function plainClick(e) {
@@ -307,7 +341,7 @@
     return -1;
   }
   function track(e) {
-    if (scene !== 2 || leaving) return;
+    if (scene !== STOPS || leaving) return;
     var j = sectorAt(e);
     if (j !== current) setActive(j);
   }
@@ -326,7 +360,7 @@
   });
 
   document.addEventListener("keydown", function (e) {
-    if (e.metaKey || e.ctrlKey || e.altKey || scene !== 2) return;
+    if (e.metaKey || e.ctrlKey || e.altKey || scene !== STOPS) return;
     var n = parseInt(e.key, 10);
     // 1–4 follow the lens in reading order: top-left, top-right, bottom-left, bottom-right.
     if (n >= 1 && n <= byPos.length) go(FACETS[byPos[n - 1]].id + "/", byPos[n - 1]);

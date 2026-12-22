@@ -2,6 +2,12 @@
    Keke Huang — Kaleidoscope portfolio
    ========================================================================== */
 
+@font-face {
+  font-family: "Reenie Beanie";
+  src: url("../fonts/reenie-beanie.woff2") format("woff2");
+  font-display: swap;
+}
+
 :root {
   --night: #0b0a10;
   --text: #f6f3fb;
@@ -14,6 +20,9 @@
   --accent: #eb94b2;
   --accent-ink: #f3c2d3;
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  /* Handwriting, for the landing page. A stand-in for now: once there is a
+     font made from my own handwriting, add its @font-face as "Keke Hand". */
+  --hand: "Keke Hand", "Reenie Beanie", "Bradley Hand", cursive;
   /* One typeface across the site: the serif used for the name. */
   --sans: var(--serif);
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -142,13 +151,15 @@ html.cover-on .cover.is-opening { background: transparent; }
 /* ==========================================================================
    Landing: one fixed kaleidoscope, held up to a bright light in a dark room.
    Scrolling turns the tube and changes what you see through it:
-   scene 1 = who I am, scene 2 = the four facets.
+   stop 0 = just the lens, stops 1-3 = my story, stop 4 = the four facets
+   (plus fashion design in a small half-lens). All text is handwritten.
    ========================================================================== */
 
 body.landing { min-height: 100vh; min-height: 100svh; overflow-x: hidden; background: #000; }
 html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
 
-/* The page scrolls past two invisible "stops"; the viewer itself never moves. */
+/* The page scrolls past five invisible "stops"; the viewer itself never moves. */
+html:has(body.landing) { scroll-snap-type: y mandatory; }
 .scroll-track { position: relative; z-index: 0; }
 .scroll-stop { height: 100vh; height: 100svh; scroll-snap-align: start; }
 
@@ -164,6 +175,8 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   text-align: center;
 }
 .viewer > * { pointer-events: auto; }
+body.landing .viewer, body.landing .atelier-lens { font-family: var(--hand); }
+body.landing .viewer { --top: 112px; }
 
 /* ---------- The lens ---------- */
 
@@ -198,22 +211,8 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   box-shadow: inset 0 0 0 2px #000, inset 0 0 calc(var(--D) * 0.05) calc(var(--D) * 0.012) rgba(0, 0, 0, 0.6);
 }
 
-/* ---------- Scene 1: who I am, printed on frosted glass ---------- */
-
-.intro {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 0 14cqw;
-  color: #16141b;
-  will-change: opacity, transform;
-}
-/* One circle of light inside the kaleidoscope, shared by both scenes:
-   it holds up the name first, then the four facet names. */
+/* One circle of light inside the kaleidoscope: the story is written on it,
+   and later it holds up the four facet names. Faded in by scrolling. */
 .inner-light {
   position: absolute;
   left: 50%;
@@ -230,46 +229,32 @@ html:has(body.landing) { background: #000; scroll-snap-type: y proximity; }
   -webkit-mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
   mask-image: radial-gradient(closest-side, #000 86%, transparent 100%);
   opacity: 0;
-  scale: 0.6;
-  transition: opacity 2.6s var(--ease), scale 3.2s var(--ease);
 }
-body.intro-ready .inner-light { opacity: 1; scale: 1; }
-/* Nothing but the kaleidoscope at first; then the name drifts in from afar:
-   small and out of focus, growing closer and sharper. */
-.intro > * {
-  opacity: 0;
-  transform: scale(0.55);
-  filter: blur(6px);
-  transition: opacity 2.6s var(--ease), transform 3.2s var(--ease), filter 2.6s var(--ease);
-}
-.intro-li { transition-delay: 0.35s; }
-body.intro-ready .intro > * { opacity: 1; transform: none; filter: none; }
-.intro-name {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(2.2rem, 10.5cqw, 6rem);
-  line-height: 0.95;
-  letter-spacing: -0.035em;
-  color: #0d0c10;
-  text-shadow: 0 0 1px rgba(255, 255, 255, 0.9), 0 0 18px rgba(255, 255, 255, 0.95);
-}
-.intro-li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35em;
-  margin-top: 2.8cqw;
-  font-size: clamp(0.64rem, 1.6cqw, 0.85rem);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: #2a2730;
-  text-shadow: 0 0 10px rgba(255, 255, 255, 0.95);
-  border-bottom: 1px solid transparent;
-  padding-bottom: 0.2rem;
-}
-.intro-li:hover, .intro-li:focus-visible { color: #0d0c10; border-color: currentColor; outline: none; }
 
-/* Scene 1 prompt, outside the lens at the bottom of the page */
+/* ---------- Stops 1-3: my story, one passage at a time ---------- */
+
+.story {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.story-text {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 52cqw;
+  translate: -50% -50%;
+  font-size: clamp(1.5rem, 6cqw, 3.2rem);
+  line-height: 1.1;
+  text-align: center;
+  text-wrap: balance;
+  color: #16141b;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Stop 0 prompt, outside the lens at the bottom of the page */
 .scroll-cue {
   grid-row: 3;
   grid-column: 1;
@@ -281,16 +266,17 @@ body.intro-ready .intro > * { opacity: 1; transform: none; filter: none; }
   padding: 0 1.25rem;
   color: #fff;
   text-decoration: none;
-  font-size: clamp(1.1rem, 2.1vw, 1.5rem);
-  line-height: 1.3;
+  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  line-height: 1.1;
 }
-.scroll-cue em, .scroll-cue .cue-arrow { opacity: 0; transition: opacity 2s var(--ease) 1.4s; }
-body.intro-ready .scroll-cue em { opacity: 1; }
+.scroll-cue .cue-text, .scroll-cue .cue-arrow { opacity: 0; transition: opacity 2s var(--ease) 0.6s; }
+.cue-arrow { font-family: var(--serif); font-size: 0.8em; }
+body.intro-ready .scroll-cue .cue-text,
 body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
-.cue-arrow { font-size: 1.1em; animation: cue-bob 2.4s ease-in-out infinite; }
+.cue-arrow { animation: cue-bob 2.4s ease-in-out infinite; }
 @keyframes cue-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 0.35em; } }
 
-/* ---------- Scene 2: the four facets on panes of frosted glass ---------- */
+/* ---------- Stop 4: the four facets on panes of frosted glass ---------- */
 
 .pane {
   position: absolute;
@@ -347,9 +333,9 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   pointer-events: none;
 }
 .arc-name {
-  font-family: var(--serif);
-  font-weight: 600;
-  letter-spacing: 0.22em;
+  font-family: var(--hand);
+  font-weight: 400;
+  letter-spacing: 0.12em;
   fill: #0d0c10;
   transition: opacity 0.4s;
 }
@@ -415,7 +401,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   pointer-events: none;
 }
 
-/* ---------- Around the lens (scene 2 only): name on top, caption + fashion below ---------- */
+/* ---------- Around the lens (stop 4 only): name on top, caption below ---------- */
 
 .topbar {
   grid-row: 1;
@@ -428,20 +414,16 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   transition: color 0.6s var(--ease);
 }
 .topbar-name {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(1.6rem, 3vw, 2.1rem);
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.3rem, 4.2vw, 3rem);
+  line-height: 0.9;
   color: inherit;
   text-decoration: none;
 }
 .topbar-li {
   display: inline-flex;
   gap: 0.35em;
-  font-size: 0.68rem;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
+  font-size: 1.15rem;
+  letter-spacing: 0.06em;
   text-decoration: none;
   color: inherit;
   opacity: 0.72;
@@ -460,8 +442,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   align-items: center;
   padding: 0 0.75rem;
 }
-.scene-2 { opacity: 0; visibility: hidden; }
-.scene-2.is-on { visibility: visible; }
+.scene-last { opacity: 0; visibility: hidden; }
+.scene-last.is-on { visibility: visible; }
 
 .caption {
   display: flex;
@@ -473,32 +455,65 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   max-width: 40rem;
   margin-top: 0.5rem;
   padding: 0 1rem;
-  font-size: 0.95rem;
-  line-height: 1.4;
+  font-size: 1.35rem;
+  line-height: 1.15;
   color: var(--muted);
 }
 .cap-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
-.cap-title { font-family: var(--serif); font-size: 1.15rem; color: var(--text); }
+.cap-title { font-size: 1.6rem; color: var(--text); }
 .cap-sep { color: var(--faint); }
 
-.atelier-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.85rem;
-  margin-top: 0.4rem;
-  padding: 0.7rem 1.2rem 0.7rem 1.3rem;
-  border-radius: 999px;
+/* Fashion design: a smaller lens, half of it out past the right edge.
+   --in (0..1, set while scrolling) slides it in at the last stop. */
+.atelier-lens {
+  --S: min(46vh, 34vw, 420px);
+  position: fixed;
+  z-index: 2;
+  right: 0;
+  top: 50%;
+  width: var(--S);
+  height: var(--S);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  container-type: size;
+  translate: calc(50% + (1 - var(--in, 0)) * 55%) -50%;
+  background: #000;
   text-decoration: none;
-  color: var(--text);
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(255, 255, 255, 0.04);
-  transition: border-color 0.3s, background 0.3s, transform 0.4s var(--ease), color 0.6s var(--ease);
+  color: #16141b;
+  outline: none;
+  transition: scale 0.5s var(--ease);
 }
-.atelier-link:hover, .atelier-link:focus-visible { transform: translateY(-2px); }
-.atelier-kicker { font-size: 0.64rem; line-height: 1; letter-spacing: 0.18em; text-transform: uppercase; opacity: 0.7; }
-.atelier-title { font-family: var(--serif); font-size: 1rem; }
-.atelier-arrow { opacity: 0.8; transition: transform 0.4s var(--ease); }
-.atelier-link:hover .atelier-arrow { transform: translateX(4px); }
+.atelier-lens canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; clip-path: circle(calc(50% - 2px)); }
+.atelier-lens::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle closest-side, transparent 62%, rgba(0, 0, 0, 0.16) 76%, rgba(0, 0, 0, 0.5) 90%, #000 100%);
+  box-shadow: inset 0 0 0 2px #000;
+}
+/* the name sits on a small pool of light, in the half that is on screen */
+.atelier-label {
+  position: absolute;
+  z-index: 2;
+  left: 25%;
+  top: 50%;
+  translate: -50% -50%;
+  padding: 1.2em 0.9em;
+  border-radius: 50%;
+  font-size: clamp(1.3rem, 8cqw, 2.1rem);
+  line-height: 0.95;
+  text-align: center;
+  white-space: nowrap;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0));
+  transition: background 0.4s var(--ease);
+}
+.atelier-lens:hover canvas,
+.atelier-lens:focus-visible canvas { filter: saturate(1.7) brightness(1.1); }
+.atelier-lens:hover, .atelier-lens:focus-visible { scale: 1.04; }
 
 /* Hovering a light colour (butter) flips the text around the lens to dark */
 .caption, .cap-title { transition: color 0.6s var(--ease); }
@@ -507,21 +522,26 @@ body.landing.tone-light .caption { color: rgba(22, 20, 27, 0.66); }
 body.landing.tone-light .cap-title { color: #16141b; }
 body.landing.tone-light .cap-sep { color: rgba(22, 20, 27, 0.4); }
 body.landing.tone-light .cap-dot { box-shadow: 0 0 0 1px rgba(22, 20, 27, 0.3); }
-body.landing.tone-light .atelier-link { color: #16141b; border-color: rgba(22, 20, 27, 0.25); background: rgba(255, 255, 255, 0.3); }
-body.landing .atelier-link:hover,
-body.landing .atelier-link:focus-visible { background: #fff; color: #000; border-color: #fff; outline: none; }
-body.landing.tone-light .atelier-link:hover,
-body.landing.tone-light .atelier-link:focus-visible { border-color: #000; }
 
 .noscript-links { position: relative; z-index: 2; display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; padding: 1rem; }
 .noscript-links a { color: #fff; }
 
-body.is-leaving .scene-2,
+body.is-leaving .scene-last,
 body.is-leaving .pane { opacity: 0 !important; transition: opacity 0.4s var(--ease); }
 
 @media (max-width: 640px) {
-  .viewer { --top: 80px; --foot: 160px; }
-  .atelier-link { flex-wrap: wrap; justify-content: center; border-radius: 22px; gap: 0.35rem 0.7rem; }
+  body.landing .viewer { --top: 100px; --foot: 200px; }
+  /* phones: the fashion lens rises from the bottom edge instead */
+  .atelier-lens {
+    --S: min(52vw, 230px);
+    right: auto;
+    top: auto;
+    left: 50%;
+    bottom: 0;
+    translate: -50% calc(50% + (1 - var(--in, 0)) * 55%);
+  }
+  .atelier-label { left: 50%; top: 25%; font-size: clamp(1.2rem, 9cqw, 1.7rem); }
+  .foot { align-self: start; }
 }
 
 /* ==========================================================================

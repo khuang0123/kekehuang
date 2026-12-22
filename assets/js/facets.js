@@ -10,6 +10,13 @@ window.PROFILE = {
   linkedin: "https://www.linkedin.com/in/kekehuang",
   linkedinLabel: "linkedin.com/in/kekehuang",
   tagline: "One career, seen through many facets.",
+  // My story on the landing page: one passage per scroll, three scrolls.
+  // Placeholders for now; replace each string with the real text.
+  story: [
+    "Placeholder: the first part of my story goes here, a sentence or two about where it starts.",
+    "Placeholder: the second part goes here, what I learned along the way.",
+    "Placeholder: the third part goes here, and where it leads next."
+  ],
   // Not shown on the landing page at the moment; kept here for later use.
   companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Consulting"],
   schools: ["The University of Chicago", "Vanderbilt University"]
