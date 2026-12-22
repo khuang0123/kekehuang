@@ -39,7 +39,6 @@
   var INK = "#2a2933";
   var C = {
     pink: ["#f47fa9", "#e0507f"],
-    teal: ["#4cc4a6", "#2c9c82"],
     blue: ["#8b98f2", "#6474db"],
     gold: ["#f4c152", "#e39a2c"],
     kraft: ["#dcbc8e", "#c49a62"],
@@ -52,149 +51,32 @@
     return 1 + 0.014 * Math.sin(3 * phi + seed) + 0.009 * Math.sin(7 * phi + seed * 2.3);
   }
 
-  // The pattern wrapped round the tube, in (u along the tube, phi round it);
-  // the tube's radius is 1, so both are lengths on its surface.
-  // A Chinese cloud-scroll design: a medallion of cloud heads, petals and
-  // curls on the front and back, scrolling vine borders round each end, and
-  // small cloud heads between. Filled shapes are drawn in pastel with ink
-  // edges; the curling lines are drawn in pastel colour.
-  var motifs = [];    // filled shapes: { pts, col, sharp }
-  var curls = [];     // coloured lines: { pts, col, w }
+  // The pattern wrapped round the tube, in (u along the tube, phi round it;
+  // the tube's radius is 1, so both are lengths on its surface): colour
+  // blocks, like a 1960s colour-block shift dress. White panels split by
+  // thick black lines, a few of them filled in. The two bands at the ends
+  // (outside BANDS) stay plain white.
   var TAU = Math.PI * 2;
-
-  // place a shape given in local (x out, y across) coords at (u, phi), turned by a
-  function put(u, phi, a, s, pts) {
-    var c = Math.cos(a), sn = Math.sin(a);
-    return pts.map(function (q) { return [u + s * (q[0] * c - q[1] * sn), phi + s * (q[0] * sn + q[1] * c)]; });
-  }
-  // a pointed petal from x=0 to x=1, widest in the middle
-  function petalPts(w) {
-    var pts = [], t;
-    for (t = 0; t <= 10; t++) pts.push([t / 10, w * Math.pow(Math.sin(Math.PI * t / 10), 1.25)]);
-    for (t = 9; t >= 1; t--) pts.push([t / 10, -w * Math.pow(Math.sin(Math.PI * t / 10), 1.25)]);
-    return pts;
-  }
-  // a cloud head (ruyi): a heart whose point faces the centre, x from 0 to ~1
-  function cloudPts() {
-    var pts = [];
-    for (var i = 0; i < 40; i++) {
-      var t = (i / 40) * TAU;
-      var hx = 16 * Math.pow(Math.sin(t), 3);
-      var hy = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
-      pts.push([(hy + 17) / 30, hx / 30]);
-    }
-    return pts;
-  }
-  // a curl: an inward spiral from p0 round the centre c, `turns` times, dir +1/-1
-  function spiral(p0, c, turns, dir, end) {
-    var r0 = Math.hypot(p0[0] - c[0], p0[1] - c[1]), a0 = Math.atan2(p0[1] - c[1], p0[0] - c[0]);
-    var n = Math.max(12, Math.round(turns * 26)), pts = [];
-    for (var k = 0; k <= n; k++) {
-      var t = k / n, r = r0 * (1 - (1 - (end || 0.18)) * t), a = a0 + dir * t * turns * TAU;
-      pts.push([c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]);
-    }
-    return pts;
-  }
-  function curl(pts, col, w) { curls.push({ pts: pts, col: col, w: w || 0.55 }); }
-
-  function medallion(u0, p0) {
-    var s = 1.22;
-    // cloud heads on the diagonals, each with a pair of curls inside
-    for (var i = 0; i < 4; i++) {
-      var a = Math.PI / 4 + (i * Math.PI) / 2, ca = Math.cos(a), sa = Math.sin(a);
-      motifs.push({ pts: put(u0 + 0.2 * s * ca, p0 + 0.2 * s * sa, a, 0.42 * s, cloudPts()), col: C.pink });
-      [-1, 1].forEach(function (side) {
-        var c = [u0 + 0.47 * s * ca - side * 0.075 * s * sa, p0 + 0.47 * s * sa + side * 0.075 * s * ca];
-        var st = [u0 + 0.36 * s * ca, p0 + 0.36 * s * sa];
-        curl(spiral(st, c, 1.15, side, 0.25), INK, 0.3);
-      });
-    }
-    // pointed petals on the axes, with a little diamond beyond each
-    for (i = 0; i < 4; i++) {
-      a = (i * Math.PI) / 2;
-      motifs.push({ pts: put(u0 + 0.1 * s * Math.cos(a), p0 + 0.1 * s * Math.sin(a), a, 0.36 * s, petalPts(0.24)), col: C.gold });
-      motifs.push({ pts: put(u0 + 0.52 * s * Math.cos(a), p0 + 0.52 * s * Math.sin(a), a, 0.11 * s, [[0, 0], [0.6, 0.42], [1.2, 0], [0.6, -0.42]]), col: C.teal, sharp: true });
-    }
-    // a little cloud in each corner: two curls rolling apart from one stroke
-    for (i = 0; i < 4; i++) {
-      a = Math.PI / 4 + (i * Math.PI) / 2;
-      var ca2 = Math.cos(a), sa2 = Math.sin(a), mid = [u0 + 0.84 * s * ca2, p0 + 0.84 * s * sa2];
-      [-1, 1].forEach(function (side) {
-        var c = [mid[0] - side * 0.1 * s * sa2 - 0.02 * s * ca2, mid[1] + side * 0.1 * s * ca2 - 0.02 * s * sa2];
-        curl(spiral(mid, c, 1.25, side, 0.2), C.blue[1], 0.45);
-      });
-      curl([[mid[0] + 0.02 * s * ca2, mid[1] + 0.02 * s * sa2], [mid[0] + 0.13 * s * ca2, mid[1] + 0.13 * s * sa2]], C.blue[1], 0.45);
-    }
-    // the eye in the middle
-    var eye = [];
-    for (i = 0; i < 16; i++) eye.push([u0 + 0.085 * s * Math.cos((i / 16) * TAU), p0 + 0.085 * s * Math.sin((i / 16) * TAU)]);
-    motifs.push({ pts: eye, col: C.blue });
-    // outside: back-to-back scrolls on each axis, curling away from each other
-    for (i = 0; i < 4; i++) {
-      a = (i * Math.PI) / 2;
-      var ax = [Math.cos(a), Math.sin(a)], nx = [-Math.sin(a), Math.cos(a)];
-      [-1, 1].forEach(function (side) {
-        var st = [u0 + 0.66 * s * ax[0], p0 + 0.66 * s * ax[1]];
-        var c = [st[0] + side * 0.17 * s * nx[0] - 0.03 * s * ax[0], st[1] + side * 0.17 * s * nx[1] - 0.03 * s * ax[1]];
-        curl(spiral(st, c, 1.35, -side, 0.15), C.blue[1], 0.5);
-      });
-    }
-  }
-  // a frame round the medallion: wavy sides, and at each corner a curl
-  // turning in on itself (the cloud-scroll corner)
-  function frame(u0, p0) {
-    var h = 1.12, side = [], k;
-    for (var e = 0; e < 4; e++) {
-      var a = (e * Math.PI) / 2, ax = [Math.cos(a), Math.sin(a)], nx = [-Math.sin(a), Math.cos(a)];
-      side = [];
-      for (k = 0; k <= 30; k++) {
-        var t = -0.78 + (k / 30) * 1.56;
-        var off = h + 0.05 * Math.sin(t * Math.PI * 2.6);
-        side.push([u0 + off * ax[0] + t * h * nx[0], p0 + off * ax[1] + t * h * nx[1]]);
-      }
-      curl(side, C.teal[1], 0.5);
-      // corner curl, from the end of this side in towards the centre
-      var end = side[side.length - 1];
-      var c = [u0 + 0.9 * h * ax[0] + 0.99 * h * nx[0], p0 + 0.9 * h * ax[1] + 0.99 * h * nx[1]];
-      curl(spiral(end, c, 1.6, -1, 0.12), C.teal[1], 0.5);
-      var st = side[0];
-      var c2 = [u0 + 0.9 * h * ax[0] - 0.99 * h * nx[0], p0 + 0.9 * h * ax[1] - 0.99 * h * nx[1]];
-      curl(spiral(st, c2, 1.6, 1, 0.12), C.teal[1], 0.5);
-    }
-  }
-  [0, Math.PI].forEach(function (back) {
-    medallion(0, back);
-    frame(0, back);
-    // small cloud heads between the medallions, facing along the tube
-    [-1, 1].forEach(function (side) {
-      [back + Math.PI / 2].forEach(function (ph) {
-        motifs.push({ pts: put(side * 0.18, ph, side > 0 ? 0 : Math.PI, 0.36, cloudPts()), col: C.teal });
-      });
-    });
-  });
-
-  // scrolling vine borders round each end: a wavy stem with a curl off every
-  // crest and trough, alternating sides, and a gold leaf between
-  var VINES = [-1.72, 1.72];
-  VINES.forEach(function (u0, vi) {
-    var n = 9, A = 0.1, stem = [];
-    for (var k = 0; k <= 180; k++) {
-      var ph = (k / 180) * TAU;
-      stem.push([u0 + A * Math.sin(n * ph), ph]);
-    }
-    curl(stem, C.pink[1], 0.5);
-    for (var j = 0; j < 2 * n; j++) {
-      var side = j % 2 ? -1 : 1;
-      var pc = (Math.PI / 2 + j * Math.PI) / n;           // a crest (side +1) or trough (-1)
-      var st = [u0 + side * A, pc];
-      var c = [u0 + side * (A + 0.13), pc + 0.1];
-      curl(spiral(st, c, 1.3, side * (vi ? 1 : -1) * -1, 0.16), C.pink[1], 0.45);
-      // a little leaf on the downslope
-      var pl = pc + Math.PI / (2 * n);
-      var la = (side > 0 ? Math.PI : 0) + side * 0.55;
-      motifs.push({ pts: put(u0 - 0.035 * Math.cos(la), pl - 0.035 * Math.sin(la), la, 0.27, petalPts(0.3)), col: C.gold, soft: true });
-    }
-  });
+  var GRID = {
+    // black lines all the way round the tube
+    rings: [-1.5, 0.5],
+    // black lines along the tube, at phi, from u0 to u1
+    segs: [
+      [-2.14, -1.5, 0.6], [-2.14, -1.5, 3.4],
+      [-1.5, 0.5, -0.95], [-1.5, 0.5, 0.78], [-1.5, 0.5, 2.3],
+      [0.5, 2.2, -1.22], [0.5, 2.2, -0.28], [0.5, 2.2, 2.0], [0.5, 2.2, 3.5]
+    ],
+    // black lines part of the way round, at u, from phi p0 to p1
+    arcs: [[1.42, -0.28, 2.0], [-0.55, 2.3, TAU - 0.95]],
+    // filled blocks: u0, u1, p0, p1, colour
+    cells: [
+      [-2.14, -1.5, 0.6, 3.4, C.gold],
+      [-1.5, 0.5, -0.95, 0.78, C.pink],
+      [-1.5, -0.55, 2.3, TAU - 0.95, C.blue],
+      [0.5, 2.2, -1.22, -0.28, C.blue],
+      [0.5, 2.2, 2.0, 3.5, C.gold]
+    ]
+  };
   var BANDS = [-L / 2 + 0.36, L / 2 - 0.3];
 
   /* ---------- pastel textures ---------- */
@@ -390,20 +272,35 @@
     ctx.fillStyle = pastel(C.paper[0]);
     ctx.fillRect(0, 0, W, H);
     if (rho > 1.01) {
-      motifs.forEach(function (m) {
-        for (var j = 0; j < m.pts.length; j++) if (!vis(m.pts[j][1])) return;
-        var pts = m.pts.map(function (q) { return proj(world(surf(q[0], q[1]), pose)); });
-        fill(pts, m.col, m.soft ? lw(m.pts[0][0]) * 0.5 : lw(m.pts[0][0]), m.sharp);
-      });
-      // curling lines, broken where they turn out of sight
-      curls.forEach(function (cl) {
-        var run = [];
-        for (var k = 0; k < cl.pts.length; k++) {
-          var q = cl.pts[k];
-          if (vis(q[1])) run.push(proj(world(surf(q[0], q[1]), pose)));
-          else if (run.length) { line(run, false, lw(q[0]) * cl.w, cl.col); run = []; }
+      // the side we can see: phi within PC +- HALF
+      var PC = Math.atan2(co[1], -co[2]), HALF = Math.acos(1 / rho) * 0.998;
+      var on = function (u, ph) { return proj(world(surf(u, ph), pose)); };
+      // colour blocks, cut to the visible side
+      GRID.cells.forEach(function (c) {
+        for (var k = -1; k <= 1; k++) {
+          var a = Math.max(c[2] + k * TAU, PC - HALF), b = Math.min(c[3] + k * TAU, PC + HALF);
+          if (b - a < 0.01) continue;
+          var pts = [], n = Math.max(6, Math.ceil((b - a) * 14)), j;
+          for (j = 0; j <= n; j++) pts.push(on(c[0], a + ((b - a) * j) / n));
+          for (j = n; j >= 0; j--) pts.push(on(c[1], a + ((b - a) * j) / n));
+          fill(pts, c[4], 0, true);
         }
-        line(run, false, lw(cl.pts[0][0]) * cl.w, cl.col);
+      });
+      // thick black lines
+      var thick = function (u) { return lw(u) * 1.35; };
+      var arc = function (u, p0, p1) {
+        var run = [], n = Math.ceil((p1 - p0) * 14);
+        for (var j = 0; j <= n; j++) {
+          var ph = p0 + ((p1 - p0) * j) / n;
+          if (vis(ph)) run.push(on(u, ph));
+          else if (run.length) { line(run, false, thick(u)); run = []; }
+        }
+        line(run, false, thick(u));
+      };
+      GRID.rings.forEach(function (u) { arc(u, 0, TAU); });
+      GRID.arcs.forEach(function (r) { arc(r[0], r[1], r[2]); });
+      GRID.segs.forEach(function (g) {
+        if (vis(g[2])) line([on(g[0], g[2]), on(g[1], g[2])], false, thick((g[0] + g[1]) / 2));
       });
       // bands round the tube
       BANDS.forEach(function (u) {
