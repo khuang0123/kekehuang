@@ -58,16 +58,20 @@
     el.className = "story-text";
     [].concat(paras).forEach(function (text) {
       var p = document.createElement("p");
-      // hyphenated words (KEE-kee) and words joined by a dash stay on one line
-      text.split(/(\S+[-\u2014]\S+)/).forEach(function (part, i) {
-        if (i % 2) {
-          var w = document.createElement("span");
-          w.className = "nowrap";
-          addWords(w, part);
-          p.appendChild(w);
-        } else if (part) {
-          addWords(p, part);
-        }
+      // "\n" starts a new line within the paragraph
+      text.split("\n").forEach(function (line, n) {
+        if (n) p.appendChild(document.createElement("br"));
+        // hyphenated words (KEE-kee) and words joined by a dash stay on one line
+        line.split(/(\S+[-\u2014]\S+)/).forEach(function (part, i) {
+          if (i % 2) {
+            var w = document.createElement("span");
+            w.className = "nowrap";
+            addWords(w, part);
+            p.appendChild(w);
+          } else if (part) {
+            addWords(p, part);
+          }
+        });
       });
       el.appendChild(p);
     });
@@ -75,17 +79,49 @@
     return el;
   });
 
-  // Long passages are set smaller, so every passage fits on the circle of light.
+  // Long passages are set smaller, so every line of every passage sits inside
+  // the white of the circle of light: each line's corners are checked against it.
+  var range = document.createRange();
+  function fitsCircle(el, R) {
+    var box = el.getBoundingClientRect();
+    var k = box.width / el.offsetWidth || 1;   // undo any scale applied while scrolling
+    var cx = box.left + box.width / 2, cy = box.top + box.height / 2;
+    range.selectNodeContents(el);
+    var rects = range.getClientRects();
+    for (var i = 0; i < rects.length; i++) {
+      var r = rects[i];
+      if (!r.width) continue;
+      var dx = Math.max(Math.abs(r.left - cx), Math.abs(r.right - cx)) / k;
+      var dy = Math.max(Math.abs(r.top - cy), Math.abs(r.bottom - cy)) / k;
+      if (dx * dx + dy * dy > R * R) return false;
+    }
+    return true;
+  }
+  // Tries a few column widths; keeps a wide one that still allows (nearly) the largest text.
   function fitStory() {
     var lensW = storyBox.offsetWidth;
     if (!lensW) return;
+    var R = lensW * 0.37;   // the clear white of the circle of light
     passages.forEach(function (el) {
       el.style.fontSize = "";
-      var size = parseFloat(getComputedStyle(el).fontSize);
-      while (el.scrollHeight > lensW * 0.62 && size > 11) {
-        size *= 0.95;
+      el.style.width = "";
+      var max = parseFloat(getComputedStyle(el).fontSize);
+      var tries = [], top = 0;
+      for (var w = 0.44; w <= 0.7; w += 0.04) {
+        el.style.width = (w * lensW).toFixed(1) + "px";
+        var size = max;
         el.style.fontSize = size.toFixed(2) + "px";
+        while (!fitsCircle(el, R) && size > 11) {
+          size *= 0.96;
+          el.style.fontSize = size.toFixed(2) + "px";
+        }
+        tries.push({ size: size, width: w });
+        top = Math.max(top, size);
       }
+      // the widest column whose text is within 4% of the largest that fits
+      var best = tries.filter(function (t) { return t.size >= top * 0.96; }).pop();
+      el.style.width = (best.width * lensW).toFixed(1) + "px";
+      el.style.fontSize = best.size.toFixed(2) + "px";
     });
   }
   fitStory();

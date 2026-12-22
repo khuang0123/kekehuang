@@ -12,10 +12,11 @@ window.PROFILE = {
   tagline: "One career, seen through many facets.",
   // My story on the landing page: one passage per scroll, four scrolls
   // (index.html has one scroll stop per passage).
-  // Each passage is a list of paragraphs; long ones are set smaller to fit the lens.
+  // Each passage is a list of paragraphs ("\n" starts a new line); long ones are
+  // set smaller so they fit inside the circle of light.
   story: [
     [
-      "Hi! This is Keke (“KEE-kee”). Thanks for picking up my kaleidoscope to see my world.",
+      "Hi!\nThis is Keke (“KEE-kee”). Thanks for picking up my kaleidoscope to see my world.",
       "In both my professional and personal life, I sense and craft the world through empty spaces."
     ],
     [
