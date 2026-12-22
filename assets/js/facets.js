@@ -53,8 +53,9 @@ window.FACETS = [
   {
     id: "consulting",
     lens: "bl", // position in the lens: tl, tr, bl, br
-    label: "Consulting",
-    short: "Consulting",
+    label: "Strategy & Consulting",
+    short: "Strategy & Consulting",
+    lines: ["Strategy &", "Consulting"], // how the name breaks inside the lens
     blurb: "Strategy, economics, client impact",
     color: "#7684a2",
     ink: "#bfc8de", // the name on the lens: light slate inside...
@@ -64,8 +65,9 @@ window.FACETS = [
   {
     id: "finance",
     lens: "br", // position in the lens: tl, tr, bl, br
-    label: "Finance",
-    short: "Finance",
+    label: "Finance & Risk",
+    short: "Finance & Risk",
+    lines: ["Finance &", "Risk"], // how the name breaks inside the lens
     blurb: "Markets, valuation, deal research",
     color: "#36230c",
     ink: "#c08a4a", // the name on the lens: warm caramel inside...

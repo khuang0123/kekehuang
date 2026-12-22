@@ -1,11 +1,11 @@
 /*
- * Facet 03: Consulting (placeholder)
+ * Facet 03: Strategy & Consulting (placeholder)
  * Replace with content from the consulting version of the resume, using the same
  * shape as content/marketing.js, then set status: "live" in assets/js/facets.js.
  */
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.consulting = {
-  pageTitle: "Consulting",
+  pageTitle: "Strategy & Consulting",
   headline: "Hard questions, *clear answers*.",
   teaser:
     "Three years of economic consulting at The Brattle Group across 20 engagements, plus digital strategy " +
