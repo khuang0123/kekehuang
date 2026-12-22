@@ -16,19 +16,20 @@ window.PROFILE = {
   story: [
     [
       "Hi! This is Keke (“KEE-kee”). Thanks for picking up my kaleidoscope to see my world.",
-      "In both my professional and personal life, I sense and craft my world through empty spaces."
+      "In both my professional and personal life, I sense and craft the world through empty spaces."
     ],
     [
-      "I have been in love with origami and writing poetry since I was 12. The very sight of an empty sheet of paper always excites me: it holds a void yet screams possibilities. So I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges."
+      "I have been in love with origami and poetry writing since I was 12. The very sight of an empty sheet of paper always excites me: it holds a void yet screams possibilities. So I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges."
     ],
     [
-      "Every fold or word sways between breaking away from the pattern or the meaning, and staying. The pieces that stay with a pattern feel reassuring, yet the ones that stray are enlightening—it all feels like turning a kaleidoscope."
+      "Every fold or word swayed between staying with and breaking off from the pattern or semantics. The crafts that stayed with a pattern were reassuring, yet the ones that strayed were enlightening—it always felt like turning a kaleidoscope."
     ],
     [
       "Now, turn my kaleidoscope.",
       "See how I’ve been finding new empty spaces to draw my own patterns in this early part of my career journey."
     ]
   ],
+
   // Not shown on the landing page at the moment; kept here for later use.
   companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Consulting"],
   schools: ["The University of Chicago", "Vanderbilt University"]
