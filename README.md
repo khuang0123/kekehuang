@@ -21,7 +21,8 @@ tools/trace_caption.py  Traces the handwritten cover caption into pen strokes (p
 assets/js/cover.js      Opening screen: the oil-pastel kaleidoscope (3D, drawn on a canvas) and picking it up
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, landing story text (PROFILE.story), facet list, colours, live/soon status
-assets/fonts/           Handwriting for the landing page (Reenie Beanie, a stand-in until "Keke Hand" exists)
+assets/fonts/           keke-hand.woff2: my handwriting as a font, for the landing page
+tools/build_hand_font.py  Builds it from tools/hand-alphabet.jpg (a photo of my alphabet)
 assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
 assets/js/site.js       Shared header/footer/helpers
 assets/js/facet-page.js Renders a facet page from its content file
@@ -57,5 +58,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=72"/?v=73"/g' index.html */index.html */*/index.html   # macOS (current: v=72)
+sed -i '' 's/?v=73"/?v=74"/g' index.html */index.html */*/index.html   # macOS (current: v=73)
 ```

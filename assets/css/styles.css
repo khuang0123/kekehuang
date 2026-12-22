@@ -2,10 +2,11 @@
    Keke Huang — Kaleidoscope portfolio
    ========================================================================== */
 
+/* My handwriting, made into a font from a photo of my alphabet (tools/build_hand_font.py) */
 @font-face {
-  font-family: "Reenie Beanie";
-  src: url("../fonts/reenie-beanie.woff2") format("woff2");
-  font-display: swap;
+  font-family: "Keke Hand";
+  src: url("../fonts/keke-hand.woff2") format("woff2");
+  font-display: block;
 }
 
 :root {
@@ -20,9 +21,8 @@
   --accent: #eb94b2;
   --accent-ink: #f3c2d3;
   --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
-  /* Handwriting, for the landing page. A stand-in for now: once there is a
-     font made from my own handwriting, add its @font-face as "Keke Hand". */
-  --hand: "Keke Hand", "Reenie Beanie", "Bradley Hand", cursive;
+  /* My handwriting, for the landing page */
+  --hand: "Keke Hand", "Bradley Hand", cursive;
   /* One typeface across the site: the serif used for the name. */
   --sans: var(--serif);
   --pad: clamp(1.25rem, 4vw, 3rem);
@@ -243,9 +243,9 @@ body.landing .viewer { --top: 112px; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 52cqw;
+  width: 58cqw;
   translate: -50% -50%;
-  font-size: clamp(1.5rem, 6cqw, 3.2rem);
+  font-size: clamp(1.4rem, 5.6cqw, 3rem);
   line-height: 1.1;
   text-align: center;
   text-wrap: balance;
@@ -504,7 +504,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   translate: -50% -50%;
   padding: 1.2em 0.9em;
   border-radius: 50%;
-  font-size: clamp(1.3rem, 8cqw, 2.1rem);
+  font-size: clamp(1.2rem, 7cqw, 1.8rem);
   line-height: 0.95;
   text-align: center;
   white-space: nowrap;
