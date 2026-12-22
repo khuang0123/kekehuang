@@ -16,6 +16,7 @@ fashion/                Her Triplets, original fashion design in origami: every 
 fashion/series/         One series (?s=<slug>), its three looks with their origami
 content/fashion.js      The Her Triplets series list  <- add a series here (images in assets/fashion/)
 tools/frame_fashion.py  Frames a new look or origami image on the shared canvas (Pillow + numpy)
+tools/sketch_kaleidoscope.py  Draws the pencil kaleidoscope on the opening screen into index.html
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, facet list, colours, live/soon status
 assets/js/kaleidoscope.js  Canvas kaleidoscope renderer
@@ -53,5 +54,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=66"/?v=67"/g' index.html */index.html */*/index.html   # macOS (current: v=66)
+sed -i '' 's/?v=67"/?v=68"/g' index.html */index.html */*/index.html   # macOS (current: v=67)
 ```

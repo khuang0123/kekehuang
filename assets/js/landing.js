@@ -20,6 +20,7 @@
   var atelier = document.getElementById("atelier-link");
   var scene2 = [document.getElementById("topbar"), document.getElementById("foot")];
   var canHover = window.matchMedia("(hover: hover)").matches;
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- scene 1 content (from PROFILE) ---------- */
 
@@ -30,7 +31,51 @@
   });
 
   // Only the kaleidoscope at first; the name surfaces a second later.
-  setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
+  function startIntro() {
+    setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
+  }
+
+  /* ---------- the sketched cover: click to look inside ---------- */
+
+  var root = document.documentElement;
+  var cover = document.getElementById("cover");
+  var viewerEl = document.getElementById("viewer");
+  var themeMeta = document.querySelector('meta[name="theme-color"]');
+  if (root.classList.contains("cover-on") && cover) {
+    var opened = false;
+    window.scrollTo(0, 0);
+    if ("inert" in viewerEl) viewerEl.inert = true;
+    if (themeMeta) themeMeta.content = "#ffffff";
+
+    var openCover = function () {
+      if (opened) return;
+      opened = true;
+      // zoom into the pale mirror face inside the open end (about x 797,
+      // y 259 in the drawing) until it fills the screen
+      var svg = cover.querySelector(".sketch");
+      var box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+      var k = box.width / vb.width;
+      cover.style.transformOrigin = (box.left + 797 * k) + "px " + (box.top + 259 * k) + "px";
+      cover.style.setProperty("--zoom", Math.max(12, Math.max(innerWidth, innerHeight) / (30 * k)).toFixed(1));
+      cover.classList.add("is-opening");
+      if (themeMeta) themeMeta.content = "#000000";
+      setTimeout(function () {
+        root.classList.remove("cover-on");
+        if ("inert" in viewerEl) viewerEl.inert = false;
+        cover.remove();
+        startIntro();
+      }, reduceMotion ? 420 : 1300);
+    };
+    document.getElementById("cover-open").addEventListener("click", openCover);
+    window.addEventListener("wheel", function (e) { if (e.deltaY > 0) openCover(); }, { passive: true });
+    document.addEventListener("keydown", function (e) {
+      if (!opened && (e.key === "ArrowDown" || e.key === "PageDown")) openCover();
+    });
+  } else {
+    root.classList.remove("cover-on");
+    if (cover) cover.remove();
+    startIntro();
+  }
 
   /* ---------- the kaleidoscope, backlit ---------- */
 
