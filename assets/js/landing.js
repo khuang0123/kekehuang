@@ -3,8 +3,8 @@
  * held up to a bright light. The lens never moves; scrolling turns the tube
  * (one way going down, back the other way going up) and changes what is in it:
  *   stop 0     just the kaleidoscope, with "scroll to read Keke's story" below
- *   stops 1-3  my story, one passage per scroll (PROFILE.story)
- *   stop 4     four sectors of frosted glass, one per career facet, my name
+ *   stops 1-4  my story, one passage per scroll (PROFILE.story)
+ *   last stop  four sectors of frosted glass, one per career facet, my name
  *              above the lens, and fashion design in a small half-lens at the
  *              right edge of the screen (the bottom edge on phones).
  * Hovering a sector turns the tube so it points straight up (or down), makes
@@ -21,7 +21,8 @@
   var caption = document.getElementById("caption");
   var atelier = document.getElementById("atelier-link");
   var lastScene = [document.getElementById("topbar"), document.getElementById("foot"), atelier];
-  var STOPS = 4; // stop 4 (the facets) is the last
+  // one scroll stop for the bare lens, one per story passage, one for the facets
+  var STOPS = document.querySelectorAll(".scroll-stop").length - 1; // the facets' stop
   var canHover = window.matchMedia("(hover: hover)").matches;
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -31,13 +32,13 @@
   topLi.href = PROFILE.linkedin;
   topLi.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
 
-  var passages = (PROFILE.story || []).slice(0, 3).map(function (paras) {
+  var passages = (PROFILE.story || []).slice(0, STOPS - 1).map(function (paras) {
     var el = document.createElement("div");
     el.className = "story-text";
     [].concat(paras).forEach(function (text) {
       var p = document.createElement("p");
-      // hyphenated words (KEE-kee) stay on one line
-      text.split(/(\S+-\S+)/).forEach(function (part, i) {
+      // hyphenated words (KEE-kee) and words joined by a dash stay on one line
+      text.split(/(\S+[-\u2014]\S+)/).forEach(function (part, i) {
         if (i % 2) {
           var w = document.createElement("span");
           w.className = "nowrap";
@@ -115,7 +116,7 @@
     pointer: false
   });
 
-  /* ---------- stop 4: the four sectors (position set by each facet's `lens`) ---------- */
+  /* ---------- last stop: the four sectors (position set by each facet's `lens`) ---------- */
 
   var sectors = [];
   var leaving = false;
@@ -254,7 +255,7 @@
 
   function onScroll() {
     ticking = false;
-    // 0 = just the lens, 1-3 = the story, 4 = the facets
+    // 0 = just the lens, then the story, then (STOPS) the facets
     var p = Math.max(0, Math.min(STOPS, window.scrollY / Math.max(1, window.innerHeight)));
     k.setTurn(p);
     kA.setTurn(-p * 0.6);
