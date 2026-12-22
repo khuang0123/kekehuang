@@ -169,6 +169,7 @@
     sparkles: 0,
     alpha: 0.5,
     light: true,
+    lamp: false, // all white behind the glass
     static: true,
     pointer: false
   });

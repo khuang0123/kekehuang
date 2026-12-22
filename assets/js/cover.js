@@ -43,9 +43,7 @@
     blue: ["#8b98f2", "#6474db"],
     gold: ["#f4c152", "#e39a2c"],
     kraft: ["#dcbc8e", "#c49a62"],
-    mirror1: ["#a9b7f6", "#8797ea"],
     mirror2: ["#d3dbfc", "#b3bff5"],
-    mirror3: ["#7d8de3", "#5f6fcc"],
     paper: ["#fffdf8", "#f1ece2"]
   };
 
@@ -313,7 +311,8 @@
     }
     ctx.restore();
 
-    // the open end, with the triangle of mirrors
+    // the open end: inside it, the real pattern you are about to see through
+    // the lens (the landing page's kaleidoscope canvas, drawn onto the glass)
     if (seeRight) {
       var rim = [], inner = [];
       for (var k = 0; k < 48; k++) {
@@ -322,14 +321,29 @@
         inner.push(proj(world(surf(L / 2, ph, 0.88 * wob(ph, 3)), pose)));
       }
       fill(rim, C.kraft, lw(L / 2));
-      fill(inner, C.mirror2, lw(L / 2));
-      var tri = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6].map(function (a) { return surf(L / 2 - 0.01, a + Math.PI, 0.86); });
-      var mid = [L / 2 - 0.01, 0.06, 0.04];
-      var T = tri.map(function (t) { return proj(world(t, pose)); }), M = proj(world(mid, pose));
-      fill([T[0], M, T[1]], C.mirror1, lw(L / 2), true);
-      fill([T[1], M, T[2]], C.mirror2, lw(L / 2), true);
-      fill([T[2], M, T[0]], C.mirror3, lw(L / 2), true);
-      line([T[0], T[1], T[2]], true, lw(L / 2) * 0.9, null, true);
+      fill(inner, C.mirror2, 0);
+      var kc = document.getElementById("kaleido");
+      if (kc && kc.width > 1) {
+        ctx.save();
+        polyPath(inner);
+        ctx.clip();
+        // map the pattern's circle onto the end of the tube as it is seen
+        var O = proj(world([L / 2, 0, 0], pose));
+        var A = proj(world(surf(L / 2, Math.PI / 2, 0.88), pose));
+        var B = proj(world(surf(L / 2, Math.PI, 0.88), pose));
+        ctx.transform(A[0] - O[0], A[1] - O[1], B[0] - O[0], B[1] - O[1], O[0], O[1]);
+        ctx.drawImage(kc, -1, -1, 2, 2);
+        ctx.restore();
+        // a little pastel grain over it, so it belongs to the drawing
+        ctx.save();
+        polyPath(inner);
+        ctx.clip();
+        ctx.globalAlpha = 0.3;
+        ctx.fillStyle = pastel(C.paper[0]);
+        ctx.fillRect(0, 0, W, H);
+        ctx.restore();
+      }
+      line(inner, true, lw(L / 2) * 0.8);
     }
 
     // the eyepiece end: a cap with a peephole you can see through
@@ -513,6 +527,11 @@
 
   layout();
   drawRest();
+  // the pattern in the open end comes from the lens's kaleidoscope, which is
+  // first drawn a frame or two later: draw again once it is there
+  var redraw = function () { if (!opening) drawRest(); };
+  requestAnimationFrame(function () { requestAnimationFrame(function () { requestAnimationFrame(redraw); }); });
+  window.addEventListener("load", function () { setTimeout(redraw, 80); });
   place();
   cover.classList.add("is-ready");
   if (!reduce) kick();

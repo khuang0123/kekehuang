@@ -489,7 +489,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   isolation: isolate;
   container-type: size;
   translate: calc(50% + (1 - var(--in, 0)) * 55%) -50%;
-  background: #000;
+  background: #fff;
   text-decoration: none;
   color: #16141b;
   outline: none;
@@ -503,8 +503,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   z-index: 3;
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle closest-side, transparent 62%, rgba(0, 0, 0, 0.16) 76%, rgba(0, 0, 0, 0.5) 90%, #000 100%);
-  box-shadow: inset 0 0 0 2px #000;
+  /* all white glass; just a fine rim so the lens still reads as a lens */
+  box-shadow: inset 0 0 0 1.5px rgba(22, 20, 27, 0.28);
 }
 /* the name sits on a small pool of light, in the half that is on screen */
 .atelier-label {
@@ -516,7 +516,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   padding: 1.1em 0.6em 1.1em 1.4em;
   border-radius: 50%;
   font-size: clamp(1.2rem, 7.5cqw, 2rem);
-  line-height: 0.92;
+  line-height: 1.2;
   text-align: right;
   white-space: nowrap;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0));

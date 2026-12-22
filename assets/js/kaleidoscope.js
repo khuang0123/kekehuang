@@ -36,7 +36,8 @@
         sizeScale: 1,
         pointer: true,
         static: false, // freeze the pattern; only hover colour changes animate
-        light: false // white light behind the glass instead of a dark field
+        light: false, // white light behind the glass instead of a dark field
+        lamp: true // with light: a lamp glow warming toward the rim; false = plain white
       },
       options || {}
     );
@@ -254,8 +255,8 @@
       var cx = this.canvas.width / 2, cy = this.canvas.height / 2;
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(cx, cy));
       g.addColorStop(0, "#ffffff");
-      g.addColorStop(0.55, "#fffdf8");
-      g.addColorStop(1, "#f1ebdf");
+      g.addColorStop(0.55, o.lamp ? "#fffdf8" : "#ffffff");
+      g.addColorStop(1, o.lamp ? "#f1ebdf" : "#ffffff");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     } else if (o.background) {
