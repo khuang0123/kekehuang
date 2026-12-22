@@ -1,6 +1,6 @@
 /*
  * Opening screen: an oil-pastel drawing of a paper kaleidoscope lying on a
- * white table, with "click to use Keke Huang's kaleidoscope" handwritten
+ * white table, with "click to play with Keke Huang's kaleidoscope" handwritten
  * underneath.
  *
  * The tube is a real 3D object (a cylinder with a pattern wrapped round it)

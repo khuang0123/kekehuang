@@ -37,7 +37,8 @@
         pointer: true,
         static: false, // freeze the pattern; only hover colour changes animate
         light: false, // white light behind the glass instead of a dark field
-        lamp: true // with light: a lamp glow warming toward the rim; false = plain white
+        lamp: true, // with light: a lamp glow warming toward the rim; false = plain white
+        folds: false // white paper: each piece is shaded on one side of a crease, like a fold
       },
       options || {}
     );
@@ -176,6 +177,12 @@
       case "petal":
         c.ellipse(x, y, size, size * 0.38, rot, 0, TAU);
         c.fill();
+        if (this.o.folds) {
+          c.beginPath();
+          c.ellipse(x, y, size, size * 0.38, rot, 0, Math.PI);
+          c.closePath();
+          c.fill();
+        }
         break;
       case "tri":
       case "diamond":
@@ -192,6 +199,18 @@
         }
         c.closePath();
         c.fill();
+        if (this.o.folds) {
+          // fold it down the middle: the far half in shadow, a crease between
+          c.beginPath();
+          var half = s.type === "tri" ? [pts[0], pts[1], [-0.5, 0]] : [pts[0], pts[1], pts[2]];
+          for (var j = 0; j < half.length; j++) {
+            var hx = half[j][0] * size, hy = half[j][1] * size;
+            var HX = x + hx * cs - hy * sn, HY = y + hx * sn + hy * cs;
+            if (j === 0) c.moveTo(HX, HY); else c.lineTo(HX, HY);
+          }
+          c.closePath();
+          c.fill();
+        }
         break;
     }
   };

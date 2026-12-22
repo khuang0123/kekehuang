@@ -130,7 +130,7 @@
 
   // Only the kaleidoscope at first; the scroll prompt comes in below it.
   function startIntro() {
-    setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
+    document.body.classList.add("intro-ready");
   }
 
   // The oil-pastel cover (cover.js) opens the site; the intro starts once it
@@ -160,16 +160,18 @@
     pointer: false
   });
 
-  // fashion design: a smaller kaleidoscope in the original paper colours
+  // fashion design: a smaller kaleidoscope folded from plain white paper;
+  // no colour, only the shadows of the folds show the pattern
   var kA = new Kaleidoscope(document.getElementById("kaleido-atelier"), {
-    palette: ["#e0507f", "#2c9c82", "#6474db", "#e39a2c"],
+    palette: ["#e0e0e0", "#d5d5d5", "#eaeaea", "#dadada"],
     segments: 12,
     count: 30,
     sizeScale: 1,
     sparkles: 0,
-    alpha: 0.5,
+    alpha: 0.75,
     light: true,
-    lamp: false, // all white behind the glass
+    lamp: false, // pure white behind the paper
+    folds: true,
     static: true,
     pointer: false
   });

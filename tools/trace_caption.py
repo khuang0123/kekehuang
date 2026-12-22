@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 
 SRC = "assets/img/kaleidoscope-caption.webp"
-TOTAL = 1.5      # seconds for the whole line, pen lifts included
+TOTAL = 1.75     # seconds for the whole line, pen lifts included
 LIFT = 0.25      # time for each pen lift, as a share of the time an average stroke takes
 MIN_LEN = 9      # shorter bits are thinning leftovers; the final reveal covers them
 

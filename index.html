@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=88">
+  <link rel="stylesheet" href="assets/css/styles.css?v=89">
   <script>
     /* The kaleidoscope cover opens the site, unless we are coming back from one of
        its own pages (or straight to the facets). Decided before first paint. */
@@ -33,76 +33,86 @@
        your eye -->
   <div class="cover" id="cover">
     <canvas class="cover-canvas" id="cover-canvas" aria-hidden="true"></canvas>
-    <button class="cover-open" id="cover-open" type="button" aria-label="Click to use Keke Huang’s kaleidoscope"></button>
-    <svg class="cover-caption" viewBox="0 0 1833 138" aria-hidden="true">
+    <button class="cover-open" id="cover-open" type="button" aria-label="Click to play with Keke Huang’s kaleidoscope"></button>
+    <svg class="cover-caption" viewBox="0 0 2172 138" aria-hidden="true">
       <!-- written on stroke by stroke: paths traced by tools/trace_caption.py -->
-      <mask id="cover-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="1833" height="138">
+      <mask id="cover-pen" maskUnits="userSpaceOnUse" x="0" y="0" width="2172" height="138">
         <g class="cover-pen">
           <path pathLength="1" style="--d:0.000s;--t:0.043s" d="M40 21 L41 18 L38 13 L32 11 L27 13 L19 22 L15 31 L12 42 L12 64 L13 68 L18 75 L22 78 L32 79 L38 76 L41 73 L41 71 L39 71 L40 74 L41 72 L40 71 L39 72 L40 73 L39 73"/>
           <path pathLength="1" style="--d:0.048s;--t:0.003s" d="M41 69 L43 69 L44 72 L40 73"/>
           <path pathLength="1" style="--d:0.056s;--t:0.005s" d="M55 64 L47 71 L44 71"/>
           <path pathLength="1" style="--d:0.066s;--t:0.025s" d="M78 31 L79 36 L79 55 L78 56 L78 65 L77 66 L77 75 L78 77 L80 79 L89 78 L103 69"/>
           <path pathLength="1" style="--d:0.095s;--t:0.014s" d="M123 39 L124 44 L123 47 L124 48 L124 74 L126 80"/>
-          <path pathLength="1" style="--d:0.114s;--t:0.031s" d="M175 46 L174 35 L170 33 L167 36 L162 56 L162 64 L165 75 L170 80 L174 81 L183 75 L189 68"/>
-          <path pathLength="1" style="--d:0.150s;--t:0.017s" d="M211 25 L210 30 L210 67 L213 73 L213 77"/>
-          <path pathLength="1" style="--d:0.172s;--t:0.004s" d="M236 27 L233 33 L235 38"/>
-          <path pathLength="1" style="--d:0.181s;--t:0.025s" d="M255 53 L249 54 L247 56 L237 60 L228 61 L222 59 L217 53 L221 46 L221 44 L231 33 L235 33 L235 36"/>
-          <path pathLength="1" style="--d:0.211s;--t:0.003s" d="M210 54 L211 53 L218 53 L218 52"/>
-          <path pathLength="1" style="--d:0.219s;--t:0.046s" d="M301 39 L312 36 L316 33 L323 33 L324 32 L336 32 L337 31 L351 32 L352 33 L362 32 L366 36 L367 50 L364 64 L361 67 L358 67 L355 62 L355 57 L353 52 L352 33"/>
-          <path pathLength="1" style="--d:0.270s;--t:0.016s" d="M315 79 L313 37 L312 36 L315 34"/>
-          <path pathLength="1" style="--d:0.290s;--t:0.033s" d="M436 38 L436 40 L434 42 L434 47 L435 48 L435 58 L437 68 L441 76 L443 78 L448 79 L454 74 L454 71 L457 66 L457 48 L455 40 L456 31"/>
-          <path pathLength="1" style="--d:0.328s;--t:0.029s" d="M502 29 L499 24 L495 24 L486 32 L481 39 L481 44 L484 50 L493 57 L498 63 L498 68 L494 75 L487 82 L484 81"/>
-          <path pathLength="1" style="--d:0.362s;--t:0.004s" d="M488 81 L494 76 L495 73"/>
-          <path pathLength="1" style="--d:0.371s;--t:0.020s" d="M521 40 L520 41 L519 53 L517 56 L516 70 L518 74 L525 80 L532 79 L538 75"/>
-          <path pathLength="1" style="--d:0.396s;--t:0.011s" d="M549 50 L545 50 L542 52 L534 54 L520 54 L519 53 L518 54"/>
-          <path pathLength="1" style="--d:0.411s;--t:0.003s" d="M517 73 L523 79"/>
-          <path pathLength="1" style="--d:0.419s;--t:0.013s" d="M527 22 L539 22 L540 21 L551 21 L552 20 L560 21 L562 19 L564 20"/>
-          <path pathLength="1" style="--d:0.437s;--t:0.019s" d="M635 23 L636 44 L638 46 L638 50 L635 54 L636 80"/>
-          <path pathLength="1" style="--d:0.461s;--t:0.013s" d="M666 18 L638 46 L637 45"/>
-          <path pathLength="1" style="--d:0.479s;--t:0.014s" d="M676 46 L671 49 L666 49 L662 51 L656 51 L648 53 L640 53 L638 50"/>
-          <path pathLength="1" style="--d:0.498s;--t:0.018s" d="M691 34 L692 39 L687 45 L685 69 L687 77 L690 80 L695 81"/>
-          <path pathLength="1" style="--d:0.521s;--t:0.024s" d="M706 34 L706 32 L704 30 L705 28 L713 29 L717 33 L718 37 L717 38 L717 45 L715 48 L705 59 L698 64 L687 64 L686 63"/>
-          <path pathLength="1" style="--d:0.550s;--t:0.005s" d="M692 38 L696 37 L704 29"/>
-          <path pathLength="1" style="--d:0.560s;--t:0.046s" d="M738 30 L738 33 L736 36 L736 48 L738 51 L742 55 L760 56 L761 55 L769 55 L773 53 L777 53 L779 51 L784 50 L787 48 L794 40 L795 26 L793 24 L789 24 L783 30 L779 39 L778 53 L777 53"/>
-          <path pathLength="1" style="--d:0.610s;--t:0.021s" d="M759 27 L756 29 L749 40 L734 54 L733 68 L732 69 L733 80"/>
-          <path pathLength="1" style="--d:0.636s;--t:0.010s" d="M799 62 L796 64 L789 64 L785 62 L781 58 L780 53 L778 50"/>
-          <path pathLength="1" style="--d:0.652s;--t:0.019s" d="M859 26 L858 27 L858 34 L855 43 L855 54 L854 55 L855 74 L859 82"/>
-          <path pathLength="1" style="--d:0.676s;--t:0.016s" d="M884 28 L883 29 L882 48 L880 50 L864 52 L863 53 L856 53 L855 52"/>
-          <path pathLength="1" style="--d:0.697s;--t:0.021s" d="M879 80 L880 61 L881 60 L881 51 L880 50 L883 48 L904 47 L905 42 L907 39"/>
-          <path pathLength="1" style="--d:0.723s;--t:0.026s" d="M929 25 L927 32 L925 57 L922 64 L919 67 L914 68 L911 67 L908 64 L905 57 L905 48 L904 47 L905 46"/>
-          <path pathLength="1" style="--d:0.753s;--t:0.027s" d="M969 76 L964 71 L962 57 L960 55 L954 55 L948 53 L945 50 L946 47 L951 41 L958 40 L963 44 L964 48 L964 55 L962 58"/>
-          <path pathLength="1" style="--d:0.785s;--t:0.003s" d="M942 53 L942 53"/>
-          <path pathLength="1" style="--d:0.793s;--t:0.020s" d="M941 55 L939 63 L939 71 L940 76 L943 80 L949 79 L956 70 L957 64 L962 60 L963 62"/>
-          <path pathLength="1" style="--d:0.818s;--t:0.009s" d="M990 55 L991 59 L987 73 L985 76 L985 79"/>
-          <path pathLength="1" style="--d:0.831s;--t:0.020s" d="M1013 81 L1012 78 L1013 63 L1012 62 L1011 48 L1008 46 L1004 47 L994 58 L991 59"/>
-          <path pathLength="1" style="--d:0.856s;--t:0.003s" d="M993 58 L996 57 L999 52"/>
-          <path pathLength="1" style="--d:0.864s;--t:0.072s" d="M1018 113 L1020 118 L1027 125 L1032 128 L1044 128 L1049 126 L1054 121 L1057 114 L1058 102 L1059 101 L1059 70 L1058 69 L1058 60 L1056 58 L1055 43 L1053 41 L1047 41 L1042 44 L1034 53 L1029 62 L1027 69 L1028 78 L1029 79 L1035 79 L1046 70 L1048 65 L1051 63 L1051 61 L1056 57"/>
-          <path pathLength="1" style="--d:0.940s;--t:0.007s" d="M1100 28 L1102 32 L1102 36 L1098 42 L1096 48"/>
-          <path pathLength="1" style="--d:0.953s;--t:0.028s" d="M1151 34 L1138 43 L1137 50 L1145 59 L1154 66 L1155 68 L1154 71 L1150 75 L1140 79 L1132 79 L1127 75"/>
-          <path pathLength="1" style="--d:0.985s;--t:0.015s" d="M1255 34 L1255 61 L1252 64 L1252 80"/>
-          <path pathLength="1" style="--d:1.005s;--t:0.005s" d="M1261 58 L1260 63 L1254 62 L1252 65"/>
-          <path pathLength="1" style="--d:1.015s;--t:0.011s" d="M1280 32 L1269 44 L1255 50"/>
-          <path pathLength="1" style="--d:1.030s;--t:0.012s" d="M1294 65 L1293 64 L1286 66 L1270 63 L1262 63 L1261 62 L1260 63"/>
-          <path pathLength="1" style="--d:1.047s;--t:0.004s" d="M1270 42 L1272 40 L1274 40 L1278 35"/>
-          <path pathLength="1" style="--d:1.056s;--t:0.030s" d="M1302 76 L1305 67 L1312 60 L1314 63 L1318 63 L1321 61 L1326 61 L1328 59 L1328 52 L1326 42 L1324 40 L1319 42 L1313 50 L1310 57 L1310 60 L1314 63"/>
-          <path pathLength="1" style="--d:1.091s;--t:0.012s" d="M1325 82 L1327 79 L1327 71 L1328 70 L1328 61 L1327 60 L1328 59 L1330 60 L1335 58 L1340 58"/>
-          <path pathLength="1" style="--d:1.108s;--t:0.022s" d="M1366 43 L1362 56 L1355 71 L1355 76 L1354 77 L1355 79 L1361 79 L1378 72 L1381 72"/>
-          <path pathLength="1" style="--d:1.136s;--t:0.026s" d="M1429 39 L1421 41 L1412 41 L1406 54 L1406 57 L1401 62 L1399 67 L1399 74 L1403 79 L1413 78 L1419 73"/>
-          <path pathLength="1" style="--d:1.166s;--t:0.009s" d="M1426 56 L1420 59 L1406 59 L1405 58 L1402 61"/>
-          <path pathLength="1" style="--d:1.180s;--t:0.009s" d="M1450 56 L1447 60 L1444 68 L1444 71 L1442 75 L1443 80"/>
-          <path pathLength="1" style="--d:1.194s;--t:0.040s" d="M1480 42 L1489 38 L1494 38 L1504 47 L1505 51 L1505 61 L1502 65 L1502 67 L1488 81 L1482 81 L1475 77 L1475 68 L1478 56 L1478 50 L1479 45 L1482 41"/>
-          <path pathLength="1" style="--d:1.239s;--t:0.034s" d="M1520 52 L1526 48 L1533 48 L1537 50 L1540 50 L1542 52 L1544 56 L1543 67 L1536 79 L1528 81 L1520 73 L1520 68 L1519 67 L1520 52 L1525 49"/>
-          <path pathLength="1" style="--d:1.278s;--t:0.026s" d="M1565 75 L1571 81 L1581 77 L1584 74 L1585 71 L1583 65 L1580 62 L1580 60 L1577 56 L1576 51 L1586 41 L1595 39 L1598 41 L1598 43"/>
-          <path pathLength="1" style="--d:1.309s;--t:0.038s" d="M1638 42 L1634 41 L1627 42 L1616 53 L1611 65 L1612 75 L1616 79 L1618 80 L1631 80 L1642 77 L1651 72 L1656 67 L1661 66 L1663 64 L1663 61 L1665 57"/>
-          <path pathLength="1" style="--d:1.352s;--t:0.023s" d="M1662 52 L1664 49 L1673 47 L1678 48 L1682 52 L1681 66 L1672 75 L1666 75 L1662 71 L1661 66 L1662 65"/>
-          <path pathLength="1" style="--d:1.380s;--t:0.040s" d="M1700 79 L1703 57 L1704 56 L1706 32 L1709 29 L1712 23 L1722 14 L1725 14 L1728 17 L1729 22 L1728 23 L1728 28 L1725 32 L1714 43 L1710 46 L1705 47"/>
-          <path pathLength="1" style="--d:1.425s;--t:0.003s" d="M1715 42 L1721 36"/>
-          <path pathLength="1" style="--d:1.433s;--t:0.039s" d="M1785 51 L1783 53 L1770 57 L1756 57 L1754 55 L1755 52 L1764 36 L1775 36 L1785 34 L1814 34 L1815 35 L1826 36"/>
-          <path pathLength="1" style="--d:1.477s;--t:0.018s" d="M1772 74 L1767 78 L1762 80 L1753 80 L1745 75 L1745 67 L1748 61 L1752 56 L1754 55 L1755 56"/>
+          <path pathLength="1" style="--d:0.114s;--t:0.030s" d="M175 46 L174 35 L170 33 L167 36 L162 56 L162 64 L165 75 L170 80 L174 81 L183 75 L189 68"/>
+          <path pathLength="1" style="--d:0.149s;--t:0.017s" d="M211 25 L210 30 L210 67 L213 73 L213 77"/>
+          <path pathLength="1" style="--d:0.171s;--t:0.004s" d="M236 27 L233 33 L235 38"/>
+          <path pathLength="1" style="--d:0.180s;--t:0.025s" d="M255 53 L249 54 L247 56 L237 60 L228 61 L222 59 L217 53 L221 46 L221 44 L231 33 L235 33 L235 36"/>
+          <path pathLength="1" style="--d:0.210s;--t:0.003s" d="M210 54 L211 53 L218 53 L218 52"/>
+          <path pathLength="1" style="--d:0.218s;--t:0.046s" d="M301 39 L312 36 L316 33 L323 33 L324 32 L336 32 L337 31 L351 32 L352 33 L362 32 L366 36 L367 50 L364 64 L361 67 L358 67 L355 62 L355 57 L353 52 L352 33"/>
+          <path pathLength="1" style="--d:0.269s;--t:0.015s" d="M315 79 L313 37 L312 36 L315 34"/>
+          <path pathLength="1" style="--d:0.290s;--t:0.034s" d="M437 76 L436 73 L436 60 L434 51 L434 35 L438 28 L443 23 L448 23 L453 29 L453 39 L449 47 L445 51 L437 52 L435 54"/>
+          <path pathLength="1" style="--d:0.329s;--t:0.024s" d="M476 33 L476 47 L474 53 L474 58 L475 59 L474 69 L477 75 L482 77 L491 77 L495 76 L497 74 L505 72"/>
+          <path pathLength="1" style="--d:0.358s;--t:0.036s" d="M530 77 L529 74 L529 51 L530 50 L531 26 L534 15 L536 13 L538 13 L544 18 L545 23 L548 28 L549 43 L551 45 L558 44"/>
+          <path pathLength="1" style="--d:0.399s;--t:0.010s" d="M553 74 L554 73 L554 68 L553 67 L552 52 L550 44"/>
+          <path pathLength="1" style="--d:0.414s;--t:0.008s" d="M530 48 L531 47 L533 48 L549 47 L551 45 L550 45"/>
+          <path pathLength="1" style="--d:0.427s;--t:0.023s" d="M576 12 L577 17 L587 35 L590 38 L593 38 L603 31 L603 27 L605 25 L605 22 L614 10"/>
+          <path pathLength="1" style="--d:0.455s;--t:0.015s" d="M608 78 L608 68 L606 61 L606 49 L604 42 L604 35 L602 32"/>
+          <path pathLength="1" style="--d:0.476s;--t:0.003s" d="M582 27 L587 35"/>
+          <path pathLength="1" style="--d:0.484s;--t:0.064s" d="M681 22 L681 41 L683 48 L683 61 L687 73 L689 75 L692 75 L695 73 L695 69 L697 65 L697 57 L699 52 L700 40 L703 38 L708 41 L709 46 L717 61 L723 67 L727 68 L731 67 L732 48 L731 47 L728 16"/>
+          <path pathLength="1" style="--d:0.553s;--t:0.008s" d="M753 38 L763 40 L776 40 L778 39"/>
+          <path pathLength="1" style="--d:0.566s;--t:0.010s" d="M758 76 L759 75 L763 77 L783 76 L784 75 L787 76"/>
+          <path pathLength="1" style="--d:0.581s;--t:0.012s" d="M773 41 L773 62 L772 63 L772 77 L771 77"/>
+          <path pathLength="1" style="--d:0.598s;--t:0.015s" d="M810 40 L825 38 L828 36 L855 35"/>
+          <path pathLength="1" style="--d:0.618s;--t:0.014s" d="M830 77 L827 65 L827 47 L825 38 L826 37"/>
+          <path pathLength="1" style="--d:0.637s;--t:0.014s" d="M875 35 L876 54 L877 55 L876 64 L877 65 L877 74 L879 76"/>
+          <path pathLength="1" style="--d:0.655s;--t:0.016s" d="M895 31 L897 34 L899 43 L899 57 L897 59 L887 59 L880 61 L877 60"/>
+          <path pathLength="1" style="--d:0.677s;--t:0.008s" d="M898 77 L899 72 L899 59 L898 58 L900 56 L899 56"/>
+          <path pathLength="1" style="--d:0.689s;--t:0.019s" d="M974 23 L975 44 L977 46 L977 50 L974 54 L975 80"/>
+          <path pathLength="1" style="--d:0.713s;--t:0.013s" d="M1005 18 L977 46 L976 45"/>
+          <path pathLength="1" style="--d:0.732s;--t:0.014s" d="M1015 46 L1010 49 L1005 49 L1001 51 L995 51 L987 53 L979 53 L977 50"/>
+          <path pathLength="1" style="--d:0.750s;--t:0.018s" d="M1030 34 L1031 39 L1026 45 L1024 69 L1026 77 L1029 80 L1034 81"/>
+          <path pathLength="1" style="--d:0.773s;--t:0.024s" d="M1045 34 L1045 32 L1043 30 L1044 28 L1052 29 L1056 33 L1057 37 L1056 38 L1056 45 L1054 48 L1044 59 L1037 64 L1026 64 L1025 63"/>
+          <path pathLength="1" style="--d:0.802s;--t:0.005s" d="M1031 38 L1035 37 L1043 29"/>
+          <path pathLength="1" style="--d:0.812s;--t:0.046s" d="M1077 30 L1077 33 L1075 36 L1075 48 L1077 51 L1081 55 L1099 56 L1100 55 L1108 55 L1112 53 L1116 53 L1118 51 L1123 50 L1126 48 L1133 40 L1134 26 L1132 24 L1128 24 L1122 30 L1118 39 L1117 53 L1116 53"/>
+          <path pathLength="1" style="--d:0.863s;--t:0.021s" d="M1098 27 L1095 29 L1088 40 L1073 54 L1072 68 L1071 69 L1072 80"/>
+          <path pathLength="1" style="--d:0.889s;--t:0.010s" d="M1138 62 L1135 64 L1128 64 L1124 62 L1120 58 L1119 53 L1117 50"/>
+          <path pathLength="1" style="--d:0.904s;--t:0.019s" d="M1198 26 L1197 27 L1197 34 L1194 43 L1194 54 L1193 55 L1194 74 L1198 82"/>
+          <path pathLength="1" style="--d:0.928s;--t:0.016s" d="M1223 28 L1222 29 L1221 48 L1219 50 L1203 52 L1202 53 L1195 53 L1194 52"/>
+          <path pathLength="1" style="--d:0.949s;--t:0.021s" d="M1218 80 L1219 61 L1220 60 L1220 51 L1219 50 L1222 48 L1243 47 L1244 42 L1246 39"/>
+          <path pathLength="1" style="--d:0.975s;--t:0.025s" d="M1268 25 L1266 32 L1264 57 L1261 64 L1258 67 L1253 68 L1250 67 L1247 64 L1244 57 L1244 48 L1243 47 L1244 46"/>
+          <path pathLength="1" style="--d:1.005s;--t:0.027s" d="M1308 76 L1303 71 L1301 57 L1299 55 L1293 55 L1287 53 L1284 50 L1285 47 L1290 41 L1297 40 L1302 44 L1303 48 L1303 55 L1301 58"/>
+          <path pathLength="1" style="--d:1.037s;--t:0.003s" d="M1281 53 L1281 53"/>
+          <path pathLength="1" style="--d:1.045s;--t:0.019s" d="M1280 55 L1278 63 L1278 71 L1279 76 L1282 80 L1288 79 L1295 70 L1296 64 L1301 60 L1302 62"/>
+          <path pathLength="1" style="--d:1.069s;--t:0.009s" d="M1329 55 L1330 59 L1326 73 L1324 76 L1324 79"/>
+          <path pathLength="1" style="--d:1.083s;--t:0.020s" d="M1352 81 L1351 78 L1352 63 L1351 62 L1350 48 L1347 46 L1343 47 L1333 58 L1330 59"/>
+          <path pathLength="1" style="--d:1.107s;--t:0.003s" d="M1332 58 L1335 57 L1338 52"/>
+          <path pathLength="1" style="--d:1.115s;--t:0.071s" d="M1357 113 L1359 118 L1366 125 L1371 128 L1383 128 L1388 126 L1393 121 L1396 114 L1397 102 L1398 101 L1398 70 L1397 69 L1397 60 L1395 58 L1394 43 L1392 41 L1386 41 L1381 44 L1373 53 L1368 62 L1366 69 L1367 78 L1368 79 L1374 79 L1385 70 L1387 65 L1390 63 L1390 61 L1395 57"/>
+          <path pathLength="1" style="--d:1.192s;--t:0.007s" d="M1439 28 L1441 32 L1441 36 L1437 42 L1435 48"/>
+          <path pathLength="1" style="--d:1.204s;--t:0.027s" d="M1490 34 L1477 43 L1476 50 L1484 59 L1493 66 L1494 68 L1493 71 L1489 75 L1479 79 L1471 79 L1466 75"/>
+          <path pathLength="1" style="--d:1.236s;--t:0.015s" d="M1594 34 L1594 61 L1591 64 L1591 80"/>
+          <path pathLength="1" style="--d:1.256s;--t:0.005s" d="M1600 58 L1599 63 L1593 62 L1591 65"/>
+          <path pathLength="1" style="--d:1.266s;--t:0.011s" d="M1619 32 L1608 44 L1594 50"/>
+          <path pathLength="1" style="--d:1.282s;--t:0.012s" d="M1633 65 L1632 64 L1625 66 L1609 63 L1601 63 L1600 62 L1599 63"/>
+          <path pathLength="1" style="--d:1.299s;--t:0.004s" d="M1609 42 L1611 40 L1613 40 L1617 35"/>
+          <path pathLength="1" style="--d:1.307s;--t:0.030s" d="M1641 76 L1644 67 L1651 60 L1653 63 L1657 63 L1660 61 L1665 61 L1667 59 L1667 52 L1665 42 L1663 40 L1658 42 L1652 50 L1649 57 L1649 60 L1653 63"/>
+          <path pathLength="1" style="--d:1.342s;--t:0.012s" d="M1664 82 L1666 79 L1666 71 L1667 70 L1667 61 L1666 60 L1667 59 L1669 60 L1674 58 L1679 58"/>
+          <path pathLength="1" style="--d:1.359s;--t:0.022s" d="M1705 43 L1701 56 L1694 71 L1694 76 L1693 77 L1694 79 L1700 79 L1717 72 L1720 72"/>
+          <path pathLength="1" style="--d:1.387s;--t:0.026s" d="M1768 39 L1760 41 L1751 41 L1745 54 L1745 57 L1740 62 L1738 67 L1738 74 L1742 79 L1752 78 L1758 73"/>
+          <path pathLength="1" style="--d:1.417s;--t:0.009s" d="M1765 56 L1759 59 L1745 59 L1744 58 L1741 61"/>
+          <path pathLength="1" style="--d:1.431s;--t:0.009s" d="M1789 56 L1786 60 L1783 68 L1783 71 L1781 75 L1782 80"/>
+          <path pathLength="1" style="--d:1.445s;--t:0.040s" d="M1819 42 L1828 38 L1833 38 L1843 47 L1844 51 L1844 61 L1841 65 L1841 67 L1827 81 L1821 81 L1814 77 L1814 68 L1817 56 L1817 50 L1818 45 L1821 41"/>
+          <path pathLength="1" style="--d:1.490s;--t:0.034s" d="M1859 52 L1865 48 L1872 48 L1876 50 L1879 50 L1881 52 L1883 56 L1882 67 L1875 79 L1867 81 L1859 73 L1859 68 L1858 67 L1859 52 L1864 49"/>
+          <path pathLength="1" style="--d:1.528s;--t:0.026s" d="M1904 75 L1910 81 L1920 77 L1923 74 L1924 71 L1922 65 L1919 62 L1919 60 L1916 56 L1915 51 L1925 41 L1934 39 L1937 41 L1937 43"/>
+          <path pathLength="1" style="--d:1.560s;--t:0.038s" d="M1977 42 L1973 41 L1966 42 L1955 53 L1950 65 L1951 75 L1955 79 L1957 80 L1970 80 L1981 77 L1990 72 L1995 67 L2000 66 L2002 64 L2002 61 L2004 57"/>
+          <path pathLength="1" style="--d:1.603s;--t:0.023s" d="M2001 52 L2003 49 L2012 47 L2017 48 L2021 52 L2020 66 L2011 75 L2005 75 L2001 71 L2000 66 L2001 65"/>
+          <path pathLength="1" style="--d:1.630s;--t:0.040s" d="M2039 79 L2042 57 L2043 56 L2045 32 L2048 29 L2051 23 L2061 14 L2064 14 L2067 17 L2068 22 L2067 23 L2067 28 L2064 32 L2053 43 L2049 46 L2044 47"/>
+          <path pathLength="1" style="--d:1.675s;--t:0.003s" d="M2054 42 L2060 36"/>
+          <path pathLength="1" style="--d:1.683s;--t:0.039s" d="M2124 51 L2122 53 L2109 57 L2095 57 L2093 55 L2094 52 L2103 36 L2114 36 L2124 34 L2153 34 L2154 35 L2165 36"/>
+          <path pathLength="1" style="--d:1.727s;--t:0.018s" d="M2111 74 L2106 78 L2101 80 L2092 80 L2084 75 L2084 67 L2087 61 L2091 56 L2093 55 L2094 56"/>
         </g>
-        <rect class="cover-pen-done" width="1833" height="138"/>
+        <rect class="cover-pen-done" width="2172" height="138"/>
       </mask>
-      <image href="assets/img/kaleidoscope-caption.webp?v=88" width="1833" height="138" mask="url(#cover-pen)"/>
+      <image href="assets/img/kaleidoscope-caption.webp?v=89" width="2172" height="138" mask="url(#cover-pen)"/>
     </svg>
   </div>
 
@@ -166,10 +176,10 @@
     </nav>
   </noscript>
 
-  <script src="assets/js/facets.js?v=88"></script>
-  <script src="assets/js/kaleidoscope.js?v=88"></script>
-  <script src="assets/js/site.js?v=88"></script>
-  <script src="assets/js/cover.js?v=88"></script>
-  <script src="assets/js/landing.js?v=88"></script>
+  <script src="assets/js/facets.js?v=89"></script>
+  <script src="assets/js/kaleidoscope.js?v=89"></script>
+  <script src="assets/js/site.js?v=89"></script>
+  <script src="assets/js/cover.js?v=89"></script>
+  <script src="assets/js/landing.js?v=89"></script>
 </body>
 </html>

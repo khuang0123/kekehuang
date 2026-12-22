@@ -14,7 +14,7 @@ PATH = "assets/img/kaleidoscope-caption.webp"
 # the kaleidoscope's colours: pink, gold, teal, blue (cover.js, darker tones)
 COLOURS = ["#e0507f", "#e39a2c", "#2c9c82", "#6474db"]
 # x where each letter of K-A-L-E-I-D-O-S-C-O-P-E starts, and where the word ends
-CUTS = [1240, 1297, 1346, 1389, 1437, 1462, 1512, 1555, 1604, 1650, 1691, 1737, 1833]
+CUTS = [1579, 1636, 1685, 1728, 1776, 1801, 1851, 1894, 1943, 1989, 2030, 2076, 2172]
 
 
 def main():
