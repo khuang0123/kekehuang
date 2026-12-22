@@ -41,7 +41,7 @@ window.PROFILE = {
 window.FACETS = [
   {
     id: "data",
-    lens: "tl", // position in the lens: tl, tr, bl, br
+    lens: "br", // position in the lens: tl, tr, bl, br
     label: "Analytics & Data Science",
     short: "Analytics & Data Science",
     lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
@@ -52,7 +52,7 @@ window.FACETS = [
   },
   {
     id: "consulting",
-    lens: "tr", // position in the lens: tl, tr, bl, br
+    lens: "bl", // position in the lens: tl, tr, bl, br
     label: "Consulting",
     short: "Consulting",
     blurb: "Strategy, economics, client impact",
@@ -63,7 +63,7 @@ window.FACETS = [
   },
   {
     id: "finance",
-    lens: "bl", // position in the lens: tl, tr, bl, br
+    lens: "tl", // position in the lens: tl, tr, bl, br
     label: "Finance",
     short: "Finance",
     blurb: "Markets, valuation, deal research",
@@ -74,7 +74,7 @@ window.FACETS = [
   },
   {
     id: "marketing",
-    lens: "br", // position in the lens: tl, tr, bl, br
+    lens: "tr", // position in the lens: tl, tr, bl, br
     label: "Growth Marketing",
     short: "Growth Marketing",
     lines: ["Growth", "Marketing"], // how the name breaks inside the lens
