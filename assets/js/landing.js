@@ -35,42 +35,129 @@
     setTimeout(function () { document.body.classList.add("intro-ready"); }, 500);
   }
 
-  /* ---------- the sketched cover: click to look inside ---------- */
+  /* ---------- the sketched cover: pick up the kaleidoscope, hold it to your eye ---------- */
 
   var root = document.documentElement;
   var cover = document.getElementById("cover");
   var viewerEl = document.getElementById("viewer");
   var themeMeta = document.querySelector('meta[name="theme-color"]');
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  // A hand-drawn circle of radius r (unit-sized; it is scaled up on screen).
+  function wobblyCircle(r, seed) {
+    var n = 28, pts = [];
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2, j = Math.sin(seed * 12.9898 + i * 78.233) * 43758.5453;
+      pts.push([Math.cos(a) * r * (1 + ((j - Math.floor(j)) - 0.5) * 0.022), Math.sin(a) * r * (1 + ((j - Math.floor(j)) - 0.5) * 0.022)]);
+    }
+    var d = "M" + pts[0][0].toFixed(4) + " " + pts[0][1].toFixed(4);
+    for (i = 0; i < n; i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(4) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(4) + " " +
+        (p2[0] - (p3[0] - p1[0]) / 6).toFixed(4) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(4) + " " +
+        p2[0].toFixed(4) + " " + p2[1].toFixed(4);
+    }
+    return d + "Z";
+  }
+
+  // Looking down the eyepiece: white all round, the tube's end face as a
+  // pencil-drawn ring, and through its hole the kaleidoscope page itself.
+  function buildPeek(W, H) {
+    var svg = document.createElementNS(SVGNS, "svg");
+    svg.setAttribute("class", "peek");
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("width", W);
+    svg.setAttribute("height", H);
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML =
+      '<defs><mask id="peek-hole" maskUnits="userSpaceOnUse" x="0" y="0" width="' + W + '" height="' + H + '">' +
+      '<rect width="' + W + '" height="' + H + '" fill="#fff"/><g class="peek-g"><circle r="1" fill="#000"/></g></mask></defs>' +
+      '<rect width="' + W + '" height="' + H + '" fill="#fff" mask="url(#peek-hole)"/>' +
+      '<g class="peek-g" fill="none" stroke="#232326" stroke-linecap="round">' +
+      '<path d="' + wobblyCircle(1.9, 1) + wobblyCircle(1, 2) + '" fill="#f4efe6" fill-rule="evenodd" stroke="none"/>' +
+      '<path d="' + wobblyCircle(1.9, 3) + '" stroke-width="2.6" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + wobblyCircle(1.91, 4) + '" stroke-width="1.2" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + wobblyCircle(1.62, 5) + '" stroke-width="1.8" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + wobblyCircle(1.12, 6) + '" stroke-width="1.6" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + wobblyCircle(1, 7) + '" stroke-width="2.6" vector-effect="non-scaling-stroke"/>' +
+      '<path d="' + wobblyCircle(1.01, 8) + '" stroke-width="1.2" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>' +
+      "</g>";
+    return svg;
+  }
+
   if (root.classList.contains("cover-on") && cover) {
     var opened = false;
     window.scrollTo(0, 0);
     if ("inert" in viewerEl) viewerEl.inert = true;
     if (themeMeta) themeMeta.content = "#ffffff";
 
+    var reveal = function () {
+      root.classList.remove("cover-on");
+      if ("inert" in viewerEl) viewerEl.inert = false;
+      if (cover.parentNode) cover.remove();
+      startIntro();
+    };
+
     var openCover = function () {
       if (opened) return;
       opened = true;
-      // zoom into the pale mirror face inside the open end (about x 797,
-      // y 259 in the drawing) until it fills the screen
-      var svg = cover.querySelector(".sketch");
-      var box = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
-      var k = box.width / vb.width;
-      cover.style.transformOrigin = (box.left + 797 * k) + "px " + (box.top + 259 * k) + "px";
-      cover.style.setProperty("--zoom", Math.max(12, Math.max(innerWidth, innerHeight) / (30 * k)).toFixed(1));
-      cover.classList.add("is-opening");
       if (themeMeta) themeMeta.content = "#000000";
+      if (reduceMotion || !cover.animate) {
+        cover.style.transition = "opacity 0.4s ease";
+        cover.style.opacity = "0";
+        setTimeout(reveal, 420);
+        return;
+      }
+      cover.classList.add("is-opening");
+      var sketch = cover.querySelector(".sketch");
+      var tube = cover.querySelector(".sketch-tube");
+      var box = sketch.getBoundingClientRect(), k = box.width / sketch.viewBox.baseVal.width;
+      var lens = document.getElementById("lens").getBoundingClientRect();
+      var cx = lens.left + lens.width / 2, cy = lens.top + lens.height / 2;
+      var W = innerWidth, H = innerHeight;
+      // The eyepiece end of the tube (x 170, y 222 in the drawing) comes to the
+      // middle of the lens, big and nearly end-on, as if right at your eye.
+      var r0 = Math.min(W, H) * 0.24;                 // the tube's end, on screen, at the hand-over
+      var s = r0 / (124 * k);
+      var dx = (cx - (box.left + 170 * k)) / k, dy = (cy - (box.top + 222 * k)) / k;
+      var LIFT = 380, BRING = 720;
+
+      [cover.querySelector(".sketch-shadow"), cover.querySelector(".cover-caption")].forEach(function (el) {
+        el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, fill: "forwards" });
+      });
+      tube.style.transformOrigin = "170px 222px";
+      tube.animate([
+        { transform: "translate(0px, 0px) rotate(0deg) scale(1, 1)", easing: "cubic-bezier(0.3, 0, 0.2, 1)" },
+        { transform: "translate(-6px, -22px) rotate(-7deg) scale(1.06, 1.06)", offset: LIFT / (LIFT + BRING), easing: "cubic-bezier(0.45, 0, 0.4, 1)" },
+        { transform: "translate(" + dx.toFixed(1) + "px, " + dy.toFixed(1) + "px) rotate(0deg) scale(" + (s * 0.16).toFixed(3) + ", " + s.toFixed(3) + ")" }
+      ], { duration: LIFT + BRING, fill: "forwards" });
+      tube.animate([{ opacity: 1 }, { opacity: 1, offset: 0.76 }, { opacity: 0 }], { duration: LIFT + BRING, fill: "forwards" });
+
       setTimeout(function () {
-        root.classList.remove("cover-on");
-        if ("inert" in viewerEl) viewerEl.inert = false;
-        cover.remove();
-        startIntro();
-      }, reduceMotion ? 420 : 1300);
+        var peek = buildPeek(W, H);
+        var groups = peek.querySelectorAll(".peek-g");
+        var h0 = r0 / 1.9, h1 = Math.sqrt(W * W + H * H) * 0.56;
+        var setR = function (h) {
+          groups.forEach(function (g) { g.setAttribute("transform", "translate(" + cx + " " + cy + ") scale(" + h + ")"); });
+        };
+        setR(h0);
+        document.body.appendChild(peek);
+        peek.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, fill: "forwards" });
+        // with the ring in place, the white page behind it goes, and the hole
+        // shows the kaleidoscope
+        setTimeout(function () { cover.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: "forwards" }); }, 270);
+        var t0 = performance.now() + 300, D = 1000;
+        var step = function (now) {
+          var t = Math.min(1, Math.max(0, (now - t0) / D));
+          var e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          setR(h0 * Math.pow(h1 / h0, e));           // grows as it comes up to the eye
+          if (t < 1) requestAnimationFrame(step);
+          else { peek.remove(); reveal(); }
+        };
+        requestAnimationFrame(step);
+      }, LIFT + BRING - 260);
     };
     document.getElementById("cover-open").addEventListener("click", openCover);
-    window.addEventListener("wheel", function (e) { if (e.deltaY > 0) openCover(); }, { passive: true });
-    document.addEventListener("keydown", function (e) {
-      if (!opened && (e.key === "ArrowDown" || e.key === "PageDown")) openCover();
-    });
   } else {
     root.classList.remove("cover-on");
     if (cover) cover.remove();

@@ -130,6 +130,7 @@ for i in range(16):
     x = 210 + i * 38 + rnd.uniform(-6, 6)
     strokes.append((smooth(jitter(line((x, 392), (x + 44, 362), 3), 1.5)), 1.1, 0.22))
 strokes.append((smooth(jitter(ellipse(500, 378, 380, 18, 160, 380, 26), 2)), 1.1, 0.25))
+SHADOW = len(strokes)   # these stay on the table when the tube is picked up
 
 # wrapped pattern first, so the outline draws over it
 motif(492, 0.0, 70, 8, PINK, GOLD)
@@ -177,15 +178,25 @@ pencil(line((X1 - 2, CY - 52), (X1 + 4, CY - 42), 1), 1.2, twice=False, op=0.6)
 # ---------- write it out ----------
 
 def svg():
+    n = len(strokes)
+
+    def ink(group, cls):
+        out = ['<g class="%s" fill="none" stroke="%s" stroke-linecap="round" stroke-linejoin="round">' % (cls, INK)]
+        for i, (d, w, op) in group:
+            out.append('<path d="%s" stroke-width="%.1f" stroke-opacity="%.2f" pathLength="1" style="--i:%.3f"/>' % (d, w, op, i / n))
+        return out + ["</g>"]
+
     out = ['<svg class="sketch" viewBox="0 0 %d %d" aria-hidden="true" focusable="false">' % (W, H)]
+    out += ink(list(enumerate(strokes))[:SHADOW], "sketch-ink sketch-shadow")
+    out.append('<g class="sketch-tube">')
     out.append('<g class="sketch-wash">')
     for d, c, op in washes:
         out.append('<path d="%s" fill="%s" fill-opacity="%.2f"/>' % (d, c, op))
     out.append("</g>")
-    out.append('<g class="sketch-ink" fill="none" stroke="%s" stroke-linecap="round" stroke-linejoin="round">' % INK)
-    n = len(strokes)
-    for i, (d, w, op) in enumerate(strokes):
-        out.append('<path d="%s" stroke-width="%.1f" stroke-opacity="%.2f" pathLength="1" style="--i:%.3f"/>' % (d, w, op, i / n))
+    out += ink(list(enumerate(strokes))[SHADOW:], "sketch-ink")
+    # the tube's outline, invisible: the only part of the drawing that takes a click
+    out.append('<path class="sketch-hit" d="M%d %d L%d %d A%d %d 0 0 1 %d %d L%d %d A%d %d 0 0 1 %d %d Z" fill="transparent"/>' % (
+        X0, CY - R, X1, CY - R, RX, R, X1, CY + R, X0, CY + R, RX, R, X0, CY - R))
     out.append("</g></svg>")
     return "\n".join(out)
 
