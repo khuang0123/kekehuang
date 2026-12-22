@@ -339,8 +339,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   font-family: var(--hand);
   font-weight: 400;
   letter-spacing: 0.12em;
-  fill: #0d0c10;
-  stroke: #0d0c10;
+  fill: var(--c, #0d0c10);
+  stroke: var(--c, #0d0c10);
   stroke-width: 0;
   stroke-linejoin: round;
   paint-order: stroke;
@@ -350,6 +350,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 /* the selected facet's name goes bold: the handwriting has no bold weight, so
    its letters are traced round in the same ink to thicken them */
 .arc-name.is-active { stroke-width: 2.6px; }
+/* butter is nearly white: outline it in espresso so it reads on the light */
+.arc-name.is-pale { filter: drop-shadow(0 0 0.8px #36230c) drop-shadow(0 0 0.8px #36230c) drop-shadow(0 0 0.5px #36230c) drop-shadow(0 0 0.5px #36230c); }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {

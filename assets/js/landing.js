@@ -207,7 +207,9 @@
       var q = QUAD[f.lens];
       var rows = (f.lines || [f.short]).map(function (t) { return t.toUpperCase(); });
       var g = document.createElementNS(NS, "g");
-      g.setAttribute("class", "arc-name");
+      // each name in its facet's own colour; a pale one (butter) gets a dark outline
+      g.setAttribute("class", "arc-name" + (Site.isLight(f.color) ? " is-pale" : ""));
+      g.style.setProperty("--c", f.color);
       arcSvg.appendChild(g); // in the document first, so the text can be measured
       rows.forEach(function (text, row) {
         // The outermost row of every name shares one band: the first row on top,
