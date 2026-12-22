@@ -340,9 +340,16 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   font-weight: 400;
   letter-spacing: 0.12em;
   fill: #0d0c10;
-  transition: opacity 0.4s;
+  stroke: #0d0c10;
+  stroke-width: 0;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  transition: opacity 0.4s, stroke-width 0.3s;
 }
 .pane.has-active .arc-name:not(.is-active) { opacity: 0.45; }
+/* the selected facet's name goes bold: the handwriting has no bold weight, so
+   its letters are traced round in the same ink to thicken them */
+.arc-name.is-active { stroke-width: 2.6px; }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {
@@ -425,16 +432,15 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .topbar-li {
   display: inline-flex;
   gap: 0.35em;
-  font-size: 1.15rem;
-  letter-spacing: 0.06em;
+  font-size: 1.5rem;
+  letter-spacing: 0.04em;
   text-decoration: none;
   color: inherit;
-  opacity: 0.72;
-  border-bottom: 1px solid transparent;
+  border-bottom: 1px solid currentColor;
   padding-bottom: 0.15rem;
   transition: opacity 0.3s, border-color 0.3s;
 }
-.topbar-li:hover, .topbar-li:focus-visible { opacity: 1; border-color: currentColor; }
+.topbar-li:hover, .topbar-li:focus-visible { opacity: 0.75; }
 
 .foot {
   grid-row: 3;
@@ -458,12 +464,12 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   max-width: 40rem;
   margin-top: 0.5rem;
   padding: 0 1rem;
-  font-size: 1.35rem;
+  font-size: 1.7rem;
   line-height: 1.15;
-  color: var(--muted);
+  color: var(--text);
 }
 .cap-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
-.cap-title { font-size: 1.6rem; color: var(--text); }
+.cap-title { font-size: 1.95rem; color: var(--text); }
 .cap-sep { color: var(--faint); }
 
 /* Fashion design: a smaller lens, half of it out past the right edge.
@@ -502,14 +508,14 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .atelier-label {
   position: absolute;
   z-index: 2;
-  left: 25%;
+  right: calc(50% + 5cqw);
   top: 50%;
-  translate: -50% -50%;
-  padding: 1.2em 0.9em;
+  translate: 0 -50%;
+  padding: 1.1em 0.6em 1.1em 1.4em;
   border-radius: 50%;
-  font-size: clamp(1.2rem, 7cqw, 1.8rem);
-  line-height: 0.95;
-  text-align: center;
+  font-size: clamp(1.2rem, 7.5cqw, 2rem);
+  line-height: 0.92;
+  text-align: right;
   white-space: nowrap;
   background: radial-gradient(closest-side, rgba(255, 255, 255, 0.92) 55%, rgba(255, 255, 255, 0));
   transition: background 0.4s var(--ease);
@@ -521,7 +527,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 /* Hovering a light colour (butter) flips the text around the lens to dark */
 .caption, .cap-title { transition: color 0.6s var(--ease); }
 body.landing.tone-light .topbar { color: #16141b; }
-body.landing.tone-light .caption { color: rgba(22, 20, 27, 0.66); }
+body.landing.tone-light .caption { color: #16141b; }
 body.landing.tone-light .cap-title { color: #16141b; }
 body.landing.tone-light .cap-sep { color: rgba(22, 20, 27, 0.4); }
 body.landing.tone-light .cap-dot { box-shadow: 0 0 0 1px rgba(22, 20, 27, 0.3); }
@@ -543,7 +549,7 @@ body.is-leaving .pane { opacity: 0 !important; transition: opacity 0.4s var(--ea
     bottom: 0;
     translate: -50% calc(50% + (1 - var(--in, 0)) * 55%);
   }
-  .atelier-label { left: 50%; top: 25%; font-size: clamp(1.2rem, 9cqw, 1.7rem); }
+  .atelier-label { right: auto; left: 50%; top: 27%; translate: -50% -50%; padding: 0.8em 1em; font-size: clamp(1.05rem, 8.5cqw, 1.5rem); }
   .foot { align-self: start; }
 }
 
