@@ -42,6 +42,11 @@
     blue: ["#8b98f2", "#6474db"],
     gold: ["#f4c152", "#e39a2c"],
     kraft: ["#dcbc8e", "#c49a62"],
+    // Keke's own colours (the four facets), for the colour blocks
+    maroon: ["#5e2f2d", "#4a2321"],
+    slate: ["#7684a2", "#5f6c8a"],
+    butter: ["#fdf5d0", "#efe0a6"],
+    espresso: ["#36230c", "#24170a"],
     mirror2: ["#d3dbfc", "#b3bff5"],
     paper: ["#fffdf8", "#f1ece2"]
   };
@@ -54,7 +59,7 @@
   // The pattern wrapped round the tube, in (u along the tube, phi round it;
   // the tube's radius is 1, so both are lengths on its surface): colour
   // blocks, like a 1960s colour-block shift dress. White panels split by
-  // thick black lines, a few of them filled in. The two bands at the ends
+  // thick black lines, a few of them filled in with Keke's four colours. The two bands at the ends
   // (outside BANDS) stay plain white.
   var TAU = Math.PI * 2;
   var GRID = {
@@ -70,11 +75,12 @@
     arcs: [[1.42, -0.28, 2.0], [-0.55, 2.3, TAU - 0.95]],
     // filled blocks: u0, u1, p0, p1, colour
     cells: [
-      [-2.14, -1.5, 0.6, 3.4, C.gold],
-      [-1.5, 0.5, -0.95, 0.78, C.pink],
-      [-1.5, -0.55, 2.3, TAU - 0.95, C.blue],
-      [0.5, 2.2, -1.22, -0.28, C.blue],
-      [0.5, 2.2, 2.0, 3.5, C.gold]
+      [-2.14, -1.5, 0.6, 3.4, C.butter],
+      [-1.5, 0.5, -0.95, 0.78, C.maroon],
+      [-1.5, -0.55, 2.3, TAU - 0.95, C.espresso],
+      [0.5, 2.2, -1.22, -0.28, C.slate],
+      [1.42, 2.2, 0.78, 2.0, C.espresso],
+      [0.5, 2.2, 2.0, 3.5, C.butter]
     ]
   };
   var BANDS = [-L / 2 + 0.36, L / 2 - 0.3];
