@@ -18,7 +18,7 @@ window.PROFILE = {
       "In both my professional and personal life, I sense and craft my world through empty spaces."
     ],
     [
-      "I have been in love with origami and writing poetry since I was 12. The very sight of an empty sheet of paper always excites me. I don’t know what it means, but I know it could mean anything. I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges.",
+      "I have been in love with origami and writing poetry since I was 12. The very sight of an empty sheet of paper always excites me: it holds a void yet screams possibilities. So I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges.",
       "Every fold or word sways between breaking away from the pattern or the meaning, and staying. The pieces that stay with a pattern feel reassuring, yet the ones that stray are enlightening—it all feels like turning a kaleidoscope."
     ],
     [
