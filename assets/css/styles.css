@@ -509,12 +509,12 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .atelier-label {
   position: absolute;
   z-index: 2;
-  right: calc(50% + 5cqw);
+  right: calc(50% + 4cqw);
   top: 50%;
   translate: 0 -50%;
   padding: 1.1em 0.6em 1.1em 1.4em;
   border-radius: 50%;
-  font-size: clamp(1.2rem, 7.5cqw, 2rem);
+  font-size: 5.4cqw; /* small enough to stay inside the clear white middle */
   line-height: 1.55;
   letter-spacing: 0.14em;
   text-align: right;
@@ -542,14 +542,14 @@ body.is-leaving .pane { opacity: 0 !important; transition: opacity 0.4s var(--ea
   body.landing .viewer { --top: 100px; --foot: 200px; }
   /* phones: the fashion lens rises from the bottom edge instead */
   .atelier-lens {
-    --S: min(52vw, 230px);
+    --S: min(60vw, 250px);
     right: auto;
     top: auto;
     left: 50%;
     bottom: 0;
     translate: -50% calc(50% + (1 - var(--in, 0)) * 55%);
   }
-  .atelier-label { right: auto; left: 50%; top: 27%; translate: -50% -50%; padding: 0.8em 1em; font-size: clamp(1.05rem, 8.5cqw, 1.5rem); }
+  .atelier-label { right: auto; left: 50%; top: 33%; translate: -50% -50%; padding: 0.8em 1em; font-size: 5.6cqw; line-height: 1.4; }
   .foot { align-self: start; }
 }
 
