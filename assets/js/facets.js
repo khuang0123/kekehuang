@@ -57,7 +57,8 @@ window.FACETS = [
     short: "Consulting",
     blurb: "Strategy, economics, client impact",
     color: "#7684a2",
-    outline: "#28304a", // dark navy
+    ink: "#bfc8de", // the name on the lens: light slate inside...
+    outline: "#28304a", // ...dark navy outline
     status: "soon"
   },
   {
@@ -67,7 +68,8 @@ window.FACETS = [
     short: "Finance",
     blurb: "Markets, valuation, deal research",
     color: "#36230c",
-    outline: "#c08a4a", // warm caramel
+    ink: "#c08a4a", // the name on the lens: warm caramel inside...
+    outline: "#36230c", // ...espresso outline
     status: "soon"
   },
   {
@@ -79,7 +81,8 @@ window.FACETS = [
     tiny: "Marketing",
     blurb: "Positioning, launches, campaign ROI",
     color: "#5e2f2d",
-    outline: "#d0898a", // dusty rose
+    ink: "#d0898a", // the name on the lens: dusty rose inside...
+    outline: "#5e2f2d", // ...maroon outline
     status: "live"
   }
 ];
