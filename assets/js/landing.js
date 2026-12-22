@@ -160,22 +160,6 @@
     pointer: false
   });
 
-  // fashion design: a smaller kaleidoscope folded from plain white paper;
-  // no colour, only the shadows of the folds show the pattern
-  var kA = new Kaleidoscope(document.getElementById("kaleido-atelier"), {
-    palette: ["#e0e0e0", "#d5d5d5", "#eaeaea", "#dadada"],
-    segments: 12,
-    count: 30,
-    sizeScale: 1,
-    sparkles: 0,
-    alpha: 0.75,
-    light: true,
-    lamp: false, // pure white behind the paper
-    folds: true,
-    static: true,
-    pointer: false
-  });
-
   /* ---------- last stop: the four sectors (position set by each facet's `lens`) ---------- */
 
   var sectors = [];
@@ -321,7 +305,6 @@
     // 0 = just the lens, then the story, then (STOPS) the facets
     var p = Math.max(0, Math.min(STOPS, window.scrollY / Math.max(1, window.innerHeight)));
     k.setTurn(p);
-    kA.setTurn(-p * 0.6);
 
     cue.style.opacity = (1 - ease(clamp01(p / 0.4))).toFixed(3);
     // the circle of light the words sit on comes up with the first passage
@@ -402,7 +385,9 @@
     setActive(i);
     leaving = true;
     document.body.classList.add("is-leaving");
-    (i === "fashion" ? kA : k).burst(650).then(function () { window.location.href = href; });
+    // the fashion lens is plain white: it just fades out with the scene
+    if (i === "fashion") setTimeout(function () { window.location.href = href; }, 420);
+    else k.burst(650).then(function () { window.location.href = href; });
   }
 
   function plainClick(e) {

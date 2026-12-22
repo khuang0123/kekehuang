@@ -36,9 +36,7 @@
         sizeScale: 1,
         pointer: true,
         static: false, // freeze the pattern; only hover colour changes animate
-        light: false, // white light behind the glass instead of a dark field
-        lamp: true, // with light: a lamp glow warming toward the rim; false = plain white
-        folds: false // white paper: each piece is shaded on one side of a crease, like a fold
+        light: false // white light behind the glass instead of a dark field
       },
       options || {}
     );
@@ -177,12 +175,6 @@
       case "petal":
         c.ellipse(x, y, size, size * 0.38, rot, 0, TAU);
         c.fill();
-        if (this.o.folds) {
-          c.beginPath();
-          c.ellipse(x, y, size, size * 0.38, rot, 0, Math.PI);
-          c.closePath();
-          c.fill();
-        }
         break;
       case "tri":
       case "diamond":
@@ -199,18 +191,6 @@
         }
         c.closePath();
         c.fill();
-        if (this.o.folds) {
-          // fold it down the middle: the far half in shadow, a crease between
-          c.beginPath();
-          var half = s.type === "tri" ? [pts[0], pts[1], [-0.5, 0]] : [pts[0], pts[1], pts[2]];
-          for (var j = 0; j < half.length; j++) {
-            var hx = half[j][0] * size, hy = half[j][1] * size;
-            var HX = x + hx * cs - hy * sn, HY = y + hx * sn + hy * cs;
-            if (j === 0) c.moveTo(HX, HY); else c.lineTo(HX, HY);
-          }
-          c.closePath();
-          c.fill();
-        }
         break;
     }
   };
@@ -274,8 +254,8 @@
       var cx = this.canvas.width / 2, cy = this.canvas.height / 2;
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(cx, cy));
       g.addColorStop(0, "#ffffff");
-      g.addColorStop(0.55, o.lamp ? "#fffdf8" : "#ffffff");
-      g.addColorStop(1, o.lamp ? "#f1ebdf" : "#ffffff");
+      g.addColorStop(0.55, "#fffdf8");
+      g.addColorStop(1, "#f1ebdf");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
     } else if (o.background) {
