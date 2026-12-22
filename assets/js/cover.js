@@ -36,15 +36,17 @@
 
   var L = 5;                 // tube length, in tube radii
   var EYE_HOLE = 0.5;        // eyepiece hole radius
-  // the site's four colours: maroon, espresso, slate blue, butter
-  var INK = "#36230c";
+  var INK = "#2a2933";
   var C = {
-    maroon: ["#5e2f2d", "#4a2120"],
-    espresso: ["#36230c", "#271806"],
-    slate: ["#7684a2", "#5e6b89"],
-    slateLight: ["#a9b3ca", "#8e99b4"],
-    slateDark: ["#56617e", "#454f69"],
-    butter: ["#fdf5d0", "#efe1ad"]
+    pink: ["#f47fa9", "#e0507f"],
+    teal: ["#4cc4a6", "#2c9c82"],
+    blue: ["#8b98f2", "#6474db"],
+    gold: ["#f4c152", "#e39a2c"],
+    kraft: ["#dcbc8e", "#c49a62"],
+    mirror1: ["#a9b7f6", "#8797ea"],
+    mirror2: ["#d3dbfc", "#b3bff5"],
+    mirror3: ["#7d8de3", "#5f6fcc"],
+    paper: ["#fffdf8", "#f1ece2"]
   };
 
   // small, fixed wobble so circles look drawn by hand (same every frame)
@@ -52,53 +54,44 @@
     return 1 + 0.014 * Math.sin(3 * phi + seed) + 0.009 * Math.sin(7 * phi + seed * 2.3);
   }
 
-  // The pattern round the tube: seal stamps, pressed on by hand at slightly
-  // uneven angles. Square seals carved in white (lines cut out of the red),
-  // seals printed in red outline within a frame, and small round seals. The
-  // marks inside are seal-style carving, not real characters.
-  function rng(seed) {
-    return function () {
-      seed |= 0; seed = (seed + 0x6d2b79f5) | 0;
-      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
-  // rectilinear carving on a 5 x 5 grid, in -0.5..0.5
-  function carving(seed, rect) {
-    var r = rng(seed), g = function (i) { return -0.34 + (i / 4) * 0.68; }, out = [], k;
-    var rows = r() < 0.5 ? [0, 4] : [1];
-    rows.forEach(function (row) { out.push([[g(0), g(row)], [g(4), g(row)]]); });
-    for (k = 0; k < 3; k++) {
-      var x = Math.floor(r() * 5), y = Math.floor(r() * 5), pts = [[g(x), g(y)]], horiz = r() < 0.5;
-      for (var st = 0; st < 4; st++) {
-        var d = (r() < 0.5 ? -1 : 1) * (1 + Math.floor(r() * 2));
-        if (horiz) x = Math.max(0, Math.min(4, x + d)); else y = Math.max(0, Math.min(4, y + d));
-        var last = pts[pts.length - 1];
-        if (last[0] !== g(x) || last[1] !== g(y)) pts.push([g(x), g(y)]);
-        horiz = !horiz;
+  // The pattern wrapped round the tube: shapes in (u along the tube, phi round it).
+  var motifs = [];
+  function flower(u, phi0, size, petals, col, centreCol) {
+    var c0 = size * 0.24;
+    for (var i = 0; i < petals; i++) {
+      var a = (2 * Math.PI * i) / petals, ax = Math.cos(a), ay = Math.sin(a), pts = [];
+      for (var t = 0; t <= 8; t++) {
+        var f = t / 8, r = c0 + (size - c0) * f, w = size * 0.21 * Math.pow(Math.sin(Math.PI * f), 0.9);
+        pts.push([u + r * ax - w * ay, phi0 + r * ay + w * ax]);
       }
-      if (pts.length > 1) out.push(pts);
+      for (t = 7; t >= 1; t--) {
+        f = t / 8; r = c0 + (size - c0) * f; w = size * 0.21 * Math.pow(Math.sin(Math.PI * f), 0.9);
+        pts.push([u + r * ax + w * ay, phi0 + r * ay - w * ax]);
+      }
+      motifs.push({ pts: pts, col: col });
     }
-    out.push([[g(2), g(0)], [g(2), g(4)]]);
-    return out.map(function (pl) { return pl.map(function (q) { return [q[0], q[1] * (rect || 1)]; }); });
+    var ring = [];
+    for (i = 0; i < 14; i++) ring.push([u + c0 * Math.cos((i / 14) * 2 * Math.PI), phi0 + c0 * Math.sin((i / 14) * 2 * Math.PI)]);
+    motifs.push({ pts: ring, col: centreCol });
   }
-  var seals = [];
-  function seal(kind, u, phi, w, h, rotA, seed) {
-    seals.push({ kind: kind, u: u, phi: phi, w: w, h: h, rot: rotA, marks: carving(seed, 1) });
+  function diamond(u, phi0, hw, hh, col) {
+    motifs.push({ pts: [[u, phi0 - hh], [u + hw, phi0], [u, phi0 + hh], [u - hw, phi0]], col: col, sharp: true });
   }
-  [0, Math.PI].forEach(function (back, b) {
-    var s0 = b * 50;
-    seal("white", 0, back + 0.02, 1.0, 1.0, -0.04, 11 + s0);
-    seal("red", -1.38, back - 0.12, 0.72, 0.72, 0.07, 23 + s0);
-    seal("red", 1.4, back + 0.1, 0.58, 0.86, -0.06, 37 + s0);
-    seal("round", -0.72, back + 0.98, 0.42, 0.42, 0.2, 41 + s0);
-    seal("white", 0.8, back - 0.97, 0.36, 0.36, 0.09, 53 + s0);
-    seal("round", 0.78, back + 1.0, 0.3, 0.3, -0.3, 61 + s0);
-    seal("white", -0.8, back - 0.98, 0.3, 0.3, -0.08, 67 + s0);
+  [0, Math.PI].forEach(function (back) {
+    flower(0, back, 0.56, 8, C.pink, C.gold);
+    flower(-1.32, back, 0.36, 6, C.teal, C.pink);
+    flower(1.32, back, 0.36, 6, C.teal, C.pink);
+    [-0.66, 0.66].forEach(function (u) {
+      diamond(u, back - 0.95, 0.24, 0.27, C.blue);
+      diamond(u, back + 0.95, 0.24, 0.27, C.blue);
+    });
+    [-1.88, 1.88].forEach(function (u) {
+      diamond(u, back - 0.9, 0.15, 0.21, C.gold);
+      diamond(u, back + 0.9, 0.15, 0.21, C.gold);
+    });
   });
   var BANDS = [-L / 2 + 0.36, L / 2 - 0.3];
-  var BANDS2 = [-L / 2 + 0.52, L / 2 - 0.46];
+  var ZIGS = [-L / 2 + 0.62, L / 2 - 0.56];
 
   /* ---------- pastel textures ---------- */
 
@@ -193,18 +186,18 @@
       ctx.lineTo(pts[n - 1][0], pts[n - 1][1]);
     }
   }
-  function polyPath(pts, closed) {
+  function polyPath(pts) {
     ctx.beginPath();
     ctx.moveTo(pts[0][0], pts[0][1]);
     for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
-    if (closed !== false) ctx.closePath();
+    ctx.closePath();
   }
 
   // oil-pastel line: a heavy waxy pass and a lighter one just off it
   function line(pts, closed, w, col, sharp) {
     if (pts.length < 2 || !(w > 0)) return;
     col = col || INK;
-    var trace = function () { if (sharp) polyPath(pts, closed); else path(pts, closed); };
+    var trace = function () { if (sharp) polyPath(pts); else path(pts, closed); };
     ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.strokeStyle = pastel(col);
     // a broad soft pass, the main waxy line, and a thin pass just off it
@@ -220,7 +213,7 @@
   }
 
   // oil-pastel fill: grainy colour, scribbled over with the darker tone
-  function fill(pts, cols, w, sharp, edge) {
+  function fill(pts, cols, w, sharp) {
     if (pts.length < 3) return;
     var x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
     pts.forEach(function (p) { x0 = Math.min(x0, p[0]); y0 = Math.min(y0, p[1]); x1 = Math.max(x1, p[0]); y1 = Math.max(y1, p[1]); });
@@ -244,7 +237,7 @@
     }
     ctx.stroke();
     ctx.restore();
-    if (w > 0) line(pts, true, w * 0.62, edge, sharp);
+    if (w > 0) line(pts, true, w * 0.62, null, sharp);
   }
 
   function hull(points) {
@@ -259,17 +252,14 @@
 
   var lastHull = null;
 
-  function render(pose, opts) {
-    opts = opts || {};
+  function render(pose) {
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, W, H);
 
-    var reveal = opts.reveal == null ? 1 : opts.reveal;      // colouring-in, left to right
     ctx.save();
-    if (reveal < 1) { ctx.beginPath(); ctx.rect(0, 0, W * reveal, H); ctx.clip(); }
 
     var depth = function (u) { return world([u, 0, 0], pose)[2]; };
     // line weight follows the drawing's size on screen, and thickens as it comes close
@@ -293,60 +283,32 @@
     ctx.save();
     polyPath(hl);
     ctx.clip();
-    ctx.fillStyle = pastel(C.butter[0]);
+    ctx.fillStyle = pastel(C.paper[0]);
     ctx.fillRect(0, 0, W, H);
     if (rho > 1.01) {
-      var onTube = function (q) { return proj(world(surf(q[0], q[1]), pose)); };
-      seals.forEach(function (sl) {
-        var c = Math.cos(sl.rot), sn = Math.sin(sl.rot);
-        var at = function (x, y) { x *= sl.w; y *= sl.h; return [sl.u + x * c - y * sn, sl.phi + x * sn + y * c]; };
-        // follow the tube's curve: split every edge into short steps
-        var trace = function (pl, closed) {
-          var out = [], n = pl.length, last = closed ? n : n - 1;
-          for (var i = 0; i < last; i++) {
-            var a = pl[i], b2 = pl[(i + 1) % n];
-            for (var t = 0; t < 4; t++) out.push(at(a[0] + (b2[0] - a[0]) * t / 4, a[1] + (b2[1] - a[1]) * t / 4));
-          }
-          if (!closed) out.push(at(pl[n - 1][0], pl[n - 1][1]));
-          return out;
-        };
-        var edge;
-        if (sl.kind === "round") {
-          edge = [];
-          for (var k = 0; k < 28; k++) { var a2 = (k / 28) * Math.PI * 2; edge.push(at(0.5 * Math.cos(a2) * wob(a2, sl.u), 0.5 * Math.sin(a2) * wob(a2, sl.phi))); }
-        } else {
-          edge = trace([[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]], true);
-        }
-        // only where the paper faces you; seals bent round the edge read as slivers
-        for (k = 0; k < edge.length; k++) if (Math.sin(edge[k][1]) * co[1] - Math.cos(edge[k][1]) * co[2] < 1 + 0.45 * (rho - 1)) return;
-        var w = lw(sl.u), E = edge.map(onTube);
-        var marks = sl.marks.map(function (pl) {
-          var scaled = pl.map(function (q) { return sl.kind === "round" ? [q[0] * 0.72, q[1] * 0.72] : q; });
-          return trace(scaled, false).map(onTube);
-        });
-        if (sl.kind === "white") {
-          // the red block, with the lines cut out of it in the paper's colour
-          fill(E, C.maroon, w * 0.6, sl.kind !== "round", C.maroon[1]);
-          marks.forEach(function (m) { line(m, false, w * 0.85, C.butter[0], true); });
-        } else {
-          // red lines inside a frame (round seals: a ring)
-          line(E, true, w * 1.05, C.maroon[0], sl.kind !== "round");
-          if (sl.kind !== "round") {
-            var inner = trace([[-0.42, -0.42], [0.42, -0.42], [0.42, 0.42], [-0.42, 0.42]], true).map(onTube);
-            line(inner, true, w * 0.35, C.maroon[0], true);
-          }
-          marks.forEach(function (m) { line(m, false, w * 0.62, C.maroon[0], true); });
-        }
+      motifs.forEach(function (m) {
+        for (var j = 0; j < m.pts.length; j++) if (!vis(m.pts[j][1])) return;
+        var pts = m.pts.map(function (q) { return proj(world(surf(q[0], q[1]), pose)); });
+        fill(pts, m.col, lw(m.pts[0][0]), m.sharp);
       });
-      // bands round each end, in slate blue
-      BANDS.concat(BANDS2).forEach(function (u, j) {
-        var run = [], col = j < 2 ? INK : C.slate[0], wd = j < 2 ? 0.7 : 0.55;
+      // zigzag trims
+      ZIGS.forEach(function (u0) {
+        var run = [];
+        for (var k = 0; k <= 40; k++) {
+          var ph = -Math.PI + (k / 40) * 2 * Math.PI;
+          if (vis(ph)) run.push(proj(world(surf(u0 + (k % 2 ? 0.07 : -0.07), ph), pose)));
+        }
+        line(run, false, lw(u0) * 0.55);
+      });
+      // bands round the tube
+      BANDS.forEach(function (u) {
+        var run = [];
         for (var k = 0; k <= 80; k++) {
           var ph = (k / 80) * Math.PI * 2;
           if (vis(ph)) run.push(proj(world(surf(u, ph, wob(ph, u + 1)), pose)));
-          else if (run.length) { line(run, false, lw(u) * wd, col); run = []; }
+          else if (run.length) { line(run, false, lw(u) * 0.75); run = []; }
         }
-        line(run, false, lw(u) * wd, col);
+        line(run, false, lw(u) * 0.75);
       });
     }
     ctx.restore();
@@ -359,14 +321,14 @@
         rim.push(proj(world(surf(L / 2, ph, wob(ph, 9)), pose)));
         inner.push(proj(world(surf(L / 2, ph, 0.88 * wob(ph, 3)), pose)));
       }
-      fill(rim, C.maroon, lw(L / 2));
-      fill(inner, C.slateLight, lw(L / 2));
+      fill(rim, C.kraft, lw(L / 2));
+      fill(inner, C.mirror2, lw(L / 2));
       var tri = [-Math.PI / 2, Math.PI / 6, (5 * Math.PI) / 6].map(function (a) { return surf(L / 2 - 0.01, a + Math.PI, 0.86); });
       var mid = [L / 2 - 0.01, 0.06, 0.04];
       var T = tri.map(function (t) { return proj(world(t, pose)); }), M = proj(world(mid, pose));
-      fill([T[0], M, T[1]], C.slate, lw(L / 2), true);
-      fill([T[1], M, T[2]], C.slateLight, lw(L / 2), true);
-      fill([T[2], M, T[0]], C.slateDark, lw(L / 2), true);
+      fill([T[0], M, T[1]], C.mirror1, lw(L / 2), true);
+      fill([T[1], M, T[2]], C.mirror2, lw(L / 2), true);
+      fill([T[2], M, T[0]], C.mirror3, lw(L / 2), true);
       line([T[0], T[1], T[2]], true, lw(L / 2) * 0.9, null, true);
     }
 
@@ -381,8 +343,8 @@
         ring.push(proj(world(surf(-L / 2, ph, 0.78 * wob(ph, 6)), pose)));
         hole.push(proj(world(surf(-L / 2, ph, EYE_HOLE * wob(ph, 8)), pose)));
       }
-      fill(cap, C.slate, lw(-L / 2));
-      line(ring, true, lw(-L / 2) * 0.6, C.butter[0]);
+      fill(cap, C.gold, lw(-L / 2));
+      line(ring, true, lw(-L / 2) * 0.6, C.gold[1]);
       line(ring, true, lw(-L / 2) * 0.45);
     }
 
@@ -462,18 +424,17 @@
     caption.style.top = (y1 + Math.max(40, H * 0.09)) + "px";
   }
 
-  var hover = 0, hoverTo = 0, hoverRaf = 0, introT = reduce ? 1 : 0, opening = false;
+  var hover = 0, hoverTo = 0, hoverRaf = 0, opening = false;
 
   function restPose() {
     var h = ease(hover);
     return mix(REST, { yaw: REST.yaw - 0.03, pitch: REST.pitch - 0.06, roll: -0.03, x: REST.x, y: REST.y - 0.22, z: REST.z - 0.15 }, h);
   }
-  function drawRest() { render(restPose(), { reveal: ease(introT) }); }
+  function drawRest() { render(restPose()); }
 
   function animateRest() {
     if (opening) return;
     var again = false;
-    if (introT < 1) { introT = Math.min(1, introT + 1 / 70); again = true; }
     if (hover !== hoverTo) {
       hover += Math.sign(hoverTo - hover) * Math.min(Math.abs(hoverTo - hover), 1 / 14);
       again = true;
