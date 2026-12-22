@@ -32,6 +32,27 @@
   topLi.href = PROFILE.linkedin;
   topLi.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
 
+  // "kaleidoscope" is written with every letter in a different colour, like
+  // the caption on the cover (the paper kaleidoscope's pink, gold, teal, blue)
+  var KALEIDO = ["#e0507f", "#e39a2c", "#2c9c82", "#6474db"];
+  function addWords(parent, text) {
+    text.split(/(kaleidoscope)/i).forEach(function (part, i) {
+      if (!(i % 2)) {
+        if (part) parent.appendChild(document.createTextNode(part));
+        return;
+      }
+      var word = document.createElement("span");
+      word.className = "kaleido-word";
+      part.split("").forEach(function (ch, k) {
+        var l = document.createElement("span");
+        l.style.color = KALEIDO[k % KALEIDO.length];
+        l.textContent = ch;
+        word.appendChild(l);
+      });
+      parent.appendChild(word);
+    });
+  }
+
   var passages = (PROFILE.story || []).slice(0, STOPS - 1).map(function (paras) {
     var el = document.createElement("div");
     el.className = "story-text";
@@ -42,10 +63,10 @@
         if (i % 2) {
           var w = document.createElement("span");
           w.className = "nowrap";
-          w.textContent = part;
+          addWords(w, part);
           p.appendChild(w);
         } else if (part) {
-          p.appendChild(document.createTextNode(part));
+          addWords(p, part);
         }
       });
       el.appendChild(p);

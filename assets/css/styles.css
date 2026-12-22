@@ -255,6 +255,7 @@ body.landing .viewer { --top: 112px; }
 }
 .story-text p + p { margin-top: 0.7em; }
 .story-text .nowrap { white-space: nowrap; }
+.story-text .kaleido-word { white-space: nowrap; }
 
 /* Stop 0 prompt, outside the lens at the bottom of the page */
 .scroll-cue {

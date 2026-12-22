@@ -18,6 +18,7 @@ fashion/series/         One series (?s=<slug>), its three looks with their origa
 content/fashion.js      The Her Triplets series list  <- add a series here (images in assets/fashion/)
 tools/frame_fashion.py  Frames a new look or origami image on the shared canvas (Pillow + numpy)
 tools/trace_caption.py  Traces the handwritten cover caption into pen strokes (paths for index.html)
+tools/colour_caption.py Colours each letter of "kaleidoscope" in the cover caption
 assets/js/cover.js      Opening screen: the oil-pastel kaleidoscope (3D, drawn on a canvas) and picking it up
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, landing story text (PROFILE.story), facet list, colours, live/soon status
@@ -58,5 +59,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=79"/?v=80"/g' index.html */index.html */*/index.html   # macOS (current: v=79)
+sed -i '' 's/?v=80"/?v=81"/g' index.html */index.html */*/index.html   # macOS (current: v=80)
 ```

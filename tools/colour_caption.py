@@ -1,0 +1,32 @@
+"""Colour each letter of "kaleidoscope" in the cover caption.
+
+    python3 tools/colour_caption.py
+
+The caption (assets/img/kaleidoscope-caption.webp) is my handwriting in ink on
+a transparent background. This recolours the letters of its last word, one
+colour per letter, cycling through the paper kaleidoscope's colours (the same
+ones assets/js/landing.js uses for the word in my story). Safe to run again.
+"""
+import numpy as np
+from PIL import Image
+
+PATH = "assets/img/kaleidoscope-caption.webp"
+# the kaleidoscope's colours: pink, gold, teal, blue (cover.js, darker tones)
+COLOURS = ["#e0507f", "#e39a2c", "#2c9c82", "#6474db"]
+# x where each letter of K-A-L-E-I-D-O-S-C-O-P-E starts, and where the word ends
+CUTS = [1240, 1297, 1346, 1389, 1437, 1462, 1512, 1555, 1604, 1650, 1691, 1737, 1833]
+
+
+def main():
+    im = Image.open(PATH).convert("RGBA")
+    a = np.array(im)
+    for i in range(len(CUTS) - 1):
+        h = COLOURS[i % len(COLOURS)].lstrip("#")
+        rgb = [int(h[k:k + 2], 16) for k in (0, 2, 4)]
+        a[:, CUTS[i]:CUTS[i + 1], :3] = rgb
+    Image.fromarray(a).save(PATH, lossless=True, method=6)
+    print("coloured", len(CUTS) - 1, "letters")
+
+
+if __name__ == "__main__":
+    main()
