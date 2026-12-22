@@ -243,7 +243,7 @@ body.landing .viewer { --top: 112px; }
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 58cqw;
+  width: 62cqw;
   translate: -50% -50%;
   font-size: clamp(1.4rem, 5.6cqw, 3rem);
   line-height: 1.1;
@@ -253,6 +253,8 @@ body.landing .viewer { --top: 112px; }
   opacity: 0;
   will-change: opacity, transform;
 }
+.story-text p + p { margin-top: 0.7em; }
+.story-text .nowrap { white-space: nowrap; }
 
 /* Stop 0 prompt, outside the lens at the bottom of the page */
 .scroll-cue {

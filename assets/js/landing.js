@@ -31,13 +31,44 @@
   topLi.href = PROFILE.linkedin;
   topLi.innerHTML = Site.esc(PROFILE.linkedinLabel) + ' <span aria-hidden="true">↗</span>';
 
-  var passages = (PROFILE.story || []).slice(0, 3).map(function (text) {
-    var el = document.createElement("p");
+  var passages = (PROFILE.story || []).slice(0, 3).map(function (paras) {
+    var el = document.createElement("div");
     el.className = "story-text";
-    el.textContent = text;
+    [].concat(paras).forEach(function (text) {
+      var p = document.createElement("p");
+      // hyphenated words (KEE-kee) stay on one line
+      text.split(/(\S+-\S+)/).forEach(function (part, i) {
+        if (i % 2) {
+          var w = document.createElement("span");
+          w.className = "nowrap";
+          w.textContent = part;
+          p.appendChild(w);
+        } else if (part) {
+          p.appendChild(document.createTextNode(part));
+        }
+      });
+      el.appendChild(p);
+    });
     storyBox.appendChild(el);
     return el;
   });
+
+  // Long passages are set smaller, so every passage fits on the circle of light.
+  function fitStory() {
+    var lensW = storyBox.offsetWidth;
+    if (!lensW) return;
+    passages.forEach(function (el) {
+      el.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(el).fontSize);
+      while (el.scrollHeight > lensW * 0.56 && size > 11) {
+        size *= 0.95;
+        el.style.fontSize = size.toFixed(2) + "px";
+      }
+    });
+  }
+  fitStory();
+  window.addEventListener("resize", fitStory);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitStory);
 
   // Only the kaleidoscope at first; the scroll prompt comes in below it.
   function startIntro() {
@@ -231,6 +262,8 @@
     cue.style.opacity = (1 - ease(clamp01(p / 0.4))).toFixed(3);
     // the circle of light the words sit on comes up with the first passage
     light.style.opacity = ease(clamp01((p - 0.15) / 0.6)).toFixed(3);
+    // and is wider while the story is on it, so longer passages fit
+    light.style.scale = (1 + 0.2 * (1 - ease(clamp01((p - (STOPS - 0.8)) / 0.6)))).toFixed(4);
     passages.forEach(function (el, i) {
       var v = near(p, i + 1, 0.62);
       el.style.opacity = v.toFixed(3);

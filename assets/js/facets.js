@@ -11,11 +11,19 @@ window.PROFILE = {
   linkedinLabel: "linkedin.com/in/kekehuang",
   tagline: "One career, seen through many facets.",
   // My story on the landing page: one passage per scroll, three scrolls.
-  // Placeholders for now; replace each string with the real text.
+  // Each passage is a list of paragraphs; long ones are set smaller to fit the lens.
   story: [
-    "Placeholder: the first part of my story goes here, a sentence or two about where it starts.",
-    "Placeholder: the second part goes here, what I learned along the way.",
-    "Placeholder: the third part goes here, and where it leads next."
+    [
+      "Hi! This is Keke (“KEE-kee”). Thanks for picking up my kaleidoscope to see my world.",
+      "In both my professional and personal life, I sense and craft my world through empty spaces."
+    ],
+    [
+      "I have been in love with origami and writing poetry since I was 12. The very sight of an empty sheet of paper always excites me. I don’t know what it means, but I know it could mean anything. I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges.",
+      "Every fold or word sways between breaking away from the pattern or the meaning, and staying. The pieces that stay with the norm usually resonate more with viewers, yet the ones that stray always feel like breakthroughs to me. These adventures feel like turning a kaleidoscope."
+    ],
+    [
+      "Now, turn my kaleidoscope and see how I’ve been finding new empty spaces to draw my own patterns in the early part of my career journey."
+    ]
   ],
   // Not shown on the landing page at the moment; kept here for later use.
   companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Consulting"],
