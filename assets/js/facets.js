@@ -19,7 +19,7 @@ window.PROFILE = {
     ],
     [
       "I have been in love with origami and writing poetry since I was 12. The very sight of an empty sheet of paper always excites me. I don’t know what it means, but I know it could mean anything. I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges.",
-      "Every fold or word sways between breaking away from the pattern or the meaning, and staying. The pieces that stay with the norm usually resonate more with viewers, yet the ones that stray always feel like breakthroughs to me. These adventures feel like turning a kaleidoscope."
+      "Every fold or word sways between breaking away from the pattern or the meaning, and staying. The pieces that stay with a pattern feel reassuring, yet the ones that stray are enlightening—it all feels like turning a kaleidoscope."
     ],
     [
       "Now, turn my kaleidoscope and see how I’ve been finding new empty spaces to draw my own patterns in the early part of my career journey."

@@ -60,7 +60,7 @@
     passages.forEach(function (el) {
       el.style.fontSize = "";
       var size = parseFloat(getComputedStyle(el).fontSize);
-      while (el.scrollHeight > lensW * 0.56 && size > 11) {
+      while (el.scrollHeight > lensW * 0.62 && size > 11) {
         size *= 0.95;
         el.style.fontSize = size.toFixed(2) + "px";
       }
