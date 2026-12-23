@@ -19,7 +19,7 @@ content/fashion.js      The Her Triplets series list  <- add a series here (imag
 tools/frame_fashion.py  Frames a new look or origami image on the shared canvas (Pillow + numpy)
 tools/trace_caption.py  Traces the handwritten cover caption into pen strokes (paths for index.html)
 tools/colour_caption.py Colours each letter of "kaleidoscope" in the cover caption
-assets/js/cover.js      Opening screen: the oil-pastel kaleidoscope (3D, drawn on a canvas) and picking it up
+assets/js/cover.js      Opening screen: the oil-pastel kaleidoscope (3D, drawn on a canvas), picking it up, and putting it back down when you scroll up from the bare lens
 content/<facet>.js      All resume content for each facet  <- edit these
 assets/js/facets.js     Name, contact links, companies & schools, landing story text (PROFILE.story), facet list, colours, live/soon status
 assets/fonts/           keke-hand.woff2: my handwriting as a font, for the landing page
@@ -59,5 +59,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=101"/?v=102"/g' index.html */index.html */*/index.html   # macOS (current: v=101)
+sed -i '' 's/?v=102"/?v=103"/g' index.html */index.html */*/index.html   # macOS (current: v=102)
 ```

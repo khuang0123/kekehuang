@@ -135,14 +135,11 @@
 
   // The oil-pastel cover (cover.js) opens the site; the intro starts once it
   // has been picked up and held to the eye.
-  if (document.documentElement.classList.contains("cover-on") && document.getElementById("cover")) {
-    document.addEventListener("cover:opened", startIntro, { once: true });
-  } else {
-    document.documentElement.classList.remove("cover-on");
-    var oldCover = document.getElementById("cover");
-    if (oldCover) oldCover.remove();
-    startIntro();
-  }
+  // Scrolling up from the bare lens puts it back down (cover:closing); the
+  // prompt goes with it and comes back when it is picked up again.
+  document.addEventListener("cover:opened", startIntro);
+  document.addEventListener("cover:closing", function () { document.body.classList.remove("intro-ready"); });
+  if (!(document.documentElement.classList.contains("cover-on") && document.getElementById("cover"))) startIntro();
 
   /* ---------- the kaleidoscope, backlit ---------- */
 

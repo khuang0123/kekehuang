@@ -11,14 +11,18 @@
  * the picture, so you look straight through it at the kaleidoscope page.
  *
  * When it has opened, it fires "cover:opened" on document (landing.js then
- * starts its intro).
+ * starts its intro). Scrolling up from the bare lens (the first stop) puts it
+ * back down on the table: it fires "cover:closing" and plays the pick-up in
+ * reverse, ending on the start page again.
  */
 (function () {
   "use strict";
 
   var root = document.documentElement;
   var cover = document.getElementById("cover");
-  if (!cover || !root.classList.contains("cover-on")) return;
+  if (!cover) return;
+  // skipped on the way back from one of the site's pages: start already at the eye
+  var startOpen = !root.classList.contains("cover-on");
 
   var canvas = document.getElementById("cover-canvas");
   var ctx = canvas.getContext("2d");
@@ -28,9 +32,11 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  window.scrollTo(0, 0);
-  if ("inert" in viewer) viewer.inert = true;
-  if (themeMeta) themeMeta.content = "#ffffff";
+  if (!startOpen) {
+    window.scrollTo(0, 0);
+    if ("inert" in viewer) viewer.inert = true;
+    if (themeMeta) themeMeta.content = "#ffffff";
+  }
 
   /* ---------- the object ---------- */
 
@@ -478,30 +484,25 @@
 
   /* ---------- opening ---------- */
 
+  // "rest" on the table, "moving", or "open" (held to the eye, cover hidden)
+  var state = startOpen ? "open" : "rest", openedAt = 0;
+  if (startOpen) opening = true;
+
   function finish() {
     var lensEl = document.getElementById("lens");
     if (lensEl) lensEl.style.transform = "";
     root.classList.remove("cover-on");
     if ("inert" in viewer) viewer.inert = false;
-    cover.remove();
+    cover.classList.remove("is-opening");
+    cover.style.transition = ""; cover.style.opacity = "";
+    state = "open"; openedAt = performance.now();
     document.dispatchEvent(new CustomEvent("cover:opened"));
   }
 
-  function open() {
-    if (opening) return;
-    opening = true;
-    if (hoverRaf) cancelAnimationFrame(hoverRaf);
-    cover.classList.add("is-opening");
-    canvas.style.cursor = "";
-    if (themeMeta) themeMeta.content = "#000000";
-    if (reduce) {
-      cover.style.transition = "opacity 0.4s ease";
-      cover.style.opacity = "0";
-      setTimeout(finish, 420);
-      return;
-    }
+  // play the pick-up forwards (dir 1, table to eye) or backwards (dir -1)
+  function fly(dir, D, done) {
     var keys = keyframes();
-    keys[0].p = restPose();
+    keys[0].p = dir > 0 ? restPose() : REST;
     // What you see through the eyepiece grows with it: the lens behind the
     // cover fills the hole and is scaled up with it until it reaches its real
     // size; it is in its real place by the last frame.
@@ -515,9 +516,9 @@
       return a ? { x: x / (3 * a), y: y / (3 * a), r: Math.sqrt(Math.abs(a / 2) / Math.PI) } : null;
     };
     var lensR = lensEl ? lensEl.offsetWidth / 2 : 0;
-    var D = 3000, t0 = performance.now();
+    var t0 = performance.now();
     var frame = function (now) {
-      var t = Math.min(1, (now - t0) / D);
+      var k = Math.min(1, (now - t0) / D), t = dir > 0 ? k : 1 - k;
       var h = render(poseAt(keys, t));
       var c = h && holeOf(h);
       if (lensR && c) {
@@ -525,11 +526,101 @@
           ? "translate(" + (c.x - lensC[0]).toFixed(1) + "px," + (c.y - lensC[1]).toFixed(1) + "px) scale(" + Math.min(1, (c.r * 1.04) / lensR).toFixed(4) + ")"
           : "";
       }
-      if (t < 1) requestAnimationFrame(frame);
-      else finish();
+      if (k < 1) requestAnimationFrame(frame);
+      else done();
     };
     requestAnimationFrame(frame);
   }
+
+  function open() {
+    if (state !== "rest") return;
+    state = "moving";
+    opening = true;
+    if (hoverRaf) cancelAnimationFrame(hoverRaf);
+    cover.classList.add("is-opening");
+    canvas.style.cursor = "";
+    if (themeMeta) themeMeta.content = "#000000";
+    if (reduce) {
+      cover.style.transition = "opacity 0.4s ease";
+      cover.style.opacity = "0";
+      setTimeout(finish, 420);
+      return;
+    }
+    fly(1, 3000, finish);
+  }
+
+  // back on the table: the start page again, its caption written afresh
+  function rested() {
+    var lensEl = document.getElementById("lens");
+    if (lensEl) lensEl.style.transform = "";
+    if (themeMeta) themeMeta.content = "#ffffff";
+    cover.classList.remove("is-opening");
+    cover.style.transition = ""; cover.style.opacity = "";
+    state = "rest"; opening = false;
+    hover = hoverTo = 0;
+    drawRest(); place();
+    void cover.offsetWidth;            // restart the caption's writing
+    cover.classList.add("is-ready");
+  }
+
+  function close() {
+    if (state !== "open") return;
+    state = "moving";
+    opening = true;
+    document.dispatchEvent(new CustomEvent("cover:closing"));
+    window.scrollTo(0, 0);
+    if ("inert" in viewer) viewer.inert = true;
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    layout();
+    cover.classList.remove("is-ready");
+    cover.classList.add("is-opening");
+    root.classList.add("cover-on");
+    if (reduce) {
+      cover.style.opacity = "0";
+      void cover.offsetWidth;
+      cover.style.transition = "opacity 0.4s ease";
+      cover.style.opacity = "1";
+      cover.classList.remove("is-opening");
+      setTimeout(rested, 420);
+      return;
+    }
+    fly(-1, 2400, rested);
+  }
+
+  // Scrolling up from the bare lens (already at the top) puts it down. Only a
+  // fresh gesture counts, started a moment after arriving at the top, so the
+  // tail of a scroll up through the story doesn't throw you out.
+  var wasTop = true, topSince = 0, lastWheel = 0, gesture = null;
+  var atTop = function () { return window.scrollY <= 1; };
+  // note the moment the page arrives at the top
+  var checkTop = function (now) {
+    if (!atTop()) wasTop = false;
+    else if (!wasTop) { wasTop = true; topSince = now; }
+  };
+  var settled = function (now) {
+    checkTop(now);
+    return state === "open" && atTop() && now - topSince > 450 && now - openedAt > 900 && !document.body.classList.contains("is-leaving");
+  };
+  window.addEventListener("scroll", function () { checkTop(performance.now()); }, { passive: true });
+  window.addEventListener("wheel", function (e) {
+    var now = performance.now();
+    if (now - lastWheel > 260) gesture = settled(now) ? { sum: 0 } : null;   // a new gesture starts
+    lastWheel = now;
+    if (!gesture) return;
+    if (e.deltaY > 0) { gesture = null; return; }
+    gesture.sum += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
+    if (gesture.sum < -50) { gesture = null; close(); }
+  }, { passive: true });
+  var touchY = null;
+  window.addEventListener("touchstart", function (e) {
+    touchY = settled(performance.now()) && e.touches.length === 1 ? e.touches[0].clientY : null;
+  }, { passive: true });
+  window.addEventListener("touchmove", function (e) {
+    if (touchY !== null && e.touches[0].clientY - touchY > 70) { touchY = null; close(); }
+  }, { passive: true });
+  window.addEventListener("keydown", function (e) {
+    if ((e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") && settled(performance.now())) close();
+  });
 
   /* ---------- wiring ---------- */
 
@@ -541,8 +632,10 @@
   requestAnimationFrame(function () { requestAnimationFrame(function () { requestAnimationFrame(redraw); }); });
   window.addEventListener("load", function () { setTimeout(redraw, 80); });
   place();
-  cover.classList.add("is-ready");
-  if (!reduce) kick();
+  if (!startOpen) {
+    cover.classList.add("is-ready");
+    if (!reduce) kick();
+  }
 
   canvas.addEventListener("pointermove", function (e) {
     if (opening) return;
