@@ -34,7 +34,7 @@
 
   // "kaleidoscope" is written with every letter in a different colour, like
   // the caption on the cover (the paper kaleidoscope's pink, gold, teal, blue)
-  var KALEIDO = ["#e0507f", "#e39a2c", "#2c9c82", "#6474db"];
+  var KALEIDO = ["#8a2f2a", "#c9a43a", "#7684a2", "#36230c"]; // brick red, butter (deepened to read), slate, espresso
   function addWords(parent, text) {
     text.split(/(kaleidoscope)/i).forEach(function (part, i) {
       if (!(i % 2)) {

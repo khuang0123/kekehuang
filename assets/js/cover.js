@@ -38,8 +38,6 @@
   var EYE_HOLE = 0.5;        // eyepiece hole radius
   var INK = "#2a2933";
   var C = {
-    pink: ["#f47fa9", "#e0507f"],
-    blue: ["#8b98f2", "#6474db"],
     gold: ["#f4c152", "#e39a2c"],
     kraft: ["#dcbc8e", "#c49a62"],
     // Keke's own colours (the four facets), for the colour blocks
