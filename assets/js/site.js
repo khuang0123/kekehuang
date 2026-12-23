@@ -141,7 +141,7 @@
     }).join("");
     var atelierCurrent = currentId === "fashion" ? ' aria-current="page"' : "";
     el.innerHTML =
-      '<a class="brand" href="' + ROOT + '#facets" title="Back to the kaleidoscope">' + esc(global.PROFILE.name) + "</a>" +
+      '<a class="brand" href="' + ROOT + '" title="Back to the kaleidoscope">' + esc(global.PROFILE.name) + "</a>" +
       '<nav class="facet-tabs" aria-label="Facets">' + tabs + "</nav>" +
       '<a class="atelier-pill" href="' + ROOT + 'fashion/"' + atelierCurrent + ">Fashion <span aria-hidden=\"true\">✦</span></a>";
   }
@@ -155,7 +155,7 @@
       '<span class="footer-links">' +
       '<a href="mailto:' + esc(p.email) + '">Email</a>' +
       '<a href="' + esc(p.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>' +
-      '<a href="' + ROOT + '#facets">All facets</a>' +
+      '<a href="' + ROOT + '">All facets</a>' +
       "</span>";
   }
 
