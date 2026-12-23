@@ -461,7 +461,7 @@
   function drawRest() { render(restPose()); }
 
   function animateRest() {
-    if (opening) return;
+    if (opening) { hoverRaf = 0; return; }
     var again = false;
     if (hover !== hoverTo) {
       hover += Math.sign(hoverTo - hover) * Math.min(Math.abs(hoverTo - hover), 1 / 14);
@@ -537,6 +537,7 @@
     state = "moving";
     opening = true;
     if (hoverRaf) cancelAnimationFrame(hoverRaf);
+    hoverRaf = 0;   // so hovering works again once it is put back down
     cover.classList.add("is-opening");
     canvas.style.cursor = "";
     if (themeMeta) themeMeta.content = "#000000";
