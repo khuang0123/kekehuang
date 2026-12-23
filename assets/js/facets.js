@@ -40,17 +40,6 @@ window.PROFILE = {
 // kaleidoscope is set by its own `lens`, not by this order.
 window.FACETS = [
   {
-    id: "data",
-    lens: "tl", // position in the lens: tl, tr, bl, br
-    label: "Analytics & Data Science",
-    short: "Analytics & Data Science",
-    lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
-    blurb: "Models, LLM workflows, analytics",
-    color: "#fdf5d0",
-    outline: "#8f6c12", // outline of the name on the lens: deep honey
-    status: "soon"
-  },
-  {
     id: "consulting",
     lens: "bl", // position in the lens: tl, tr, bl, br
     label: "Strategy & Consulting",
@@ -72,6 +61,17 @@ window.FACETS = [
     color: "#36230c",
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
     outline: "#36230c", // ...espresso outline
+    status: "soon"
+  },
+  {
+    id: "data",
+    lens: "tl", // position in the lens: tl, tr, bl, br
+    label: "Analytics & Data Science",
+    short: "Analytics & Data Science",
+    lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
+    blurb: "Models, LLM workflows, analytics",
+    color: "#fdf5d0",
+    outline: "#8f6c12", // outline of the name on the lens: deep honey
     status: "soon"
   },
   {
