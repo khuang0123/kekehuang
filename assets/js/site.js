@@ -151,7 +151,7 @@
     if (!el) return;
     var p = global.PROFILE;
     el.innerHTML =
-      "<span>© " + new Date().getFullYear() + " " + esc(p.name) + "</span>" +
+      "<span>© " + new Date().getFullYear() + ' <span class="hand-name">' + esc(p.name) + "</span></span>" +
       '<span class="footer-links">' +
       '<a href="mailto:' + esc(p.email) + '">Email</a>' +
       '<a href="' + esc(p.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>' +
