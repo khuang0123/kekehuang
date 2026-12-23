@@ -11,9 +11,10 @@
  * the picture, so you look straight through it at the kaleidoscope page.
  *
  * When it has opened, it fires "cover:opened" on document (landing.js then
- * starts its intro). Scrolling up from the bare lens (the first stop) puts it
- * back down on the table: it fires "cover:closing" and plays the pick-up in
- * reverse, ending on the start page again.
+ * starts its intro). Scrolling up from the bare lens (the first stop) takes
+ * it away from your eye as far as you scroll (it fires "cover:closing"); let
+ * go past the middle of the page and it goes back down on the table, to the
+ * start page, otherwise it comes back up to your eye ("cover:opened").
  */
 (function () {
   "use strict";
@@ -499,38 +500,29 @@
     document.dispatchEvent(new CustomEvent("cover:opened"));
   }
 
-  // play the pick-up forwards (dir 1, table to eye) or backwards (dir -1)
-  function fly(dir, D, done) {
-    var keys = keyframes();
-    keys[0].p = dir > 0 ? restPose() : REST;
-    // What you see through the eyepiece grows with it: the lens behind the
-    // cover fills the hole and is scaled up with it until it reaches its real
-    // size; it is in its real place by the last frame.
-    var lensEl = document.getElementById("lens");
-    var holeOf = function (h) {
-      var x = 0, y = 0, a = 0;
-      for (var i = 0, j = h.length - 1; i < h.length; j = i++) {
-        var c = h[j][0] * h[i][1] - h[i][0] * h[j][1];
-        a += c; x += (h[j][0] + h[i][0]) * c; y += (h[j][1] + h[i][1]) * c;
-      }
-      return a ? { x: x / (3 * a), y: y / (3 * a), r: Math.sqrt(Math.abs(a / 2) / Math.PI) } : null;
-    };
-    var lensR = lensEl ? lensEl.offsetWidth / 2 : 0;
-    var t0 = performance.now();
-    var frame = function (now) {
-      var k = Math.min(1, (now - t0) / D), t = dir > 0 ? k : 1 - k;
-      var h = render(poseAt(keys, t));
-      var c = h && holeOf(h);
-      if (lensR && c) {
-        lensEl.style.transform = t < 1
-          ? "translate(" + (c.x - lensC[0]).toFixed(1) + "px," + (c.y - lensC[1]).toFixed(1) + "px) scale(" + Math.min(1, (c.r * 1.04) / lensR).toFixed(4) + ")"
-          : "";
-      }
-      if (k < 1) requestAnimationFrame(frame);
-      else done();
-    };
-    requestAnimationFrame(frame);
+  // One frame of the pick-up at time t (0 on the table, 1 at the eye). What
+  // you see through the eyepiece grows with it: the lens behind the cover
+  // fills the hole and is scaled up with it until it reaches its real size;
+  // it is in its real place at t = 1.
+  function holeOf(h) {
+    var x = 0, y = 0, a = 0;
+    for (var i = 0, j = h.length - 1; i < h.length; j = i++) {
+      var c = h[j][0] * h[i][1] - h[i][0] * h[j][1];
+      a += c; x += (h[j][0] + h[i][0]) * c; y += (h[j][1] + h[i][1]) * c;
+    }
+    return a ? { x: x / (3 * a), y: y / (3 * a), r: Math.sqrt(Math.abs(a / 2) / Math.PI) } : null;
   }
+  function frameAt(keys, lensR, t) {
+    var lensEl = document.getElementById("lens");
+    var h = render(poseAt(keys, t));
+    var c = h && holeOf(h);
+    if (lensEl && lensR && c) {
+      lensEl.style.transform = t < 1
+        ? "translate(" + (c.x - lensC[0]).toFixed(1) + "px," + (c.y - lensC[1]).toFixed(1) + "px) scale(" + Math.min(1, (c.r * 1.04) / lensR).toFixed(4) + ")"
+        : "";
+    }
+  }
+  function lensRadius() { var l = document.getElementById("lens"); return l ? l.offsetWidth / 2 : 0; }
 
   function open() {
     if (state !== "rest") return;
@@ -547,7 +539,15 @@
       setTimeout(finish, 420);
       return;
     }
-    fly(1, 3000, finish);
+    var keys = keyframes(), lensR = lensRadius(), t0 = performance.now(), D = 3000;
+    keys[0].p = restPose();
+    var frame = function (now) {
+      var t = Math.min(1, (now - t0) / D);
+      frameAt(keys, lensR, t);
+      if (t < 1) requestAnimationFrame(frame);
+      else finish();
+    };
+    requestAnimationFrame(frame);
   }
 
   // back on the table: the start page again, its caption written afresh
@@ -556,7 +556,6 @@
     if (lensEl) lensEl.style.transform = "";
     if (themeMeta) themeMeta.content = "#ffffff";
     cover.classList.remove("is-opening");
-    cover.style.transition = ""; cover.style.opacity = "";
     state = "rest"; opening = false;
     hover = hoverTo = 0;
     drawRest(); place();
@@ -564,8 +563,16 @@
     cover.classList.add("is-ready");
   }
 
-  function close() {
-    if (state !== "open") return;
+  /* ---------- putting it down, under your hand ---------- */
+
+  // Scrolling up from the bare lens takes the kaleidoscope away from your
+  // eye as far as you scroll: q is how far it has gone (0 at the eye, 1 on
+  // the table), one screen-height of scrolling for the whole way. Let go
+  // before the middle and it comes back up to your eye; past the middle and
+  // it goes on down to the table, back to the start page.
+  var scrub = null;   // { keys, lensR, q, raf, anim, timer }
+
+  function scrubStart() {
     state = "moving";
     opening = true;
     document.dispatchEvent(new CustomEvent("cover:closing"));
@@ -576,22 +583,59 @@
     cover.classList.remove("is-ready");
     cover.classList.add("is-opening");
     root.classList.add("cover-on");
-    if (reduce) {
-      cover.style.opacity = "0";
-      void cover.offsetWidth;
-      cover.style.transition = "opacity 0.4s ease";
-      cover.style.opacity = "1";
-      cover.classList.remove("is-opening");
-      setTimeout(rested, 420);
-      return;
+    var keys = keyframes();
+    keys[0].p = REST;
+    scrub = { keys: keys, lensR: lensRadius(), q: 0, raf: 0, anim: 0, timer: 0 };
+  }
+  function scrubDraw() {
+    if (!scrub) return;
+    scrub.raf = 0;
+    frameAt(scrub.keys, scrub.lensR, 1 - scrub.q);
+  }
+  function scrubTo(q) {
+    scrub.q = Math.max(0, Math.min(1, q));
+    if (!scrub.raf) scrub.raf = requestAnimationFrame(scrubDraw);
+  }
+  function scrubHold() {   // your hand is on it again: stop any running motion
+    if (scrub.anim) { cancelAnimationFrame(scrub.anim); scrub.anim = 0; }
+    clearTimeout(scrub.timer);
+  }
+  // glide on from where it is to q1, then done()
+  function scrubGlide(q1, D, done) {
+    var q0 = scrub.q, t0 = performance.now();
+    var step = function (now) {
+      var k = Math.min(1, (now - t0) / Math.max(1, D));
+      var e = q1 > q0 ? k : 1 - Math.pow(1 - k, 3);   // down: the pick-up's own pace; back up: eases in
+      scrub.q = q0 + (q1 - q0) * e;
+      frameAt(scrub.keys, scrub.lensR, 1 - scrub.q);
+      if (k < 1) scrub.anim = requestAnimationFrame(step);
+      else { scrub.anim = 0; done(); }
+    };
+    scrub.anim = requestAnimationFrame(step);
+  }
+  function scrubRelease() {
+    if (!scrub) return;
+    scrubHold();
+    if (scrub.q >= 0.5) {
+      scrubGlide(1, (1 - scrub.q) * 2400, function () { scrub = null; rested(); });
+    } else {
+      scrubGlide(0, Math.max(220, scrub.q * 1400), function () { scrub = null; backToEye(); });
     }
-    fly(-1, 2400, rested);
+  }
+  // let go early: it is back at your eye, the lens page as it was
+  function backToEye() {
+    var lensEl = document.getElementById("lens");
+    if (lensEl) lensEl.style.transform = "";
+    root.classList.remove("cover-on");
+    if ("inert" in viewer) viewer.inert = false;
+    cover.classList.remove("is-opening");
+    state = "open";
+    document.dispatchEvent(new CustomEvent("cover:opened"));
   }
 
-  // Scrolling up from the bare lens (already at the top) puts it down. Only a
-  // fresh gesture counts, started a moment after arriving at the top, so the
-  // tail of a scroll up through the story doesn't throw you out.
-  var wasTop = true, topSince = 0, lastWheel = 0, gesture = null;
+  // Only a fresh gesture counts, started a moment after arriving at the top,
+  // so the tail of a scroll up through the story stops at the lens.
+  var wasTop = true, topSince = 0, lastWheel = 0;
   var atTop = function () { return window.scrollY <= 1; };
   // note the moment the page arrives at the top
   var checkTop = function (now) {
@@ -603,24 +647,51 @@
     return state === "open" && atTop() && now - topSince > 450 && now - openedAt > 900 && !document.body.classList.contains("is-leaving");
   };
   window.addEventListener("scroll", function () { checkTop(performance.now()); }, { passive: true });
+
   window.addEventListener("wheel", function (e) {
     var now = performance.now();
-    if (now - lastWheel > 260) gesture = settled(now) ? { sum: 0 } : null;   // a new gesture starts
+    var dy = e.deltaY * (e.deltaMode === 1 ? 30 : e.deltaMode === 2 ? innerHeight : 1);
+    var fresh = now - lastWheel > 260;
     lastWheel = now;
-    if (!gesture) return;
-    if (e.deltaY > 0) { gesture = null; return; }
-    gesture.sum += e.deltaY * (e.deltaMode === 1 ? 30 : 1);
-    if (gesture.sum < -50) { gesture = null; close(); }
+    if (scrub) {
+      scrubHold();
+      scrubTo(scrub.q - dy / innerHeight);
+      scrub.timer = setTimeout(scrubRelease, 260);   // a pause in the wheel = letting go
+      return;
+    }
+    if (!fresh || dy >= 0 || !settled(now)) return;
+    scrubStart();
+    scrubTo(-dy / innerHeight);
+    scrub.timer = setTimeout(scrubRelease, 260);
   }, { passive: true });
-  var touchY = null;
+
+  var touch = null;   // { y0, on }
   window.addEventListener("touchstart", function (e) {
-    touchY = settled(performance.now()) && e.touches.length === 1 ? e.touches[0].clientY : null;
+    if (e.touches.length !== 1) { touch = null; return; }
+    var y = e.touches[0].clientY;
+    if (scrub) { scrubHold(); touch = { y0: y - scrub.q * innerHeight, on: true }; }
+    else touch = settled(performance.now()) ? { y0: y, on: false } : null;
   }, { passive: true });
   window.addEventListener("touchmove", function (e) {
-    if (touchY !== null && e.touches[0].clientY - touchY > 70) { touchY = null; close(); }
+    if (!touch) return;
+    var d = e.touches[0].clientY - touch.y0;
+    if (!touch.on) {
+      if (d < 10) { if (d < -10) touch = null; return; }   // a swipe up scrolls the story as usual
+      touch.on = true; touch.y0 += 10; d -= 10;
+      scrubStart();
+    }
+    scrubTo(d / innerHeight);
   }, { passive: true });
+  var touchEnd = function () { if (touch && touch.on) scrubRelease(); touch = null; };
+  window.addEventListener("touchend", touchEnd, { passive: true });
+  window.addEventListener("touchcancel", touchEnd, { passive: true });
+
+  // keys put it all the way down
   window.addEventListener("keydown", function (e) {
-    if ((e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") && settled(performance.now())) close();
+    if ((e.key === "ArrowUp" || e.key === "PageUp" || e.key === "Home") && settled(performance.now())) {
+      scrubStart();
+      scrubGlide(1, 2400, function () { scrub = null; rested(); });
+    }
   });
 
   /* ---------- wiring ---------- */
