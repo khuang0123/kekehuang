@@ -26,8 +26,8 @@ window.PROFILE = {
       "Every fold or word swayed between staying with and breaking off from the pattern or semantics. Those that stayed were reassuring, yet the ones that strayed were enlightening—it always felt like turning a kaleidoscope."
     ],
     [
-      "Now, turn my kaleidoscope.",
-      "See how I’ve been finding new empty spaces to draw my own patterns in this early part of my career journey."
+      "Now, turn this kaleidoscope to explore my career journey so far.",
+      "See how I’ve been finding new empty spaces to draw my own patterns."
     ]
   ],
 
