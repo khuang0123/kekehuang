@@ -43,7 +43,7 @@
     gold: ["#f4c152", "#e39a2c"],
     kraft: ["#dcbc8e", "#c49a62"],
     // Keke's own colours (the four facets), for the colour blocks
-    maroon: ["#5e2f2d", "#4a2321"],
+    maroon: ["#8a2f2a", "#6e2420"], // a touch redder than the facet maroon
     slate: ["#7684a2", "#5f6c8a"],
     butter: ["#fdf5d0", "#efe0a6"],
     espresso: ["#36230c", "#24170a"],
