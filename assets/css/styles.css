@@ -27,13 +27,17 @@
   --sans: var(--serif);
   --pad: clamp(1.25rem, 4vw, 3rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Cursor: a yellow triangle, one of the glass pieces in the kaleidoscope (tip = hotspot) */
+  --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L26.2 9.2 L9.2 26.2 Z' fill='%23ffdd3d' fill-opacity='.88' stroke='%239a6f08' stroke-width='1.4' stroke-linejoin='round'/%3E%3C/svg%3E") 2 2, auto;
+  --cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M3 3 L26.2 9.2 L9.2 26.2 Z' fill='%23ffdd3d' fill-opacity='1' stroke='%239a6f08' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M7 7.6 L19 10.8' stroke='%23fff' stroke-opacity='.8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") 3 3, pointer;
 }
 
 *,
 *::before,
 *::after { box-sizing: border-box; }
 
-html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--night); }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; background: var(--night); cursor: var(--cur); }
+a, button, [role="button"], label, summary, select { cursor: var(--cur-hand); }
 
 body {
   margin: 0;
@@ -1229,7 +1233,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   scroll-snap-type: x mandatory;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
-  cursor: pointer;
+  cursor: var(--cur-hand);
 }
 .look-slides::-webkit-scrollbar { display: none; }
 .look-slide { flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
@@ -1251,7 +1255,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   background: rgba(255, 255, 255, 0.85);
   color: #000;
   font: 1rem/1 var(--serif);
-  cursor: pointer;
+  cursor: var(--cur-hand);
   opacity: 0;
   transition: opacity 0.3s var(--ease), background 0.2s;
 }
@@ -1277,7 +1281,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   padding: 0;
   border: 0;
   background: none;
-  cursor: pointer;
+  cursor: var(--cur-hand);
   position: relative;
 }
 .look-dots button::before {

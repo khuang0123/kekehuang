@@ -712,7 +712,7 @@
   canvas.addEventListener("pointermove", function (e) {
     if (opening) return;
     var on = inside(e.clientX, e.clientY);
-    canvas.style.cursor = on ? "pointer" : "";
+    canvas.style.cursor = on ? "var(--cur-hand)" : "";
     if ((on ? 1 : 0) !== hoverTo) { hoverTo = on ? 1 : 0; kick(); }
   });
   canvas.addEventListener("pointerleave", function () { if (!opening && hoverTo) { hoverTo = 0; kick(); } });
