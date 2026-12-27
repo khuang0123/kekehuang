@@ -63,7 +63,7 @@ window.FACETS = [
     color: "#36230c",
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
     outline: "#36230c", // ...espresso outline
-    status: "soon"
+    status: "live"
   },
   {
     id: "data",

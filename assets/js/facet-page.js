@@ -39,7 +39,7 @@
       '<section class="hero">' +
       '<div class="hero-copy" data-reveal>' +
       eyebrow(facet.label) +
-      "<h1>" + rich(data.headline || facet.label) + "</h1>" +
+      "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
       extra +
       "</div>" +
       "</section>"
@@ -119,6 +119,15 @@
         }).join("");
         var focus = (job.focus || []).map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("");
         var bullets = job.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
+        var cases = (job.projects || []).map(function (c) {
+          return (
+            '<article class="case">' +
+            '<h4 class="case-title">' + esc(c.title) + "</h4>" +
+            (c.tools ? '<p class="case-tools">' + esc(c.tools) + "</p>" : "") +
+            '<ul class="job-bullets">' + c.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+            "</article>"
+          );
+        }).join("");
         return (
           '<li class="job" data-reveal>' +
           '<div class="job-meta">' +
@@ -128,37 +137,72 @@
           '<p class="job-loc">' + esc(job.location) + "</p>" +
           (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
           "</div>" +
+          '<div class="job-body">' +
           '<ul class="job-bullets">' + bullets + "</ul>" +
+          (cases ? '<p class="case-label">Selected cases</p><div class="cases">' + cases + "</div>" : "") +
+          "</div>" +
           "</li>"
         );
       }).join("") +
       "</ol></section>";
 
+    if (data.projects && data.projects.length) {
+      html +=
+        '<section class="section">' +
+        sectionLabel(data.projectsLabel || "Projects") +
+        '<h2 class="section-title" data-reveal>' + rich(data.projectsTitle || "Built *on my own time*") + "</h2>" +
+        '<ol class="timeline">' +
+        data.projects.map(function (pr) {
+          var tools = (pr.tools || []).map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
+          return (
+            '<li class="job project" data-reveal>' +
+            '<div class="job-meta">' +
+            '<h3 class="job-company">' + esc(pr.title) + "</h3>" +
+            (pr.context ? '<p class="job-desc">' + esc(pr.context) + "</p>" : "") +
+            '<ul class="job-roles"><li><span class="role-dates">' + esc(pr.dates) + "</span></li></ul>" +
+            (tools ? '<ul class="chips" aria-label="Tools">' + tools + "</ul>" : "") +
+            "</div>" +
+            '<ul class="job-bullets">' + pr.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+            "</li>"
+          );
+        }).join("") +
+        "</ol></section>";
+    }
+
+    if (data.skills && data.skills.length) {
+      html +=
+        '<section class="section">' +
+        sectionLabel("Toolkit") +
+        '<div class="skills-grid" data-reveal>' +
+        data.skills.map(function (sk) {
+          return (
+            '<div class="skill-group"><h3>' + esc(sk.group) + "</h3>" +
+            '<ul class="chips">' + sk.items.map(function (it) { return '<li class="chip">' + esc(it) + "</li>"; }).join("") + "</ul></div>"
+          );
+        }).join("") +
+        "</div></section>";
+    }
+
+    // Education comes last: school (with its logo), degree, and the coursework relevant to this facet
     html +=
-      '<section class="section split">' +
-      '<div data-reveal>' +
+      '<section class="section">' +
       sectionLabel("Education") +
+      '<div class="edu-grid">' +
       (data.education || []).map(function (e) {
+        var courses = (e.courses || []).map(function (c) { return '<li class="chip">' + esc(c) + "</li>"; }).join("");
         return (
-          '<article class="edu">' +
-          '<h3>' + esc(e.school) + "</h3>" +
+          '<article class="edu" data-reveal>' +
+          (e.logo ? '<img class="edu-logo" src="' + ROOT + esc(e.logo) + '" alt="' + esc(e.school) + ' logo" width="64" height="64" loading="lazy">' : "") +
+          '<div class="edu-text">' +
+          "<h3>" + esc(e.school) + "</h3>" +
           '<p class="edu-degree">' + esc(e.degree) + "</p>" +
           '<p class="edu-meta">' + esc(e.dates) + " · " + esc(e.location) + "</p>" +
-          (e.detail ? '<p class="edu-detail">' + esc(e.detail) + "</p>" : "") +
+          (courses ? '<p class="edu-courses-label">Relevant coursework</p><ul class="chips">' + courses + "</ul>" : "") +
+          "</div>" +
           "</article>"
         );
       }).join("") +
-      "</div>" +
-      '<div data-reveal>' +
-      sectionLabel("Toolkit") +
-      (data.skills || []).map(function (s) {
-        return (
-          '<div class="skill-group"><h3>' + esc(s.group) + "</h3>" +
-          '<ul class="chips">' + s.items.map(function (it) { return '<li class="chip">' + esc(it) + "</li>"; }).join("") + "</ul></div>"
-        );
-      }).join("") +
-      "</div>" +
-      "</section>";
+      "</div></section>";
 
     if (data.cta) {
       html +=

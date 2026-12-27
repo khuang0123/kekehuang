@@ -7,12 +7,12 @@
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.marketing = {
   pageTitle: "Growth Marketing",
-  headline: "Turning market insight into *positioning, launches,* and growth.",
+  // The headline is this facet's line under the lens ("A hidden path that kept whispering."), from assets/js/facets.js
   summary:
-    "I work where market research, data, and storytelling meet. I've sized a new category for investors, " +
-    "shaped messaging for a first commercial launch, and ranked campaigns by ROI to steer budget. I bring the " +
-    "quantitative rigor of three years in economic consulting, and I'm now pursuing an M.S. in Applied Data " +
-    "Science at UChicago.",
+    "This path kept showing up in my work: a customer-journey playbook at Deloitte, a robotics market report at " +
+    "J.P. Morgan, social sentiment at Brattle. At QYRO I finally followed it, sizing a new category for investors, " +
+    "shaping messaging for a first product launch, and ranking campaigns by ROI. I bring the quantitative rigor of " +
+    "three years in economic consulting, and I'm now pursuing an M.S. in Applied Data Science at UChicago.",
 
   stats: [
     { value: "30+", label: "page investor-facing industry report on personal humanoid robots" },
@@ -106,17 +106,19 @@ window.SiteContent.marketing = {
   education: [
     {
       school: "The University of Chicago",
+      logo: null, // assets/img/logos/uchicago.* once added
       degree: "M.S. Applied Data Science",
       location: "Chicago, IL",
       dates: "Sep 2026 – Dec 2027 (Expected)",
-      detail: "Coursework: Algorithmic Marketing (upcoming), Statistical Models, Time-Series Forecasting (upcoming)"
+      courses: ["Algorithmic Marketing (upcoming)", "Statistical Models", "Time-Series Forecasting (upcoming)"]
     },
     {
       school: "Vanderbilt University",
+      logo: null, // assets/img/logos/vanderbilt.* once added
       degree: "B.A. Economics, Minors in Business & Japanese",
       location: "Nashville, TN",
       dates: "Aug 2019 – May 2023",
-      detail: "Coursework: Applied Econometrics, Corporate Strategy, Financial Management, Managing Operations, Negotiation"
+      courses: ["Applied Econometrics", "Corporate Strategy", "Financial Management", "Managing Operations", "Negotiation"]
     }
   ],
 
