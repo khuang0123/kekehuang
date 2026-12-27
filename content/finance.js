@@ -92,6 +92,7 @@ window.SiteContent.finance = {
       context: "Team of 4",
       dates: "Sep 2026 – Dec 2026",
       tools: ["Python", "SQL", "AWS", "Streamlit"],
+      link: "https://github.com/khuang0123/nfl-prediction-market",
       bullets: [
         "Profiled 306K trades from 20,740 wallets ($210M notional) for automation signals, finding 11% of repeat trades fell in the same second and one likely bot placed 5.4% of trades; set cohort rules with sensitivity checks",
         "Modeled wallet co-participation in a Neo4j graph to flag wallets repeatedly trading the same markets, surfaced in a six-view Streamlit dashboard on AWS ECS Fargate tracking market accuracy and likely bots"

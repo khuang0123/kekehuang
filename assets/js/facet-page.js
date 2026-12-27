@@ -34,6 +34,24 @@
     return html;
   }
 
+  // A project starts as a card with its title and skills; hovering (or tapping, or focusing) opens it to the details
+  function projectCard(title, tools, bullets, tag, link) {
+    var chips = (tools || []).map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
+    return (
+      '<article class="case" tabindex="0" aria-expanded="false">' +
+      '<div class="case-head">' +
+      "<" + tag + ' class="case-title">' + esc(title) + "</" + tag + ">" +
+      (chips ? '<ul class="chips case-skills" aria-label="Skills">' + chips + "</ul>" : "") +
+      (link ? '<a class="case-link" href="' + esc(link) + '" target="_blank" rel="noopener">GitHub ↗</a>' : "") +
+      '<span class="case-toggle" aria-hidden="true"></span>' +
+      "</div>" +
+      '<div class="case-more"><div class="case-more-inner">' +
+      '<ul class="job-bullets">' + bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+      "</div></div>" +
+      "</article>"
+    );
+  }
+
   function hero(extra) {
     return (
       '<section class="hero hero-story">' +
@@ -121,13 +139,7 @@
         var focus = (job.focus || []).map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("");
         var bullets = job.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
         var cases = (job.projects || []).map(function (c) {
-          return (
-            '<article class="case">' +
-            '<h4 class="case-title">' + esc(c.title) + "</h4>" +
-            (c.tools ? '<p class="case-tools">' + esc(c.tools) + "</p>" : "") +
-            '<ul class="job-bullets">' + c.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-            "</article>"
-          );
+          return projectCard(c.title, c.tools ? c.tools.split(" · ") : [], c.bullets, "h4");
         }).join("");
         return (
           '<li class="job" data-reveal>' +
@@ -152,16 +164,11 @@
         '<h2 class="section-title" data-reveal>' + rich(data.projectsTitle || "Built *on my own time*") + "</h2>" +
         '<ol class="timeline">' +
         data.projects.map(function (pr) {
-          var tools = (pr.tools || []).map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
           return (
             '<li class="job project" data-reveal>' +
             '<ul class="job-roles"><li><span class="role-dates">' + esc(pr.dates) + "</span>" +
             (pr.context ? '<span class="role-title">' + esc(pr.context) + "</span>" : "") + "</li></ul>" +
-            '<div class="job-body">' +
-            '<h3 class="job-company">' + esc(pr.title) + "</h3>" +
-            (tools ? '<ul class="chips" aria-label="Tools">' + tools + "</ul>" : "") +
-            '<ul class="job-bullets">' + pr.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
-            "</div>" +
+            '<div class="job-body">' + projectCard(pr.title, pr.tools, pr.bullets, "h3", pr.link) + "</div>" +
             "</li>"
           );
         }).join("") +
@@ -230,6 +237,29 @@
   }
 
   root.innerHTML = live ? renderLive() : renderSoon();
+
+  root.querySelectorAll(".case").forEach(function (card) {
+    function toggle() {
+      var open = !card.classList.contains("is-open");
+      card.classList.toggle("is-open", open);
+      card.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    card.addEventListener("click", function (e) { if (!e.target.closest("a")) toggle(); });
+    card.addEventListener("keydown", function (e) {
+      if (e.target !== card) return;
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); }
+    });
+    // on hover screens the card opens while the pointer is over it and closes when it leaves
+    // (only for a real mouse: a tap on a phone also reports the pointer leaving)
+    card.addEventListener("pointerleave", function (e) {
+      if (e.pointerType !== "mouse") return;
+      card.classList.remove("is-open");
+      card.setAttribute("aria-expanded", "false");
+    });
+    card.addEventListener("pointerenter", function (e) {
+      if (e.pointerType === "mouse") card.setAttribute("aria-expanded", "true");
+    });
+  });
 
   // Wider screens: keep each handwritten headline on one line, shrinking a long one just enough to fit.
   var wide = window.matchMedia("(min-width: 900px)");
