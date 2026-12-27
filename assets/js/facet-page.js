@@ -231,6 +231,25 @@
   }
 
   root.innerHTML = live ? renderLive() : renderSoon();
+
+  // Wider screens: keep the handwritten headline on one line, shrinking a long one just enough to fit.
+  var wide = window.matchMedia("(min-width: 900px)");
+  function fitHeadline() {
+    var h = root.querySelector(".hero-story h1");
+    if (!h) return;
+    h.style.fontSize = "";
+    h.style.whiteSpace = "";
+    if (!wide.matches) return;
+    var size = parseFloat(getComputedStyle(h).fontSize);
+    var need = h.scrollWidth, room = h.clientWidth;
+    if (need <= room) return;
+    var fit = Math.floor(size * room / need * 0.98);
+    if (fit < 34) { h.style.whiteSpace = "normal"; return; } // too long even small: let it wrap
+    h.style.fontSize = fit + "px";
+  }
+  fitHeadline();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadline);
+  window.addEventListener("resize", fitHeadline);
   document.title = (data.pageTitle || facet.label) + " | " + P.name;
 
   Site.reveal();

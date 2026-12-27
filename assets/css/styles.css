@@ -734,6 +734,11 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   letter-spacing: 0.01em;
 }
 .hero.hero-story .hero-summary { margin-top: 2.2rem; } /* room for the handwriting's long descenders */
+/* On wider screens the headline stays on one line (facet-page.js shrinks a long one to fit) */
+@media (min-width: 900px) {
+  .hero.hero-story .hero-copy { max-width: none; }
+  .hero.hero-story h1 { font-size: 4.4rem; white-space: nowrap; }
+}
 
 .btn {
   display: inline-flex;
