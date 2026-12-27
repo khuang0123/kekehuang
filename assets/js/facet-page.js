@@ -114,8 +114,9 @@
       '<h2 class="section-title" data-reveal>Where I\'ve <em>made an impact</em></h2>' +
       '<ol class="timeline">' +
       data.experience.map(function (job) {
+        // one point on the timeline per role: when, then what
         var roles = job.roles.map(function (r) {
-          return '<li><span class="role-title">' + esc(r.title) + '</span><span class="role-dates">' + esc(r.dates) + "</span></li>";
+          return '<li><span class="role-dates">' + esc(r.dates) + '</span><span class="role-title">' + esc(r.title) + "</span></li>";
         }).join("");
         var focus = (job.focus || []).map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("");
         var bullets = job.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
@@ -130,14 +131,12 @@
         }).join("");
         return (
           '<li class="job" data-reveal>' +
-          '<div class="job-meta">' +
-          '<h3 class="job-company">' + esc(job.company) + "</h3>" +
-          (job.descriptor ? '<p class="job-desc">' + esc(job.descriptor) + "</p>" : "") +
           '<ul class="job-roles">' + roles + "</ul>" +
-          '<p class="job-loc">' + esc(job.location) + "</p>" +
-          (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
-          "</div>" +
           '<div class="job-body">' +
+          '<h3 class="job-company">' + esc(job.company) +
+          (job.location ? '<span class="job-loc">' + esc(job.location) + "</span>" : "") + "</h3>" +
+          (job.descriptor ? '<p class="job-desc">' + esc(job.descriptor) + "</p>" : "") +
+          (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
           (bullets ? '<ul class="job-bullets">' + bullets + "</ul>" : "") +
           (cases ? (bullets ? '<p class="case-label">Selected cases</p>' : "") + '<div class="cases">' + cases + "</div>" : "") +
           "</div>" +
@@ -156,13 +155,13 @@
           var tools = (pr.tools || []).map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
           return (
             '<li class="job project" data-reveal>' +
-            '<div class="job-meta">' +
+            '<ul class="job-roles"><li><span class="role-dates">' + esc(pr.dates) + "</span>" +
+            (pr.context ? '<span class="role-title">' + esc(pr.context) + "</span>" : "") + "</li></ul>" +
+            '<div class="job-body">' +
             '<h3 class="job-company">' + esc(pr.title) + "</h3>" +
-            (pr.context ? '<p class="job-desc">' + esc(pr.context) + "</p>" : "") +
-            '<ul class="job-roles"><li><span class="role-dates">' + esc(pr.dates) + "</span></li></ul>" +
             (tools ? '<ul class="chips" aria-label="Tools">' + tools + "</ul>" : "") +
-            "</div>" +
             '<ul class="job-bullets">' + pr.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("") + "</ul>" +
+            "</div>" +
             "</li>"
           );
         }).join("") +
