@@ -982,7 +982,12 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   color: var(--muted);
 }
 .edu-grid .chips { margin-top: 0.6rem; }
-@media (max-width: 760px) { .edu-grid { grid-template-columns: 1fr; } }
+@media (max-width: 760px) {
+  .edu-grid { grid-template-columns: 1fr; }
+  .edu-grid .edu { grid-template-columns: 1fr; gap: 0.9rem; }
+  .edu-text { grid-column: 1; }
+  .edu-logo { width: 52px; height: 52px; padding: 5px; border-radius: 12px; }
+}
 
 /* CTA */
 .cta {

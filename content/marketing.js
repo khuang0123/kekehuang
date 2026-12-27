@@ -106,7 +106,7 @@ window.SiteContent.marketing = {
   education: [
     {
       school: "The University of Chicago",
-      logo: null, // assets/img/logos/uchicago.* once added
+      logo: "assets/img/logos/uchicago.webp",
       degree: "M.S. Applied Data Science",
       location: "Chicago, IL",
       dates: "Sep 2026 – Dec 2027 (Expected)",
@@ -114,7 +114,7 @@ window.SiteContent.marketing = {
     },
     {
       school: "Vanderbilt University",
-      logo: null, // assets/img/logos/vanderbilt.* once added
+      logo: "assets/img/logos/vanderbilt.webp",
       degree: "B.A. Economics, Minors in Business & Japanese",
       location: "Nashville, TN",
       dates: "Aug 2019 – May 2023",

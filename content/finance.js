@@ -112,7 +112,7 @@ window.SiteContent.finance = {
   education: [
     {
       school: "The University of Chicago",
-      logo: null, // assets/img/logos/uchicago.* once added
+      logo: "assets/img/logos/uchicago.webp",
       degree: "M.S. Applied Data Science",
       location: "Chicago, IL",
       dates: "Sep 2026 – Jun 2027 (Expected)",
@@ -120,7 +120,7 @@ window.SiteContent.finance = {
     },
     {
       school: "Vanderbilt University",
-      logo: null, // assets/img/logos/vanderbilt.* once added
+      logo: "assets/img/logos/vanderbilt.webp",
       degree: "B.A. Economics",
       location: "Nashville, TN",
       dates: "Aug 2019 – May 2023",
