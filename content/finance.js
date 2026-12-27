@@ -113,7 +113,7 @@ window.SiteContent.finance = {
     {
       school: "Vanderbilt University",
       logo: "assets/img/logos/vanderbilt.webp",
-      degree: "B.A. Economics",
+      degree: "B.A. Economics, Minors in Business & Japanese",
       location: "Nashville, TN",
       dates: "Aug 2019 – May 2023",
       courses: ["Applied Econometrics", "Economics of Risk", "Financial Management", "Linear Algebra", "Corporate Strategy"]

@@ -1566,3 +1566,6 @@ html:has(body.atelier), body.atelier { background: #fff; }
   .job-desc { font-size: 1rem; }
   .job-bullets li, .case .job-bullets li { font-size: 1.04rem; }
 }
+
+/* School dates and place: easier to read */
+.edu-meta { margin-top: 0.3rem; font-size: 1rem; }
