@@ -1471,18 +1471,30 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .job-desc { margin-top: -0.6rem; }
 .job-body .chips { margin-top: 0; }
 
-/* Brattle's projects: open columns, no boxes */
+/* Brattle's projects: one row each, no boxes. On wide screens the title and tools sit on the left of the row */
 .cases {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 2rem clamp(2rem, 4vw, 3.5rem);
+  grid-template-columns: 1fr;
+  gap: 0;
   margin-top: 0.6rem;
 }
 .case {
-  padding: 1.1rem 0 0;
+  display: grid;
+  grid-template-columns: minmax(0, 15rem) minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0.35rem clamp(1.5rem, 3vw, 2.5rem);
+  padding: 1.4rem 0;
   border: 0;
   border-top: 1px solid rgba(var(--ink-rgb), 0.18);
   border-radius: 0;
   background: none;
+}
+.case .case-title { grid-column: 1; grid-row: 1; margin: 0; }
+.case .case-tools { grid-column: 1; grid-row: 2; margin: 0.45rem 0 0; align-self: start; }
+.case .job-bullets { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 1000px) {
+  .case { grid-template-columns: 1fr; grid-template-rows: none; }
+  .case .case-title, .case .case-tools, .case .job-bullets { grid-column: 1; grid-row: auto; }
+  .case .case-tools { margin-bottom: 0.5rem; }
 }
 .case-title { font-size: 1.2rem; }
 .case .job-bullets li { font-size: 0.95rem; line-height: 1.6; }
@@ -1498,5 +1510,4 @@ html:has(body.atelier), body.atelier { background: #fff; }
 @media (max-width: 760px) {
   .job { grid-template-columns: 1fr; padding-left: 1.8rem; }
   .job-roles li::before { left: -1.8rem; }
-  .cases { grid-template-columns: 1fr; }
 }
