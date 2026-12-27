@@ -78,9 +78,9 @@ window.SiteContent.marketing = {
     },
     {
       company: "J.P. Morgan",
-      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital. I was on its Technology, Media & Telecom (TMT) and Healthcare team.",
+      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital.",
       location: "Shanghai, China",
-      roles: [{ title: "Investment Banking Summer Analyst", dates: "Jun 2022 – Aug 2022" }],
+      roles: [{ title: "Investment Banking Summer Analyst (TMT & Healthcare)", dates: "Jun 2022 – Aug 2022" }],
       focus: ["Market research", "Competitive landscape", "Client marketing"],
       bullets: [
         "Co-authored an industry report on mainland China’s robotics market from public market data and deal databases, sizing the market share by product category and profiling major players, CAGR, and deal activity",

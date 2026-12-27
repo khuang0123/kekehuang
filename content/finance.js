@@ -56,9 +56,9 @@ window.SiteContent.finance = {
     },
     {
       company: "J.P. Morgan",
-      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital. I was on its Technology, Media & Telecom (TMT) and Healthcare team.",
+      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital.",
       location: "Shanghai, China",
-      roles: [{ title: "Investment Banking Summer Analyst", dates: "Jun 2022 – Aug 2022" }],
+      roles: [{ title: "Investment Banking Summer Analyst (TMT & Healthcare)", dates: "Jun 2022 – Aug 2022" }],
       focus: ["Valuation", "DCF", "Comparable companies", "IPO due diligence"],
       bullets: [
         "Performed valuation for a ~$200M sale of a wearable tech company through DCF and comparable company analysis in Excel",
