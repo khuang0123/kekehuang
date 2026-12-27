@@ -34,31 +34,13 @@
     return html;
   }
 
-  // The toolkit, drawn as an open tool chest: the lid propped open behind ("toolkit" in her handwriting),
-  // and nested trays inside, one per skill group; the front tray has a raised lip
-  function toolbox() {
-    if (!data.skills || !data.skills.length) return "";
-    return (
-      '<aside class="toolbox" aria-label="Toolkit">' +
-      '<div class="toolbox-lid"><h2 class="toolbox-title">toolkit</h2></div>' +
-      '<div class="toolbox-trays">' +
-      data.skills.map(function (sk, i) {
-        return (
-          '<div class="tray' + (i === data.skills.length - 1 ? " tray-front" : "") + '"><h3 class="tray-label">' + esc(sk.group) + "</h3>" +
-          '<ul class="tools">' + sk.items.map(function (it) { return '<li class="tool">' + esc(it) + "</li>"; }).join("") + "</ul></div>"
-        );
-      }).join("") +
-      "</div></aside>"
-    );
-  }
-
-  function hero(extra, aside) {
+  function hero(extra) {
     return (
       '<section class="hero hero-story">' +
       '<div class="hero-copy" data-reveal>' +
       eyebrow(facet.label) +
       "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
-      extra + (aside || "") + // the toolbox sits beneath the intro
+      extra +
       "</div>" +
       "</section>"
     );
@@ -92,8 +74,7 @@
   function renderLive() {
     var html = hero(
       '<p class="hero-summary">' + esc(data.summary) + "</p>" +
-      '<div class="hero-actions">' + contactButtons() + "</div>",
-      toolbox()
+      '<div class="hero-actions">' + contactButtons() + "</div>"
     );
 
     if (data.stats && data.stats.length) {
@@ -186,6 +167,20 @@
           );
         }).join("") +
         "</ol></section>";
+    }
+
+    if (data.skills && data.skills.length) {
+      html +=
+        '<section class="section">' +
+        sectionLabel("Toolkit") +
+        '<div class="skills-grid" data-reveal>' +
+        data.skills.map(function (sk) {
+          return (
+            '<div class="skill-group"><h3>' + esc(sk.group) + "</h3>" +
+            '<ul class="chips">' + sk.items.map(function (it) { return '<li class="chip">' + esc(it) + "</li>"; }).join("") + "</ul></div>"
+          );
+        }).join("") +
+        "</div></section>";
     }
 
     // Education comes last: school (with its logo), degree, and the coursework relevant to this facet
