@@ -1,4 +1,4 @@
-# ingrid-keke-website
+# keke-huang-website
 
 Keke Huang's personal site: a kaleidoscope-style portfolio. Visitors pick a facet
 (Growth Marketing, Finance & Risk, Strategy & Consulting, Analytics & Data Science) and get the experience
