@@ -47,11 +47,10 @@ window.FACETS = [
     lines: ["Strategy &", "Consulting"], // how the name breaks inside the lens
     note: "Where everything started. My core.", // first line of the caption under the lens
     blurb: "Strategy, economics, client impact", // second line: areas involved
-    color: "#2f5d3a", // dark green, the "e" of the handwritten "kaleidoscope"
-    tone: "#7aa383", // its glass pieces in the lens: a soft sage, so the green doesn't outweigh the other colours
-    sig: "#2f5d3a", // signature colour on the white facet page: handwriting and the current tab
-    ink: "#8fbf98", // the name on the lens: soft sage inside...
-    outline: "#2f5d3a", // ...dark green outline
+    color: "#7684a2",
+    sig: "#5d74b8", // signature colour on the white facet page: handwriting and the current tab
+    ink: "#bfc8de", // the name on the lens: light slate inside...
+    outline: "#28304a", // ...dark navy outline
     status: "soon"
   },
   {
@@ -62,10 +61,10 @@ window.FACETS = [
     lines: ["Finance &", "Risk"], // how the name breaks inside the lens
     note: "Found the guardrail for growth.", // first line of the caption under the lens
     blurb: "Markets, valuation, deal research", // second line: areas involved
-    color: "#7684a2",
-    sig: "#5d74b8", // signature colour on the white facet page: handwriting and the current tab
-    ink: "#bfc8de", // the name on the lens: light slate inside...
-    outline: "#28304a", // ...dark navy outline
+    color: "#36230c",
+    sig: "#b5742f", // signature colour on the white facet page: handwriting and the current tab
+    ink: "#c08a4a", // the name on the lens: warm caramel inside...
+    outline: "#36230c", // ...espresso outline
     status: "live"
   },
   {

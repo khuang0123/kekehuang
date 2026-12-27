@@ -146,7 +146,7 @@
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
-    palette: FACETS.map(function (f) { return f.tone || Site.lensTone(f.color); }), // `tone` overrides a piece colour that would overpower the others
+    palette: FACETS.map(function (f) { return Site.lensTone(f.color); }),
     segments: 16,
     count: 52,
     sizeScale: 0.9,
@@ -230,7 +230,7 @@
       // each name in its facet's own colour, with its own outline colour
       g.setAttribute("class", "arc-name");
       g.style.setProperty("--c", f.ink || f.color); // the name's own colour (light), and...
-      g.style.setProperty("--o", f.outline || "#2f5d3a"); // ...its outline (dark)
+      g.style.setProperty("--o", f.outline || "#36230c"); // ...its outline (dark)
       arcSvg.appendChild(g); // in the document first, so the text can be measured
       rows.forEach(function (text, row) {
         // The outermost row of every name shares one band: the first row on top,
