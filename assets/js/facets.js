@@ -27,7 +27,7 @@ window.PROFILE = {
     ],
     [
       "Now, turn this kaleidoscope to explore my career journey so far.",
-      "See how I’ve been trespassing empty spaces to design my own patterns."
+      "See how I’ve been traversing empty spaces to design my own patterns."
     ]
   ],
 
