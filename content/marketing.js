@@ -92,7 +92,7 @@ window.SiteContent.marketing = {
       company: "Deloitte Digital",
       descriptor: "Deloitte Digital is the creative and technology consultancy of Deloitte that helps brands rethink how they reach customers, from customer experience and marketing to e-commerce and digital products.",
       location: "Shanghai, China",
-      roles: [{ title: "Digital Marketing Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
+      roles: [{ title: "Product Marketing Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["Customer journey", "Sales enablement", "Customer insights", "Dashboards"],
       bullets: [
         "Produced a 30-page e-commerce user journey playbook from research on digital marketing trends, consumer behavior, and product case studies, adopted as sales enablement content for a consumer retailer’s global marketing transformation strategy",
