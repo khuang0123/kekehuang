@@ -50,10 +50,10 @@ window.SiteContent.marketing = {
     {
       company: "Polsky Center for Entrepreneurship and Innovation",
       url: "https://polsky.uchicago.edu/",
-      descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation.",
+      descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation. Its Small Business Growth Program pairs UChicago students with local small businesses as consultants, helping owners work through their growth challenges.",
       location: "Chicago, IL",
       roles: [{
-        title: "Business Development Consultant (Small Business Growth Program)",
+        title: "Small Business Growth Program, Business Development Consultant",
         // shows "Starting Jan 2027" until Jan 15, 2027, then "Jan 2027 – Present" (checked in the visitor's browser)
         dates: "Jan 2027 – Present",
         before: { until: "2027-01-15", dates: "Starting Jan 2027" }
