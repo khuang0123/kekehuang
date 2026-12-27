@@ -1569,3 +1569,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 
 /* School dates and place: easier to read */
 .edu-meta { margin-top: 0.3rem; font-size: 1rem; }
+@media (min-width: 900px) {
+  .edu-meta { margin-top: 0.4rem; font-size: 1.12rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(var(--ink-rgb), 0.92); }
+}
+@media (min-width: 900px) { .edu-meta { font-size: 1.15rem; } }
