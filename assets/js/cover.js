@@ -51,7 +51,7 @@
     maroon: ["#8a2f2a", "#6e2420"], // a touch redder than the facet maroon
     slate: ["#7684a2", "#5f6c8a"],
     butter: ["#fdf5d0", "#efe0a6"],
-    espresso: ["#36230c", "#24170a"],
+    green: ["#2f5d3a", "#1f4027"], // dark green, the "e" of the handwritten "kaleidoscope"
     mirror2: ["#d3dbfc", "#b3bff5"],
     paper: ["#fffdf8", "#f1ece2"]
   };
@@ -82,9 +82,9 @@
     cells: [
       [-2.14, -1.5, 0.6, 3.4, C.butter],
       [-1.5, 0.5, -0.95, 0.78, C.maroon],
-      [-1.5, -0.55, 2.3, TAU - 0.95, C.espresso],
+      [-1.5, -0.55, 2.3, TAU - 0.95, C.green],
       [0.5, 2.2, -1.22, -0.28, C.slate],
-      [1.42, 2.2, 0.78, 2.0, C.espresso],
+      [1.42, 2.2, 0.78, 2.0, C.green],
       [0.5, 2.2, 2.0, 3.5, C.butter]
     ]
   };

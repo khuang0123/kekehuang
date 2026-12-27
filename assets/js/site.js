@@ -70,7 +70,7 @@
     return "#" + rgb.map(function (v) { return ("0" + Math.round((v + m) * 255).toString(16)).slice(-2); }).join("");
   }
 
-  /** Very dark colours (maroon, espresso) lifted so they stay visible on dark glass. */
+  /** Very dark colours (maroon, dark green) lifted so they stay visible on dark glass. */
   function glow(hex) { return luminance(hex) < 0.06 ? mix(hex, "#ffffff", 0.32) : hex; }
 
   function facetById(id) {
