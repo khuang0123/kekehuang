@@ -146,7 +146,7 @@
   var glass = Site.glass(FACETS.concat([ATELIER]), null);
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
-    palette: FACETS.map(function (f) { return Site.lensTone(f.color); }),
+    palette: FACETS.map(function (f) { return f.tone || Site.lensTone(f.color); }), // `tone` overrides a piece colour that would overpower the others
     segments: 16,
     count: 52,
     sizeScale: 0.9,

@@ -48,6 +48,7 @@ window.FACETS = [
     note: "Where everything started. My core.", // first line of the caption under the lens
     blurb: "Strategy, economics, client impact", // second line: areas involved
     color: "#2f5d3a", // dark green, the "e" of the handwritten "kaleidoscope"
+    tone: "#7aa383", // its glass pieces in the lens: a soft sage, so the green doesn't outweigh the other colours
     sig: "#2f5d3a", // signature colour on the white facet page: handwriting and the current tab
     ink: "#8fbf98", // the name on the lens: soft sage inside...
     outline: "#2f5d3a", // ...dark green outline
