@@ -7,8 +7,10 @@
   var facet = Site.facetById(id);
   var data = (window.SiteContent || {})[id] || {};
   var root = document.getElementById("facet-root");
-  Site.setAccent(facet.color);
-  Site.glass([{ id: id, color: facet.color }], id);
+  // White page: dark text, and only her handwriting (plus the current tab) in the facet's signature colour
+  Site.setAccent("#ffffff");
+  document.body.classList.add("paper");
+  document.body.style.setProperty("--sig", facet.sig || facet.color);
 
   Site.renderHeader(id);
   Site.renderFooter();

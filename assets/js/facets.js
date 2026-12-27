@@ -48,6 +48,7 @@ window.FACETS = [
     note: "Where everything started. My core.", // first line of the caption under the lens
     blurb: "Strategy, economics, client impact", // second line: areas involved
     color: "#7684a2",
+    sig: "#5d74b8", // signature colour on the white facet page: handwriting and the current tab
     ink: "#bfc8de", // the name on the lens: light slate inside...
     outline: "#28304a", // ...dark navy outline
     status: "soon"
@@ -61,6 +62,7 @@ window.FACETS = [
     note: "Found the guardrail for growth.", // first line of the caption under the lens
     blurb: "Markets, valuation, deal research", // second line: areas involved
     color: "#36230c",
+    sig: "#b5742f", // signature colour on the white facet page: handwriting and the current tab
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
     outline: "#36230c", // ...espresso outline
     status: "live"
@@ -74,6 +76,7 @@ window.FACETS = [
     note: "An unexpected turn, then a tempting deep dive.", // first line of the caption under the lens
     blurb: "Models, LLM workflows, analytics", // second line: areas involved
     color: "#fdf5d0",
+    sig: "#c4920f", // signature colour on the white facet page: handwriting and the current tab
     outline: "#8f6c12", // outline of the name on the lens: deep honey
     status: "live"
   },
@@ -87,6 +90,7 @@ window.FACETS = [
     note: "A hidden path that kept whispering.", // first line of the caption under the lens
     blurb: "Positioning, launches, campaign ROI", // second line: areas involved
     color: "#5e2f2d",
+    sig: "#c25a5e", // signature colour on the white facet page: handwriting and the current tab
     ink: "#d0898a", // the name on the lens: dusty rose inside...
     outline: "#5e2f2d", // ...maroon outline
     status: "live"

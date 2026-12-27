@@ -1580,3 +1580,24 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .job-note { margin-top: 0.4rem; font-style: italic; color: var(--muted); }
 /* the program or unit within the company, under its name */
 .job-sub { margin-top: -0.35rem; margin-bottom: 0; font-size: 1.15rem; font-weight: 500; }
+
+
+/* ==========================================================================
+   Facet pages on white paper: everything in near-black, except her handwriting
+   (name, headline, section titles, closing line) and the current tab, which
+   take the facet's signature colour (--sig, from facets.js)
+   ========================================================================== */
+html:has(body.facet-page.paper), body.facet-page.paper { background: #ffffff; }
+body.facet-page.paper .site-header { background: rgba(255, 255, 255, 0.86); }
+body.facet-page.paper .brand,
+body.facet-page.paper .hand-name,
+body.facet-page.paper .hero.hero-story h1,
+body.facet-page.paper .section-title,
+body.facet-page.paper .cta h2 { color: var(--sig); }
+body.facet-page.paper .hero.hero-story h1 em,
+body.facet-page.paper .section-title em,
+body.facet-page.paper .cta h2 em { color: var(--sig); opacity: 0.72; }
+body.facet-page.paper .brand:hover { color: var(--sig); opacity: 0.8; }
+body.facet-page.paper .facet-tab[aria-current="page"] { background: var(--sig); color: #ffffff; }
+body.facet-page.paper .facet-tab[aria-current="page"] .dot { background: #ffffff; box-shadow: none; }
+body.facet-page.paper .hero .eyebrow { text-shadow: none; }

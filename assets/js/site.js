@@ -135,7 +135,7 @@
     var tabs = global.FACETS.map(function (f) {
       var current = f.id === currentId ? ' aria-current="page"' : "";
       return (
-        '<a class="facet-tab" href="' + ROOT + f.id + '/"' + current + ' style="--c:' + f.color + ";--dot:" + glow(f.color) + '">' +
+        '<a class="facet-tab" href="' + ROOT + f.id + '/"' + current + ' style="--c:' + f.color + ";--dot:" + (f.sig || glow(f.color)) + '">' +
         '<span class="dot" aria-hidden="true"></span>' + esc(f.short) + "</a>"
       );
     }).join("");
