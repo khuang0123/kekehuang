@@ -647,7 +647,6 @@ body.facet-page > footer { position: relative; z-index: 1; }
   color: var(--muted);
   transition: background 0.25s, color 0.25s;
 }
-.facet-tab .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--c)); box-shadow: 0 0 0 2px rgba(var(--ink-rgb), 0.15); }
 .facet-tab:hover { color: var(--text); background: rgba(var(--ink-rgb), 0.1); }
 .facet-tab[aria-current="page"] { background: rgba(var(--ink-rgb), 0.92); color: var(--on-ink); }
 
@@ -1599,5 +1598,4 @@ body.facet-page.paper .section-title em,
 body.facet-page.paper .cta h2 em { color: var(--sig); opacity: 0.72; }
 body.facet-page.paper .brand:hover { color: var(--sig); opacity: 0.8; }
 body.facet-page.paper .facet-tab[aria-current="page"] { background: var(--sig); color: #ffffff; }
-body.facet-page.paper .facet-tab[aria-current="page"] .dot { background: #ffffff; box-shadow: none; }
 body.facet-page.paper .hero .eyebrow { text-shadow: none; }
