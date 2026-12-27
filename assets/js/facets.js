@@ -45,7 +45,7 @@ window.FACETS = [
     label: "Strategy & Consulting",
     short: "Strategy & Consulting",
     lines: ["Strategy &", "Consulting"], // how the name breaks inside the lens
-    note: "Where everything started. My background color.", // first line of the caption under the lens
+    note: "Where everything started. My core color.", // first line of the caption under the lens
     blurb: "Strategy, economics, client impact", // second line: areas involved
     color: "#7684a2",
     ink: "#bfc8de", // the name on the lens: light slate inside...
@@ -58,7 +58,7 @@ window.FACETS = [
     label: "Finance & Risk",
     short: "Finance & Risk",
     lines: ["Finance &", "Risk"], // how the name breaks inside the lens
-    note: "Found the guardrail to growth.", // first line of the caption under the lens
+    note: "Found the guardrail for growth.", // first line of the caption under the lens
     blurb: "Markets, valuation, deal research", // second line: areas involved
     color: "#36230c",
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
