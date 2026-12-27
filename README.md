@@ -59,5 +59,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=114"/?v=115"/g' index.html */index.html */*/index.html   # macOS (current: v=114)
+sed -i '' 's/?v=115"/?v=116"/g' index.html */index.html */*/index.html   # macOS (current: v=115)
 ```
