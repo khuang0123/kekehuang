@@ -180,7 +180,7 @@
           '<div class="edu-text">' +
           "<h3>" + esc(e.school) + "</h3>" +
           '<p class="edu-degree">' + esc(e.degree) + "</p>" +
-          '<p class="edu-meta">' + esc(e.dates) + " · " + esc(e.location) + "</p>" +
+          '<p class="edu-meta">' + esc(e.dates) + "</p>" +
           (courses ? '<p class="edu-courses-label">Relevant coursework</p><ul class="chips">' + courses + "</ul>" : "") +
           "</div>" +
           "</article>"
