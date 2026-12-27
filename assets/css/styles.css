@@ -946,6 +946,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   color: var(--muted);
 }
 .cases { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: -0.6rem; }
+.job-body > .cases:first-child { margin-top: 0; } /* a job shown only through its projects */
 .case {
   padding: 1.1rem 1.2rem 1.2rem;
   border-radius: 16px;

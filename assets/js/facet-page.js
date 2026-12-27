@@ -138,8 +138,8 @@
           (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
           "</div>" +
           '<div class="job-body">' +
-          '<ul class="job-bullets">' + bullets + "</ul>" +
-          (cases ? '<p class="case-label">Selected cases</p><div class="cases">' + cases + "</div>" : "") +
+          (bullets ? '<ul class="job-bullets">' + bullets + "</ul>" : "") +
+          (cases ? (bullets ? '<p class="case-label">Selected cases</p>' : "") + '<div class="cases">' + cases + "</div>" : "") +
           "</div>" +
           "</li>"
         );

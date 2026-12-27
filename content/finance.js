@@ -26,10 +26,7 @@ window.SiteContent.finance = {
         { title: "Research Analyst", dates: "Jul 2023 – Jul 2025" }
       ],
       focus: ["Securities fraud", "Loss quantification", "Event studies", "Matching", "Ratemaking"],
-      bullets: [
-        "Investigated 20 engagements (~15% of annual revenue) spanning securities fraud, servicer imprudence, and overcharge claims, building 30+ metrics on million-record datasets and presenting loss findings to clients and executives",
-        "Expedited results delivery by 500+ hours by partnering with PMs and industry experts on study design and with data engineers to standardize ETL/ELT processes and AI-assisted workflows"
-      ],
+      bullets: [], // Brattle is shown through its projects only
       projects: [
         {
           title: "Securities Fraud Impact on Stock Returns",
