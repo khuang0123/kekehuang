@@ -48,7 +48,7 @@ window.SiteContent.marketing = {
 
   experience: [
     {
-      company: "Polsky Center for Entrepreneurship and Innovation",
+      company: "UChicago Polsky Center for Entrepreneurship and Innovation",
       url: "https://polsky.uchicago.edu/",
       descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation. Its Small Business Growth Program is a 30-week program in which teams of UChicago graduate students consult for small businesses on Chicago’s South and West Sides, helping owners grow from six figures toward $1M+ in revenue and position themselves for capital and larger contracts.",
       location: "Chicago, IL",
