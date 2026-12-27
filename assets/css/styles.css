@@ -718,6 +718,7 @@ body.facet-page > footer { position: relative; z-index: 1; }
 }
 body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .hero h1 em, .section-title em, .cta h2 em { color: var(--accent-ink); font-weight: 350; }
+.section-title em, .cta h2 em { font-weight: 400; }
 .hero-summary {
   max-width: 42rem;
   margin-top: 1.7rem;
@@ -734,11 +735,8 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   letter-spacing: 0.01em;
 }
 .hero.hero-story .hero-summary { margin-top: 2.2rem; } /* room for the handwriting's long descenders */
-/* On wider screens the headline stays on one line (facet-page.js shrinks a long one to fit) */
-@media (min-width: 900px) {
-  .hero.hero-story .hero-copy { max-width: none; }
-  .hero.hero-story h1 { font-size: 4.4rem; white-space: nowrap; }
-}
+/* Section headings on facet pages: her handwriting too */
+.section-title em, .cta h2 em { font-style: normal; } /* the accent stays as colour; the handwriting has no italic */
 
 .btn {
   display: inline-flex;
@@ -831,11 +829,11 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .section-label::before { content: ""; display: inline-block; width: 28px; height: 1px; background: currentColor; }
 
 .section-title {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-family: var(--hand); /* her handwriting, like the headline */
+  font-weight: 400;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   margin-bottom: 2.5rem;
   max-width: 22ch;
 }
@@ -1016,14 +1014,21 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 }
 @media (max-width: 1300px) { .cta { margin-left: var(--pad); margin-right: var(--pad); } }
 .cta h2 {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-family: var(--hand); /* her handwriting, like the headline */
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.6vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
   max-width: 20ch;
 }
 .cta p { margin-top: 1rem; color: var(--muted); }
+
+/* On wider screens every headline stays on one line (facet-page.js shrinks a long one to fit) */
+@media (min-width: 900px) {
+  .hero.hero-story .hero-copy { max-width: none; }
+  .hero.hero-story h1 { font-size: 4.4rem; white-space: nowrap; }
+  .section-title, .cta h2 { max-width: none; white-space: nowrap; }
+}
 
 /* Explore other facets */
 .explore { padding-bottom: clamp(3.5rem, 8vw, 6rem); }

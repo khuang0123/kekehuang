@@ -232,11 +232,9 @@
 
   root.innerHTML = live ? renderLive() : renderSoon();
 
-  // Wider screens: keep the handwritten headline on one line, shrinking a long one just enough to fit.
+  // Wider screens: keep each handwritten headline on one line, shrinking a long one just enough to fit.
   var wide = window.matchMedia("(min-width: 900px)");
-  function fitHeadline() {
-    var h = root.querySelector(".hero-story h1");
-    if (!h) return;
+  function fitOne(h) {
     h.style.fontSize = "";
     h.style.whiteSpace = "";
     if (!wide.matches) return;
@@ -244,8 +242,11 @@
     var need = h.scrollWidth, room = h.clientWidth;
     if (need <= room) return;
     var fit = Math.floor(size * room / need * 0.98);
-    if (fit < 34) { h.style.whiteSpace = "normal"; return; } // too long even small: let it wrap
+    if (fit < 26) { h.style.whiteSpace = "normal"; return; } // too long even small: let it wrap
     h.style.fontSize = fit + "px";
+  }
+  function fitHeadline() {
+    root.querySelectorAll(".hero-story h1, .section-title, .cta h2").forEach(fitOne);
   }
   fitHeadline();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHeadline);

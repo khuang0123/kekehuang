@@ -115,7 +115,7 @@ window.SiteContent.finance = {
       logo: "assets/img/logos/uchicago.webp",
       degree: "M.S. Applied Data Science",
       location: "Chicago, IL",
-      dates: "Sep 2026 – Jun 2027 (Expected)",
+      dates: "Sep 2026 – Dec 2027 (Expected)",
       courses: ["Machine Learning", "Statistical Models", "Time-Series Analysis & Forecasting", "Cloud-Native Data Engineering"]
     },
     {
