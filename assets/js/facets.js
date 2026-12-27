@@ -10,7 +10,7 @@ window.PROFILE = {
   linkedin: "https://www.linkedin.com/in/kekehuang",
   linkedinLabel: "linkedin.com/in/kekehuang",
   tagline: "One career, seen through many facets.",
-  // My story on the landing page: one passage per scroll, four scrolls
+  // My story on the landing page: one passage per scroll, three scrolls
   // (index.html has one scroll stop per passage).
   // Each passage is a list of paragraphs ("\n" starts a new line); long ones are
   // set smaller so they fit inside the circle of light.
@@ -24,10 +24,6 @@ window.PROFILE = {
     ],
     [
       "Every fold or word swayed between staying with and breaking off from the pattern or semantics. Those that stayed were reassuring, yet the ones that strayed were enlightening—it always felt like turning a kaleidoscope."
-    ],
-    [
-      "Now, turn this kaleidoscope to explore my career journey so far.",
-      "See how I’ve been traversing empty spaces to design my own patterns."
     ]
   ],
 

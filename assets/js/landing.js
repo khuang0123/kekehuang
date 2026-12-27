@@ -3,7 +3,7 @@
  * held up to a bright light. The lens never moves; scrolling turns the tube
  * (one way going down, back the other way going up) and changes what is in it:
  *   stop 0     just the kaleidoscope, with "scroll to read Keke's story" below
- *   stops 1-4  my story, one passage per scroll (PROFILE.story)
+ *   stops 1-3  my story, one passage per scroll (PROFILE.story)
  *   last stop  four sectors of frosted glass, one per career facet, my name
  *              above the lens, and fashion design in a small half-lens at the
  *              right edge of the screen (the bottom edge on phones).
