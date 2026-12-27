@@ -80,7 +80,7 @@ window.SiteContent.data = {
     },
     {
       company: "Deloitte Digital",
-      descriptor: "Deloitte Digital is a creative and technology consultancy that helps brands rethink how they reach customers, from customer experience and marketing to e-commerce and digital products.",
+      descriptor: "Deloitte Digital is the creative and technology consultancy of Deloitte that helps brands rethink how they reach customers, from customer experience and marketing to e-commerce and digital products.",
       location: "Shanghai, China",
       roles: [{ title: "Digital Product Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["A/B testing", "Success metrics", "Funnel analysis"],
