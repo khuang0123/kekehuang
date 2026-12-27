@@ -62,7 +62,7 @@ window.FACETS = [
     note: "Found the guardrail for growth.", // first line of the caption under the lens
     blurb: "Markets, valuation, deal research", // second line: areas involved
     color: "#36230c",
-    sig: "#36230c", // signature colour on the white facet page: handwriting and the current tab
+    sig: "#5c3a17", // signature colour on the white facet page: handwriting and the current tab (milk chocolate)
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
     outline: "#36230c", // ...espresso outline
     status: "live"
