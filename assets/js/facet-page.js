@@ -67,31 +67,6 @@
     );
   }
 
-  function explore() {
-    var others = FACETS.filter(function (f) { return f.id !== id; });
-    var cards = others.map(function (f) {
-      return (
-        '<a class="explore-card" href="' + ROOT + f.id + '/" style="--c:' + f.color + ";--dot:" + Site.glow(f.color) + '">' +
-        '<span class="explore-dot" aria-hidden="true"></span>' +
-        '<span class="explore-title">' + esc(f.label) + "</span>" +
-        '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + "</span>" +
-        "</a>"
-      );
-    }).join("");
-    cards +=
-      '<a class="explore-card explore-atelier" href="' + ROOT + 'fashion/" style="--c:' + ATELIER.color + '">' +
-      '<span class="explore-dot" aria-hidden="true"></span>' +
-      '<span class="explore-title">Fashion Design</span>' +
-      '<span class="explore-meta">The atelier →</span>' +
-      "</a>";
-    return (
-      '<section class="section explore">' +
-      '<h2 class="section-title" data-reveal>Turn the <em>kaleidoscope</em></h2>' +
-      '<div class="explore-grid" data-reveal>' + cards + "</div>" +
-      "</section>"
-    );
-  }
-
   function renderLive() {
     var html = hero(
       '<p class="hero-summary">' + esc(data.summary) + "</p>" +
@@ -137,7 +112,7 @@
       data.experience.map(function (job) {
         // one point on the timeline per role: when, then what
         var roles = job.roles.map(function (r) {
-          return '<li><span class="role-dates">' + esc(r.dates) + '</span><span class="role-title">' + esc(r.title) + "</span></li>";
+          return '<li><span class="role-dates">' + esc(r.dates).replace(" &amp; ", " &amp;<br>") + '</span><span class="role-title">' + esc(r.title) + "</span></li>";
         }).join("");
         var focus = (job.focus || []).map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("");
         var bullets = job.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");
@@ -222,7 +197,6 @@
         "</section>";
     }
 
-    html += explore();
     return html;
   }
 
@@ -235,7 +209,7 @@
         '<a class="btn btn-solid" href="' + ROOT + 'marketing/">See Growth Marketing →</a>' +
         '<a class="btn btn-ghost" href="mailto:' + esc(P.email) + '">Get in touch</a>' +
         "</div>"
-      ) + explore()
+      )
     );
   }
 

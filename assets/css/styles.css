@@ -155,7 +155,7 @@ html.cover-on .cover.is-opening { background: transparent; }
 /* ==========================================================================
    Landing: one fixed kaleidoscope, held up to a bright light in a dark room.
    Scrolling turns the tube and changes what you see through it:
-   stop 0 = just the lens, stops 1-3 = my story, stop 4 = the four facets
+   stop 0 = just the lens, stops 1-4 = my story, stop 5 = the four facets
    (plus fashion design in a small half-lens). All text is handwritten.
    ========================================================================== */
 
@@ -235,7 +235,7 @@ body.landing .viewer { --top: 112px; }
   opacity: 0;
 }
 
-/* ---------- Stops 1-3: my story, one passage at a time ---------- */
+/* ---------- Stops 1-4: my story, one passage at a time ---------- */
 
 .story {
   position: absolute;

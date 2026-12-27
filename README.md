@@ -10,7 +10,7 @@ Plain HTML/CSS/JS. No build step, no dependencies.
 
 ```
 index.html              Landing page: one fixed kaleidoscope; scrolling turns it and changes what is inside
-                        (lens only, three story passages, then the facets + the fashion half-lens)
+                        (lens only, four story passages, then the facets + the fashion half-lens)
 marketing/ finance/     One folder per facet (thin HTML shells)
 consulting/ data/
 fashion/                Her Triplets, original fashion design in origami: every series as an overview card
@@ -59,5 +59,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=137"/?v=138"/g' index.html */index.html */*/index.html   # macOS (current: v=137)
+sed -i '' 's/?v=139"/?v=140"/g' index.html */index.html */*/index.html   # macOS (current: v=139)
 ```
