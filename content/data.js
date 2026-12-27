@@ -53,10 +53,10 @@ window.SiteContent.data = {
           title: "Time-Series Analysis of Promotional Tweeting Impact on Crypto Trading",
           tools: "Python · NLP",
           bullets: [
-            "Modeled the effect size of crypto-specific promotional tweeting by designing success metrics (e.g., hourly share of bullish social media posts, crypto price returns) and hypothesized diagnostic metrics (e.g., hourly tweet virality, last-hour price returns)",
+            "Modeled the effect size of crypto-specific promotional tweeting by designing success metrics (e.g., hourly share of bullish social media posts, crypto price returns) and candidate diagnostic metrics (e.g., hourly tweet virality, last-hour price returns)",
             "Collected samples of 40M social media and crypto trading records (50+ fields) via API pull, aggregating tweet- and transaction-level records into hourly series with pandas; engineered features for key metrics and temporal fixed-effects dummies",
-            "Observed the within- and next-hour effects of promotional tweeting on social media sentiment and crypto trading using multiple linear regression with robust (HAC) standard errors; results remained significant at 1%/5% levels under alternative assumptions",
-            "Leveraged transformers (RoBERTa, FinBERT) and an LLM (gpt-oss) to categorize sentiment and thematic categories on 30M+ social media posts, aiming to improve attribution precision by mapping social media sentiment outcomes to tweet categories"
+            "Estimated the within- and next-hour effects of promotional tweeting on social media sentiment and crypto trading using multiple linear regression with robust (HAC) standard errors; results remained significant at 1%/5% levels under alternative assumptions",
+            "Leveraged transformers (RoBERTa, FinBERT) and an LLM (gpt-oss) to classify sentiment and themes in 30M+ social media posts, aiming to improve attribution precision by mapping social media sentiment outcomes to tweet categories"
           ]
         },
         {
@@ -86,7 +86,7 @@ window.SiteContent.data = {
       focus: ["A/B testing", "Success metrics", "Funnel analysis"],
       bullets: [
         "Defined success metrics and hypotheses for A/B tests of a digital health app feature, including sign-up-to-first-data-entry conversion and monthly share of users logging health data",
-        "Designed a referral-driven marketing program for a consumer retail company’s e-commerce channel, mapping the viewer-to-buyer-to-member funnel and designing incentives to lift conversion at each stage"
+        "Designed a referral-driven marketing program for a consumer retail company’s e-commerce channel, mapping the viewer-to-buyer-to-member funnel and setting incentives to lift conversion at each stage"
       ]
     }
   ],

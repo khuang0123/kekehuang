@@ -1,7 +1,7 @@
 # keke-huang-website
 
 Keke Huang's personal site: a kaleidoscope-style portfolio. Visitors pick a facet
-(Growth Marketing, Finance & Risk, Strategy & Consulting, Analytics & Data Science) and get the experience
+(Product Growth & Marketing, Finance & Risk, Strategy & Consulting, Analytics & Data Science) and get the experience
 relevant to that path. A separate "Atelier" page is set aside for fashion design.
 
 Plain HTML/CSS/JS. No build step, no dependencies.
@@ -59,5 +59,5 @@ CSS/JS links end in `?v=N` so browsers fetch fresh files after an update.
 Bump the number in every HTML file when you change CSS or JS:
 
 ```bash
-sed -i '' 's/?v=139"/?v=140"/g' index.html */index.html */*/index.html   # macOS (current: v=139)
+sed -i '' 's/?v=140"/?v=141"/g' index.html */index.html */*/index.html   # macOS (current: v=140)
 ```

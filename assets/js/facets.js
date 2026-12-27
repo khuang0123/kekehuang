@@ -80,9 +80,9 @@ window.FACETS = [
   {
     id: "marketing",
     lens: "tr", // position in the lens: tl, tr, bl, br
-    label: "Growth Marketing",
-    short: "Growth Marketing",
-    lines: ["Growth", "Marketing"], // how the name breaks inside the lens
+    label: "Product Growth & MKT",
+    short: "Product Growth & MKT",
+    lines: ["Product", "Growth & MKT"], // how the name breaks inside the lens
     tiny: "Marketing",
     note: "A hidden path that kept whispering.", // first line of the caption under the lens
     blurb: "Positioning, launches, campaign ROI", // second line: areas involved

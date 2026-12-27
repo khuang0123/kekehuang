@@ -1,12 +1,12 @@
 /*
- * Facet 01: Growth Marketing
+ * Facet 01: Product Growth & Marketing
  * Source: Keke_Huang_Resume_mkt.pdf
  *
  * Text wrapped in *asterisks* is rendered in the accent italic.
  */
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.marketing = {
-  pageTitle: "Growth Marketing",
+  pageTitle: "Product Growth & MKT",
   // The headline is this facet's line under the lens ("A hidden path that kept whispering."), from assets/js/facets.js
   summary:
     "This path kept showing up in my work: a customer-journey playbook at Deloitte, a robotics market report at " +
