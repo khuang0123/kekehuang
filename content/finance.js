@@ -51,14 +51,6 @@ window.SiteContent.finance = {
             "Consolidated 10+ relational tables (60M expense records) into a single database in SQL (CTEs, joins, CASE WHEN), reconciling inconsistent cost-category labels into a redesigned categorization scheme",
             "Flagged a 6x surge in 5-year average maintenance cost through trend analysis in R (dplyr, ggplot2), then excluded non-recurring costs from ratemaking to uncover a 25% ($80M) overcharge"
           ]
-        },
-        {
-          title: "Promotional Tweeting Impact on Crypto Trading",
-          tools: "Python · NLP · LLMs",
-          bullets: [
-            "Classified sentiment and themes across 30M+ social media posts using transformers (RoBERTa, FinBERT) and an LLM (gpt-oss), mapping promotional tweet categories to sentiment outcomes to sharpen attribution",
-            "Measured within- and next-hour effects of promotional tweeting on crypto returns across 40M API-pulled records via OLS with HAC standard errors; effects held at 1%/5% levels under alternative assumptions"
-          ]
         }
       ]
     },
