@@ -112,7 +112,10 @@
       data.experience.map(function (job) {
         // one point on the timeline per role: when, then what
         var roles = job.roles.map(function (r) {
-          return '<li><span class="role-dates">' + esc(r.dates).replace(" &amp; ", " &amp;<br>") + '</span><span class="role-title">' + esc(r.title) + "</span></li>";
+          // a role that hasn't started yet can show other dates until a given day (local time)
+          var dates = r.dates;
+          if (r.before && new Date() < new Date(r.before.until + "T00:00:00")) dates = r.before.dates;
+          return '<li><span class="role-dates">' + esc(dates).replace(" &amp; ", " &amp;<br>") + '</span><span class="role-title">' + esc(r.title) + "</span></li>";
         }).join("");
         var focus = (job.focus || []).map(function (f) { return '<li class="chip">' + esc(f) + "</li>"; }).join("");
         var bullets = job.bullets.map(function (b) { return "<li>" + esc(b) + "</li>"; }).join("");

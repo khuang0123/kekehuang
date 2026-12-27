@@ -52,7 +52,12 @@ window.SiteContent.marketing = {
       url: "https://polsky.uchicago.edu/",
       descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation.",
       location: "Chicago, IL",
-      roles: [{ title: "Business Development Consultant (Small Business Growth Program)", dates: "Jan 2027 – Present" }],
+      roles: [{
+        title: "Business Development Consultant (Small Business Growth Program)",
+        // shows "Starting Jan 2027" until Jan 15, 2027, then "Jan 2027 – Present" (checked in the visitor's browser)
+        dates: "Jan 2027 – Present",
+        before: { until: "2027-01-15", dates: "Starting Jan 2027" }
+      }],
       bullets: [],
       note: "Description coming soon."
     },
