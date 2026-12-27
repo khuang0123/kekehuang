@@ -91,7 +91,7 @@ window.SiteContent.data = {
     }
   ],
 
-  projectsLabel: "Academic project",
+  projectsLabel: "Academic projects",
   projectsTitle: "Data, *in the classroom*",
   projects: [
     {
@@ -101,6 +101,17 @@ window.SiteContent.data = {
       bullets: [
         "Built a reproducible survival-analysis pipeline on 100K+ orders joined from 9 relational tables, validating the team’s data merge and constructing an 89K-customer cohort with right-censoring to model time to repeat purchase",
         "Fit Cox proportional hazards models with seller-clustered standard errors, finding that first-order category predicts return (p = 0.006, Food & pet buyers at 1.7× the rate of Electronics) through nested-model comparison (Log-rank tests, AIC/BIC)"
+      ]
+    },
+    {
+      title: "NFL Prediction Market Intelligence Platform",
+      context: "Team of 4",
+      dates: "Sep 2026 – Dec 2026",
+      tools: ["Python", "SQL", "AWS", "Streamlit"],
+      link: "https://github.com/khuang0123/nfl-prediction-market",
+      bullets: [
+        "Profiled 306K trades from 20,740 wallets ($210M notional) for automation signals, finding 11% of repeat trades fell in the same second and one likely bot placed 5.4% of trades; set cohort rules with sensitivity checks",
+        "Modeled wallet co-participation in a Neo4j graph to flag wallets repeatedly trading the same markets, surfaced in a six-view Streamlit dashboard on AWS ECS Fargate tracking market accuracy and likely bots"
       ]
     }
   ],
