@@ -71,8 +71,8 @@ window.SiteContent.finance = {
       bullets: [
         "Performed valuation for a ~$200M sale of a wearable tech company through DCF and comparable company analysis in Excel",
         "Supported a ~$400M IPO of a pharmaceutical company, conducting due diligence on key financial and operating metrics",
-        "Researched and pitched the nonopioid painkiller market and presented to the full China Healthcare team, mapping the innovation landscape, investment activity, and case studies based on broker reports",
-        "Co-authored an industry report on mainland China’s robotics market from public market data and deal databases, sizing the market share by product category and profiling major players, CAGR, and deal activity"
+        "Researched the non-opioid painkiller market and presented it to the full China Healthcare team, mapping the innovation landscape, investment activity, and case studies based on broker reports",
+        "Co-authored an industry report on mainland China’s robotics market from public market data and deal databases, sizing the market by product category, estimating its CAGR, and profiling major players and deal activity"
       ]
     }
   ],
