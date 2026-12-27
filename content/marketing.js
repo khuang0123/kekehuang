@@ -89,8 +89,8 @@ window.SiteContent.marketing = {
       ]
     },
     {
-      company: "Deloitte Consulting",
-      descriptor: "Deloitte Consulting is the consulting arm of Deloitte, one of the Big Four professional services firms. I worked in its digital marketing practice.",
+      company: "Deloitte Digital",
+      descriptor: "Deloitte Digital is the digital and creative consultancy of Deloitte, one of the Big Four professional services firms.",
       location: "Shanghai, China",
       roles: [{ title: "Digital Marketing Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["Customer journey", "Sales enablement", "Customer insights", "Dashboards"],

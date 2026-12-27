@@ -79,8 +79,8 @@ window.SiteContent.data = {
       ]
     },
     {
-      company: "Deloitte Consulting",
-      descriptor: "Deloitte Consulting is the consulting arm of Deloitte, one of the Big Four professional services firms.",
+      company: "Deloitte Digital",
+      descriptor: "Deloitte Digital is the digital and creative consultancy of Deloitte, one of the Big Four professional services firms.",
       location: "Shanghai, China",
       roles: [{ title: "Digital Product Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["A/B testing", "Success metrics", "Funnel analysis"],

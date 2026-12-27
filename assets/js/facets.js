@@ -32,7 +32,7 @@ window.PROFILE = {
   ],
 
   // Not shown on the landing page at the moment; kept here for later use.
-  companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Consulting"],
+  companies: ["QYRO", "The Brattle Group", "J.P. Morgan", "Deloitte Digital"],
   schools: ["The University of Chicago", "Vanderbilt University"]
 };
 
