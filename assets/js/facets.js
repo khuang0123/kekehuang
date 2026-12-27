@@ -45,7 +45,8 @@ window.FACETS = [
     label: "Strategy & Consulting",
     short: "Strategy & Consulting",
     lines: ["Strategy &", "Consulting"], // how the name breaks inside the lens
-    blurb: "Strategy, economics, client impact",
+    note: "Where everything started. My background color.", // first line of the caption under the lens
+    blurb: "Strategy, economics, client impact", // second line: areas involved
     color: "#7684a2",
     ink: "#bfc8de", // the name on the lens: light slate inside...
     outline: "#28304a", // ...dark navy outline
@@ -57,7 +58,8 @@ window.FACETS = [
     label: "Finance & Risk",
     short: "Finance & Risk",
     lines: ["Finance &", "Risk"], // how the name breaks inside the lens
-    blurb: "Markets, valuation, deal research",
+    note: "Found the guardrail to growth.", // first line of the caption under the lens
+    blurb: "Markets, valuation, deal research", // second line: areas involved
     color: "#36230c",
     ink: "#c08a4a", // the name on the lens: warm caramel inside...
     outline: "#36230c", // ...espresso outline
@@ -69,7 +71,8 @@ window.FACETS = [
     label: "Analytics & Data Science",
     short: "Analytics & Data Science",
     lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
-    blurb: "Models, LLM workflows, analytics",
+    note: "An unexpected turn, then a tempting deep dive.", // first line of the caption under the lens
+    blurb: "Models, LLM workflows, analytics", // second line: areas involved
     color: "#fdf5d0",
     outline: "#8f6c12", // outline of the name on the lens: deep honey
     status: "soon"
@@ -81,7 +84,8 @@ window.FACETS = [
     short: "Growth Marketing",
     lines: ["Growth", "Marketing"], // how the name breaks inside the lens
     tiny: "Marketing",
-    blurb: "Positioning, launches, campaign ROI",
+    note: "A hidden path that kept whispering.", // first line of the caption under the lens
+    blurb: "Positioning, launches, campaign ROI", // second line: areas involved
     color: "#5e2f2d",
     ink: "#d0898a", // the name on the lens: dusty rose inside...
     outline: "#5e2f2d", // ...maroon outline

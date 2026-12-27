@@ -344,8 +344,8 @@
     if (i < 0) return canHover ? "Hover a facet to look through the lens" : "Tap a facet to explore";
     var f = FACETS[i];
     return (
-      '<span class="cap-title">' + Site.esc(f.label) + "</span>" +
-      '<span class="cap-sep">·</span>' + Site.esc(f.blurb)
+      '<span class="cap-note">' + Site.esc(f.note) + "</span>" +
+      '<span class="cap-areas">' + Site.esc(f.blurb) + "</span>"
     );
   }
 

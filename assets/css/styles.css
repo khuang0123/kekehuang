@@ -477,6 +477,9 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .cap-dot { width: 8px; height: 8px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
 .cap-title { font-size: 1.95rem; color: var(--text); }
 .cap-sep { color: var(--faint); }
+/* a facet's caption: her line on top, the areas it covers below */
+.cap-note { flex-basis: 100%; text-align: center; font-size: 1.95rem; }
+.cap-areas { flex-basis: 100%; text-align: center; opacity: 0.72; }
 
 /* Fashion design: a smaller lens, half of it out past the right edge.
    --in (0..1, set while scrolling) slides it in at the last stop. */
@@ -555,6 +558,10 @@ body.is-leaving .pane { opacity: 0 !important; transition: opacity 0.4s var(--ea
   }
   .atelier-label { right: auto; left: 50%; top: 33%; translate: -50% -50%; padding: 0.8em 1em; font-size: 5.6cqw; line-height: 1.4; }
   .foot { align-self: start; }
+  /* the caption has to fit above the fashion lens */
+  .caption { margin-top: 0.2rem; font-size: 1.2rem; gap: 0.1rem 0.45rem; }
+  .cap-title { font-size: 1.4rem; }
+  .cap-note { font-size: 1.4rem; text-wrap: balance; }
 }
 
 /* ==========================================================================
