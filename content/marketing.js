@@ -48,7 +48,7 @@ window.SiteContent.marketing = {
   experience: [
     {
       company: "QYRO",
-      descriptor: "Humanoid robotics startup, subsidiary of Swancor Advanced Materials",
+      descriptor: "QYRO is a humanoid robotics startup and a subsidiary of Swancor Advanced Materials.",
       location: "Remote",
       roles: [{ title: "Marketing Insight Intern", dates: "Jul 2026 – Sep 2026" }],
       focus: ["Positioning", "Go-to-market", "Campaign ROI", "Attribution", "Market sizing"],
@@ -61,7 +61,7 @@ window.SiteContent.marketing = {
     },
     {
       company: "The Brattle Group",
-      descriptor: "Economic consulting",
+      descriptor: "The Brattle Group is an economic consulting firm whose experts bring economic, financial and regulatory analysis to litigation, regulatory proceedings and policy questions for corporations, law firms and governments.",
       location: "San Francisco, CA",
       roles: [
         { title: "Senior Research Analyst", dates: "Jul 2025 – Jul 2026" },
@@ -78,7 +78,7 @@ window.SiteContent.marketing = {
     },
     {
       company: "J.P. Morgan",
-      descriptor: "Investment Banking, TMT & Healthcare",
+      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital. I was on its Technology, Media & Telecom (TMT) and Healthcare team.",
       location: "Shanghai, China",
       roles: [{ title: "Investment Banking Summer Analyst", dates: "Jun 2022 – Aug 2022" }],
       focus: ["Market research", "Competitive landscape", "Client marketing"],
@@ -90,7 +90,7 @@ window.SiteContent.marketing = {
     },
     {
       company: "Deloitte Consulting",
-      descriptor: "Digital marketing",
+      descriptor: "Deloitte Consulting is the consulting arm of Deloitte, one of the Big Four professional services firms. I worked in its digital marketing practice.",
       location: "Shanghai, China",
       roles: [{ title: "Digital Marketing Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["Customer journey", "Sales enablement", "Customer insights", "Dashboards"],

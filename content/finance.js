@@ -19,7 +19,7 @@ window.SiteContent.finance = {
   experience: [
     {
       company: "The Brattle Group",
-      descriptor: "Economic consulting",
+      descriptor: "The Brattle Group is an economic consulting firm whose experts bring economic, financial and regulatory analysis to litigation, regulatory proceedings and policy questions for corporations, law firms and governments.",
       location: "San Francisco, CA",
       roles: [
         { title: "Senior Research Analyst", dates: "Jul 2025 – Jul 2026" },
@@ -64,7 +64,7 @@ window.SiteContent.finance = {
     },
     {
       company: "J.P. Morgan",
-      descriptor: "Investment Banking, TMT & Healthcare",
+      descriptor: "J.P. Morgan is the global investment bank of JPMorgan Chase, advising companies on mergers, acquisitions and raising capital. I was on its Technology, Media & Telecom (TMT) and Healthcare team.",
       location: "Shanghai, China",
       roles: [{ title: "Investment Banking Summer Analyst", dates: "Jun 2022 – Aug 2022" }],
       focus: ["Valuation", "DCF", "Comparable companies", "IPO due diligence"],
