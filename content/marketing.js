@@ -90,7 +90,7 @@ window.SiteContent.marketing = {
     },
     {
       company: "Deloitte Digital",
-      descriptor: "Deloitte Digital is the digital and creative consultancy of Deloitte, one of the Big Four professional services firms.",
+      descriptor: "Deloitte Digital is a creative and technology consultancy that helps brands rethink how they reach customers, from customer experience and marketing to e-commerce and digital products.",
       location: "Shanghai, China",
       roles: [{ title: "Digital Marketing Intern", dates: "Dec 2020 – Jan 2021 & May 2021 – Jul 2021" }],
       focus: ["Customer journey", "Sales enablement", "Customer insights", "Dashboards"],
