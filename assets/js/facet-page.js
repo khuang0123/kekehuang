@@ -34,17 +34,17 @@
     return html;
   }
 
-  // The toolkit, drawn as a toolbox: a handle, a lid with "toolkit" in her handwriting, and one tray per skill group
+  // The toolkit, drawn as an open tool chest: the lid propped open behind ("toolkit" in her handwriting),
+  // and nested trays inside, one per skill group; the front tray has a raised lip
   function toolbox() {
     if (!data.skills || !data.skills.length) return "";
     return (
       '<aside class="toolbox" aria-label="Toolkit">' +
-      '<span class="toolbox-handle" aria-hidden="true"></span>' +
-      '<div class="toolbox-lid"><h2 class="toolbox-title">toolkit</h2><span class="latch" aria-hidden="true"></span><span class="latch" aria-hidden="true"></span></div>' +
+      '<div class="toolbox-lid"><h2 class="toolbox-title">toolkit</h2></div>' +
       '<div class="toolbox-trays">' +
-      data.skills.map(function (sk) {
+      data.skills.map(function (sk, i) {
         return (
-          '<div class="tray"><h3 class="tray-label">' + esc(sk.group) + "</h3>" +
+          '<div class="tray' + (i === data.skills.length - 1 ? " tray-front" : "") + '"><h3 class="tray-label">' + esc(sk.group) + "</h3>" +
           '<ul class="tools">' + sk.items.map(function (it) { return '<li class="tool">' + esc(it) + "</li>"; }).join("") + "</ul></div>"
         );
       }).join("") +
@@ -58,7 +58,7 @@
       '<div class="hero-copy" data-reveal>' +
       eyebrow(facet.label) +
       "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
-      (aside ? '<div class="hero-row"><div class="hero-main">' + extra + "</div>" + aside + "</div>" : extra) +
+      extra + (aside || "") + // the toolbox sits beneath the intro
       "</div>" +
       "</section>"
     );
