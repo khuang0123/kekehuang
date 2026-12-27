@@ -725,7 +725,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   color: rgba(var(--ink-rgb), 0.82);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
-/* Facet pages: the story (her line + the intro under it) is always in her handwriting */
+/* Facet pages: the story headline (her line from the lens) is always in her handwriting */
 .hero.hero-story h1 {
   font-family: var(--hand);
   font-weight: 400;
@@ -733,14 +733,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   line-height: 1.08;
   letter-spacing: 0.01em;
 }
-.hero.hero-story .hero-summary {
-  max-width: 46rem;
-  margin-top: 2.2rem;
-  font-family: var(--hand);
-  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
-  line-height: 1.5;
-  letter-spacing: 0.02em;
-}
+.hero.hero-story .hero-summary { margin-top: 2.2rem; } /* room for the handwriting's long descenders */
 
 .btn {
   display: inline-flex;
