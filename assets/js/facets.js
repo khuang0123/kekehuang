@@ -45,7 +45,7 @@ window.FACETS = [
     label: "Strategy & Consulting",
     short: "Strategy & Consulting",
     lines: ["Strategy &", "Consulting"], // how the name breaks inside the lens
-    note: "Where everything started. My core color.", // first line of the caption under the lens
+    note: "Where everything started. My core.", // first line of the caption under the lens
     blurb: "Strategy, economics, client impact", // second line: areas involved
     color: "#7684a2",
     ink: "#bfc8de", // the name on the lens: light slate inside...
