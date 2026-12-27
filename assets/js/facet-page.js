@@ -73,7 +73,7 @@
       '<div class="hero-actions">' + contactButtons() + "</div>"
     );
 
-    if (data.stats && data.stats.length) {
+    if (data.stats && data.stats.length && !data.hideStats) {
       html +=
         '<section class="stats" aria-label="Highlights">' +
         data.stats.map(function (s) {
@@ -123,11 +123,13 @@
           '<li class="job" data-reveal>' +
           '<ul class="job-roles">' + roles + "</ul>" +
           '<div class="job-body">' +
-          '<h3 class="job-company">' + esc(job.company) +
+          '<h3 class="job-company">' +
+          (job.url ? '<a href="' + esc(job.url) + '" target="_blank" rel="noopener">' + esc(job.company) + "</a>" : esc(job.company)) +
           (job.location ? '<span class="job-loc">' + esc(job.location) + "</span>" : "") + "</h3>" +
           (job.descriptor ? '<p class="job-desc">' + esc(job.descriptor) + "</p>" : "") +
           (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
           (bullets ? '<ul class="job-bullets">' + bullets + "</ul>" : "") +
+          (job.note ? '<p class="job-note">' + esc(job.note) + "</p>" : "") +
           (cases ? (bullets ? '<p class="case-label">Selected cases</p>' : "") + '<div class="cases">' + cases + "</div>" : "") +
           "</div>" +
           "</li>"

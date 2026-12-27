@@ -14,6 +14,7 @@ window.SiteContent.marketing = {
     "shaping messaging for a first product launch, and ranking campaigns by ROI. I bring the quantitative rigor of " +
     "three years in economic consulting, and I'm now pursuing an M.S. in Applied Data Science at UChicago.",
 
+  hideStats: true, // the numbers row is kept here but not shown for now
   stats: [
     { value: "30+", label: "page investor-facing industry report on personal humanoid robots" },
     { value: "~30", label: "marketing campaigns ranked by simulated ROI to guide budget reallocation" },
@@ -46,6 +47,15 @@ window.SiteContent.marketing = {
   ],
 
   experience: [
+    {
+      company: "Polsky Center for Entrepreneurship and Innovation",
+      url: "https://polsky.uchicago.edu/",
+      descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation.",
+      location: "Chicago, IL",
+      roles: [{ title: "Business Development Consultant (Small Business Growth Program)", dates: "Jan 2027 – Present" }],
+      bullets: [],
+      note: "Description coming soon."
+    },
     {
       company: "QYRO",
       descriptor: "QYRO is a humanoid robotics startup and a subsidiary of Swancor Advanced Materials.",

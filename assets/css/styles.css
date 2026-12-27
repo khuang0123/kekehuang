@@ -1573,3 +1573,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
   .edu-meta { margin-top: 0.4rem; font-size: 1.12rem; font-weight: 500; letter-spacing: 0.01em; color: rgba(var(--ink-rgb), 0.92); }
 }
 @media (min-width: 900px) { .edu-meta { font-size: 1.15rem; } }
+
+/* A company name can link to its site; a role still to be written up shows a short note */
+.job-company a { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.3s ease; }
+.job-company a:hover, .job-company a:focus-visible { background-size: 100% 1px; }
+.job-note { margin-top: 0.4rem; font-style: italic; color: var(--muted); }
