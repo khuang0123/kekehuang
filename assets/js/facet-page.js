@@ -129,6 +129,7 @@
           '<h3 class="job-company">' +
           (job.url ? '<a href="' + esc(job.url) + '" target="_blank" rel="noopener">' + esc(job.company) + "</a>" : esc(job.company)) +
           (job.location ? '<span class="job-loc">' + esc(job.location) + "</span>" : "") + "</h3>" +
+          (job.subtitle ? '<p class="job-sub">' + esc(job.subtitle) + "</p>" : "") +
           (job.descriptor ? '<p class="job-desc">' + esc(job.descriptor) + "</p>" : "") +
           (focus ? '<ul class="chips" aria-label="Focus areas">' + focus + "</ul>" : "") +
           (bullets ? '<ul class="job-bullets">' + bullets + "</ul>" : "") +

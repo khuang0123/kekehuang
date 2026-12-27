@@ -50,10 +50,11 @@ window.SiteContent.marketing = {
     {
       company: "UChicago Polsky Center for Entrepreneurship and Innovation",
       url: "https://polsky.uchicago.edu/",
+      subtitle: "Small Business Growth Program",
       descriptor: "The Polsky Center is the University of Chicago's hub for entrepreneurship and innovation. Its Small Business Growth Program is a 30-week program in which teams of UChicago graduate students consult for small businesses on Chicago’s South and West Sides, helping owners grow from six figures toward $1M+ in revenue and position themselves for capital and larger contracts.",
       location: "Chicago, IL",
       roles: [{
-        title: "Small Business Growth Program, Business Development Consultant",
+        title: "Business Development Consultant",
         // shows "Starting Jan 2027" until Jan 15, 2027, then "Jan 2027 – Present" (checked in the visitor's browser)
         dates: "Jan 2027 – Present",
         before: { until: "2027-01-15", dates: "Starting Jan 2027" }
