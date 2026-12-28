@@ -193,7 +193,6 @@
     return (
       '<section class="hero hero-story">' +
       '<div class="hero-copy" data-reveal>' +
-      eyebrow(facet.label) +
       "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
       extra +
       "</div>" +

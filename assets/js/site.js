@@ -139,31 +139,14 @@
       );
     }).join("");
     var atelierCurrent = currentId === "fashion" ? ' aria-current="page"' : "";
-    var hasCurrent = global.FACETS.some(function (f) { return f.id === currentId; });
     el.innerHTML =
       '<a class="brand" href="' + ROOT + '" title="Back to the kaleidoscope">' + esc(global.PROFILE.name) + "</a>" +
-      '<a class="atelier-pill" href="' + ROOT + 'fashion/"' + atelierCurrent + ">Fashion <span aria-hidden=\"true\">✦</span></a>" +
-      // The sector tabs sit against the right edge of the screen. At rest only this page's sector shows
-      // (or "Sectors" off them); hovering, focusing or tapping slides the others out to the left.
-      '<nav class="facet-tabs' + (hasCurrent ? "" : " no-current") + '" aria-label="Sectors">' +
-      (hasCurrent ? "" : '<span class="facet-tabs-label" aria-hidden="true">Sectors</span>') + tabs +
-      // phones have no room for the Fashion button beside the tabs, so it joins the open list there
+      // Against the right edge of the screen. At rest only this page's tab shows, a crayon-filled label;
+      // hovering, focusing or tapping slides out the other sectors to its left and Fashion at the edge.
+      '<nav class="facet-tabs" aria-label="Sectors">' + tabs +
       '<a class="facet-tab facet-tab-fashion" href="' + ROOT + 'fashion/"' + atelierCurrent + ">Fashion ✦</a>" +
       "</nav>";
     var nav = el.querySelector(".facet-tabs");
-    // room for the resting tabs, so the Fashion button stops short of them
-    function fit() {
-      var open = nav.classList.contains("is-open");
-      nav.classList.add("is-measuring");
-      el.style.setProperty("--tabs-w", nav.offsetWidth + "px");
-      var pill = el.querySelector(".atelier-pill");
-      if (pill) el.style.setProperty("--fashion-w", pill.offsetWidth + "px");
-      nav.classList.remove("is-measuring");
-      if (open) nav.classList.add("is-open");
-    }
-    fit();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
-    global.addEventListener("resize", fit);
     // touch screens have no hover: the first tap opens the tabs, a tap anywhere else closes them
     var lastPointer = "mouse";
     nav.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
