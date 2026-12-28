@@ -10,6 +10,9 @@
  * Backlit pieces are drawn like real glass: irregular shards and beads, each a
  * little lighter where the glass is thin, with a darker rim where light bends at
  * the edge and a soft white glint; faint seams show where the mirrors meet.
+ * `jewel: true` is a tube held up to a warm lamp: glowing cut gems, hearts,
+ * flowers, leaves, drops and beads, hot where the light comes through and
+ * deep at the cut edge, each with a soft shine, on a dark field lit in the middle.
  */
 (function (global) {
   "use strict";
@@ -36,6 +39,34 @@
     }
     return out;
   }
+  // jewel mode: cut gems, hearts, flowers, leaves, drops, beads and broken shards
+  var JTYPES = ["gem", "gem", "heart", "flower", "leaf", "leaf", "bead", "drop", "shard", "gem"];
+  function polyN(n, jitter) {
+    var out = [], off = rand(0, TAU);
+    for (var i = 0; i < n; i++) {
+      var a = off + (i / n) * TAU, r = 1 + rand(-jitter, jitter);
+      out.push([Math.cos(a) * r, Math.sin(a) * r]);
+    }
+    return out;
+  }
+
+  // the same glass, thicker: darker and richer, yellows turning amber (not olive)
+  function darker(hex, k) {
+    var h = hex.replace("#", "");
+    var r = parseInt(h.substr(0, 2), 16) / 255, g = parseInt(h.substr(2, 2), 16) / 255, b = parseInt(h.substr(4, 2), 16) / 255;
+    var max = Math.max(r, g, b), min = Math.min(r, g, b), l = (max + min) / 2, d = max - min, hue = 0, sat = 0;
+    if (d) {
+      sat = d / (1 - Math.abs(2 * l - 1));
+      hue = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      hue *= 60; if (hue < 0) hue += 360;
+    }
+    if (hue > 35 && hue < 75) hue -= 18 * (1 - k);
+    l *= k; sat = Math.min(1, sat * 1.15);
+    var C = (1 - Math.abs(2 * l - 1)) * sat, X = C * (1 - Math.abs(((hue / 60) % 2) - 1)), m = l - C / 2;
+    var rgb = hue < 60 ? [C, X, 0] : hue < 120 ? [X, C, 0] : hue < 180 ? [0, C, X] : hue < 240 ? [0, X, C] : hue < 300 ? [X, 0, C] : [C, 0, X];
+    return "#" + rgb.map(function (v) { return ("0" + Math.round((v + m) * 255).toString(16)).slice(-2); }).join("");
+  }
+
   function mixHex(hexA, hexB, amt) {
     function p(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
     var A = p(hexA), B = p(hexB);
@@ -58,7 +89,8 @@
         sizeScale: 1,
         pointer: true,
         static: false, // freeze the pattern; only hover colour changes animate
-        light: false // white light behind the glass instead of a dark field
+        light: false, // white light behind the glass instead of a dark field
+        jewel: false // glowing glass jewels lit from behind, in a dark tube
       },
       options || {}
     );
@@ -72,6 +104,10 @@
     this.hctx = this.hl.getContext("2d");
     this.rims = this.o.palette.map(function (c) { return mixHex(c, "#2a1d16", 0.42); });
     this.thin = this.o.palette.map(function (c) { return mixHex(c, "#ffffff", 0.45); });
+    // jewels: hot centre where the light comes through, deep colour toward the cut edges
+    this.hot = this.o.palette.map(function (c) { return mixHex(mixHex(c, "#ffe2a8", 0.35), "#ffffff", 0.35); });
+    this.deep = this.o.palette.map(function (c) { return darker(c, 0.5); });
+    this.edge = this.o.palette.map(function (c) { return darker(c, 0.2); });
 
     this.focus = -1;
     this.t = rand(0, 500);
@@ -113,8 +149,11 @@
   }
 
   Kaleidoscope.prototype._makeShape = function (color) {
-    var type = color < 0 ? "circle" : TYPES[Math.floor(Math.random() * TYPES.length)];
-    var base = type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
+    var J = this.o.jewel;
+    var type = color < 0 ? "circle" : (J ? JTYPES : TYPES)[Math.floor(Math.random() * (J ? JTYPES : TYPES).length)];
+    var base = type === "gem" ? polyN(Math.random() < 0.5 ? 6 : 8, 0.06) :
+      J && type === "shard" ? chip([[1.3, 0], [-0.4, 0.75], [-0.75, -0.45]]) :
+      type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
       type === "diamond" ? [[1, 0], [0, 0.55], [-1, 0], [0, -0.55]] :
       type === "shard" ? [[1.7, 0], [-0.6, 0.26], [-0.6, -0.26]] : null;
     return {
@@ -128,6 +167,7 @@
       a0: rand(-0.2, 1.2),
       aSpd: rand(-0.05, 0.05),
       size: color < 0 ? rand(0.006, 0.014) : rand(0.03, 0.12) * (type === "ring" ? 1.3 : 1) * this.o.sizeScale,
+      petals: Math.random() < 0.5 ? 4 : 5,
       spin: rand(-0.5, 0.5),
       phase: rand(0, TAU),
       w: 0
@@ -225,6 +265,115 @@
     }
   };
 
+  // a jewel's outline as a path (no fill)
+  Kaleidoscope.prototype._jpath = function (c, s, x, y, size, rot) {
+    var cs = Math.cos(rot), sn = Math.sin(rot);
+    function P(px, py) { return [x + (px * cs - py * sn) * size, y + (px * sn + py * cs) * size]; }
+    c.beginPath();
+    var i, p;
+    switch (s.type) {
+      case "bead":
+        c.arc(x, y, size * 0.7, 0, TAU);
+        break;
+      case "leaf":
+        c.ellipse(x, y, size * 1.15, size * 0.5, rot, 0, TAU);
+        break;
+      case "drop":
+        p = P(1.2, 0); c.moveTo(p[0], p[1]);
+        var q1 = P(0.1, 0.75), q2 = P(-0.7, 0.62), e = P(-0.7, 0);
+        c.bezierCurveTo(q1[0], q1[1], q2[0], q2[1], e[0], e[1]);
+        q1 = P(-0.7, -0.62); q2 = P(0.1, -0.75); p = P(1.2, 0);
+        c.bezierCurveTo(q1[0], q1[1], q2[0], q2[1], p[0], p[1]);
+        break;
+      case "heart":
+        p = P(0.95, 0); c.moveTo(p[0], p[1]);
+        var a1 = P(0.1, 1.05), a2 = P(-1.05, 0.9), m = P(-0.45, 0);
+        var b1 = P(-1.05, -0.9), b2 = P(0.1, -1.05);
+        var mm = P(-0.95, 0.45), mm2 = P(-0.95, -0.45);
+        c.bezierCurveTo(a1[0], a1[1], a2[0], a2[1], mm[0], mm[1]);
+        c.quadraticCurveTo(m[0], m[1], mm2[0], mm2[1]);
+        c.bezierCurveTo(b1[0], b1[1], b2[0], b2[1], p[0], p[1]);
+        break;
+      case "flower":
+        for (i = 0; i < s.petals; i++) {
+          var a = rot + (i / s.petals) * TAU;
+          var px = x + Math.cos(a) * size * 0.5, py = y + Math.sin(a) * size * 0.5;
+          c.moveTo(px + size * 0.52, py);
+          c.arc(px, py, size * 0.52, 0, TAU);
+        }
+        break;
+      default:
+        for (i = 0; i < s.pts.length; i++) {
+          p = P(s.pts[i][0], s.pts[i][1]);
+          if (i === 0) c.moveTo(p[0], p[1]); else c.lineTo(p[0], p[1]);
+        }
+        c.closePath();
+    }
+  };
+
+  // one glass jewel, lit from behind: glowing, hot in the middle, dark at the cut edge, with a shine
+  Kaleidoscope.prototype._jewel = function (c, s, x, y, size, rot, alpha, dim, boost) {
+    var ci = s.color, ds = this.ds;
+    var lx = x + Math.cos(s.glint) * size * 0.28, ly = y + Math.sin(s.glint) * size * 0.28;
+    var reach = size * (s.type === "leaf" || s.type === "drop" || s.type === "flower" ? 1.15 : 0.95);
+    var g = c.createRadialGradient(lx, ly, 0, x, y, reach);
+    g.addColorStop(0, this.hot[ci]);
+    g.addColorStop(0.38, this.o.palette[ci]);
+    g.addColorStop(0.82, this.deep[ci]);
+    g.addColorStop(1, this.edge[ci]);
+    // the dark cut edge: stroked first, twice as wide, so the fill covers its inner half
+    // (a flower then shows only its outside edge, not every petal's circle)
+    this._jpath(c, s, x, y, size, rot);
+    c.globalAlpha = alpha * 0.8;
+    c.strokeStyle = this.edge[ci];
+    c.lineWidth = Math.max(1.2, size * 0.1);
+    c.lineJoin = "round";
+    c.stroke();
+    c.globalAlpha = alpha;
+    c.fillStyle = g;
+    c.shadowColor = this.o.palette[ci];
+    c.shadowBlur = size * ds * (0.5 + 0.6 * boost) * (1 - dim);
+    c.fill();
+    c.shadowBlur = 0;
+    // cut facets: alternate light and dark triangles from the table to each corner
+    if (s.pts && s.type === "gem") {
+      var cs = Math.cos(rot), sn = Math.sin(rot), n = s.pts.length;
+      c.save();
+      c.clip();
+      for (var i = 0; i < n; i++) {
+        var A = s.pts[i], B = s.pts[(i + 1) % n];
+        c.beginPath();
+        c.moveTo(x + (A[0] * cs - A[1] * sn) * size, y + (A[0] * sn + A[1] * cs) * size);
+        c.lineTo(x + (B[0] * cs - B[1] * sn) * size, y + (B[0] * sn + B[1] * cs) * size);
+        c.lineTo(x + (B[0] * cs - B[1] * sn) * size * 0.42, y + (B[0] * sn + B[1] * cs) * size * 0.42);
+        c.lineTo(x + (A[0] * cs - A[1] * sn) * size * 0.42, y + (A[0] * sn + A[1] * cs) * size * 0.42);
+        c.closePath();
+        c.globalAlpha = alpha * (i % 2 ? 0.22 : 0.16);
+        c.fillStyle = i % 2 ? "#000000" : "#ffffff";
+        c.fill();
+      }
+      c.restore();
+    } else if (s.type === "flower") {
+      // the heart of the flower
+      c.globalAlpha = alpha * 0.9;
+      c.fillStyle = this.hot[ci];
+      c.beginPath();
+      c.arc(x, y, size * 0.22, 0, TAU);
+      c.fill();
+    }
+    // shine: a soft spot of white light on the near side
+    var sa = s.glint + Math.PI, hr = size * (s.type === "bead" ? 0.7 : 0.6);
+    var sx = x + Math.cos(sa) * hr * 0.42, sy = y + Math.sin(sa) * hr * 0.42;
+    var sg = c.createRadialGradient(sx, sy, 0, sx, sy, size * 0.42);
+    sg.addColorStop(0, "rgba(255,255,255,0.75)");
+    sg.addColorStop(0.4, "rgba(255,255,255,0.22)");
+    sg.addColorStop(1, "rgba(255,255,255,0)");
+    c.globalAlpha = 1 - 0.85 * dim;
+    c.fillStyle = sg;
+    this._jpath(c, s, x, y, size, rot);
+    c.fill();
+  };
+
   // the edge of a piece, as a path to stroke
   Kaleidoscope.prototype._outline = function (c, s, x, y, size, rot) {
     c.beginPath();
@@ -266,7 +415,7 @@
     this.hctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
     this.hctx.clearRect(0, 0, this.hl.width, this.hl.height);
     // Dark field: colours add up like light. Backlit: they filter it like tinted glass.
-    sctx.globalCompositeOperation = o.light ? "multiply" : "lighter";
+    sctx.globalCompositeOperation = o.jewel ? "source-over" : o.light ? "multiply" : "lighter";
 
     var k = Math.min(1, dt * 4);
     for (var i = 0; i < this.shapes.length; i++) {
@@ -284,7 +433,11 @@
       var x = r * Math.cos(a), y = r * Math.sin(a);
       var size = s.size * R * (1 + 0.5 * boost) * (0.88 + 0.12 * Math.sin(t * 0.7 + s.phase));
 
-      if (s.color < 0 && o.light) continue; // no sparkles against white light
+      if (s.color < 0 && (o.light || o.jewel)) continue; // no sparkles against white light
+      if (o.jewel) {
+        this._jewel(sctx, s, x, y, size, t * s.spin + s.phase, o.alpha * (1 - 0.8 * dim) * (0.85 + 0.15 * boost), dim, boost);
+        continue;
+      }
       var color = s.color < 0 ? "#ffffff" : o.palette[s.color];
       var rot = t * s.spin + s.phase;
       var alpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
@@ -334,7 +487,18 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-    if (o.light) {
+    if (o.jewel) {
+      // the far end of the tube, lit from behind: a warm glow in the middle fading into the dark
+      var jx = this.canvas.width / 2, jy = this.canvas.height / 2, jr = Math.hypot(jx, jy);
+      var jg = ctx.createRadialGradient(jx, jy, 0, jx, jy, jr);
+      jg.addColorStop(0, "#fff4dc");
+      jg.addColorStop(0.05, "#ffd27a");
+      jg.addColorStop(0.2, "#b0601f");
+      jg.addColorStop(0.45, "#3a1a0c");
+      jg.addColorStop(1, "#0b0605");
+      ctx.fillStyle = jg;
+      ctx.fillRect(0, 0, this.canvas.width, this.canvas.height);
+    } else if (o.light) {
       // A bright lamp behind the glass: white hot in the middle, softly warmer outward.
       var cx = this.canvas.width / 2, cy = this.canvas.height / 2;
       var g = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.hypot(cx, cy));
@@ -374,6 +538,19 @@
         ctx.drawImage(this.hl, 0, 0, sw, sh);
       }
       ctx.restore();
+    }
+    if (o.jewel) {
+      // the mirrors' edges catch the light
+      ctx.globalCompositeOperation = "screen";
+      ctx.strokeStyle = "rgba(255, 214, 160, 0.16)";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var mj = 0; mj < o.segments; mj += 2) {
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(mj * theta) * R, Math.sin(mj * theta) * R);
+      }
+      ctx.stroke();
+      ctx.globalCompositeOperation = "source-over";
     }
     if (o.light) {
       // faint seams where the mirrors meet
