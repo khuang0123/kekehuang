@@ -20,10 +20,11 @@
   --panel-border: rgba(255, 255, 255, 0.16);
   --accent: #eb94b2;
   --accent-ink: #f3c2d3;
-  --serif: "Fraunces", "Iowan Old Style", Georgia, serif;
+  /* Everything that isn't handwriting: a narrow sans (Inter Tight). The name --serif is kept so existing rules still apply. */
+  --serif: "Inter Tight", "Helvetica Neue", Arial, sans-serif;
   /* My handwriting, for the landing page */
   --hand: "Keke Hand", "Bradley Hand", cursive;
-  /* One typeface across the site: the serif used for the name. */
+  /* One typeface across the site. */
   --sans: var(--serif);
   --pad: clamp(1.25rem, 4vw, 3rem);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
