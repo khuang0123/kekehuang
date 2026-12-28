@@ -23,7 +23,7 @@ window.PROFILE = {
       "I have been in love with origami and poetry writing since I was 12. The very sight of empty paper always excites me: it holds a void yet screams possibilities. So I never plan a draft; instead, I let my hand touch and shape the paper, word by word, fold by fold, until a form emerges."
     ],
     [
-      "Every fold or word swayed between staying with and breaking off from the pattern or semantics. Those that stayed were reassuring, yet the ones that strayed were enlightening—it always felt like turning a kaleidoscope."
+      "Every fold or word swayed between staying with and breaking off from the pattern or semantics. Those that stayed were reassuring, and the ones that strayed were enlightening—it always felt like turning a kaleidoscope."
     ],
     [
       "Now, turn this kaleidoscope to explore my career journey so far.",
