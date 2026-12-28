@@ -6,7 +6,7 @@
  */
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.marketing = {
-  pageTitle: "Product Growth & MKT",
+  pageTitle: "Product MKT & Growth",
   // The headline is this facet's line under the lens ("A hidden path that kept whispering."), from assets/js/facets.js
   summary:
     "This path kept showing up in my work: a customer-journey playbook at Deloitte, a robotics market report at " +
