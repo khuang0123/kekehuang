@@ -642,7 +642,7 @@ body.facet-page > footer { position: relative; z-index: 1; }
 
 /* Sector tabs (and Fashion), against the right edge of the screen. At rest only this page's tab shows,
    as a crayon-filled label coming in from the edge; hovering, focusing or tapping opens the rest leftward. */
-.site-header { --crayon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.3 1.1' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6.5 0 0 0 -1.35'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E"); }
+.site-header { --crayon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.3 1.1' numOctaves='3' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  8.5 0 0 0 -1.4'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23c)'/%3E%3C/svg%3E"); }
 .facet-tabs {
   position: absolute;
   right: 0;
@@ -670,7 +670,7 @@ body.facet-page > footer { position: relative; z-index: 1; }
   transition: max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, border-radius 0.3s, color 0.25s;
 }
 /* this page's tab: filled in crayon, in the page's colour (Fashion: near-black) */
-.facet-tabs .facet-tab[aria-current="page"] { background: none; color: #ffffff; }
+.facet-tabs .facet-tab[aria-current="page"] { background: none; color: #ffffff; font-weight: 700; }
 .facet-tabs .facet-tab[aria-current="page"]::before {
   content: "";
   position: absolute;
