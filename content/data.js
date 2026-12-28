@@ -9,7 +9,7 @@
 window.SiteContent = window.SiteContent || {};
 window.SiteContent.data = {
   pageTitle: "Analytics & Data Science",
-  // The headline is this facet's line under the lens ("An unexpected turn, then a tempting deep dive."), from assets/js/facets.js
+  // The headline is this facet's line under the lens ("An unexpected turn, then a deep dive I couldn’t resist."), from assets/js/facets.js
   summary:
     "At Brattle, the questions were economic, but the answers kept hiding in the data: matching 10M delinquent loans, " +
     "auditing a wildfire's effect on 373K home sales, turning 40M tweets and trades into hourly time series. Along the " +

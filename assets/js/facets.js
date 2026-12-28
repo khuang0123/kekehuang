@@ -86,7 +86,7 @@ window.FACETS = [
     label: "Analytics & Data Science",
     short: "Analytics & Data Science",
     lines: ["Analytics &", "Data Science"], // how the name breaks inside the lens
-    note: "An unexpected turn, then a tempting deep dive.", // first line of the caption under the lens
+    note: "An unexpected turn, then a deep dive I couldn’t resist.", // first line of the caption under the lens
     blurb: "Models, LLM workflows, analytics", // second line: areas involved
     color: "#fdf5d0",
     sig: "#c4920f", // signature colour on the white facet page: handwriting and the current tab
