@@ -222,7 +222,6 @@
     if (data.pillars && data.pillars.length) {
       html +=
         '<section class="section">' +
-        sectionLabel("Strengths") +
         '<h2 class="section-title" data-reveal>' + rich(data.pillarsTitle || "What I bring") + "</h2>" +
         '<div class="pillars">' +
         data.pillars.map(function (p, i) {
@@ -239,7 +238,6 @@
 
     html +=
       '<section class="section">' +
-      sectionLabel("Experience") +
       '<h2 class="section-title" data-reveal>Where I\'ve <em>made an impact</em></h2>' +
       '<ol class="timeline">' +
       data.experience.map(function (job) {
@@ -277,7 +275,6 @@
     if (data.projects && data.projects.length) {
       html +=
         '<section class="section">' +
-        sectionLabel(data.projectsLabel || "Projects") +
         '<h2 class="section-title" data-reveal>' + rich(data.projectsTitle || "Built *on my own time*") + "</h2>" +
         '<ol class="timeline">' +
         data.projects.map(function (pr) {
@@ -295,7 +292,7 @@
     if (data.skills && data.skills.length) {
       html +=
         '<section class="section">' +
-        sectionLabel("Toolkit") +
+        '<h2 class="section-title" data-reveal>Toolkit</h2>' +
         '<div class="skills-grid" data-reveal>' +
         data.skills.map(function (sk) {
           return (
@@ -309,7 +306,7 @@
     // Education comes last: school (with its logo), degree, and the coursework relevant to this facet
     html +=
       '<section class="section">' +
-      sectionLabel("Education") +
+      '<h2 class="section-title" data-reveal>Education</h2>' +
       '<div class="edu-grid">' +
       (data.education || []).map(function (e) {
         var courses = (e.courses || []).map(function (c) { return '<li class="chip">' + esc(c) + "</li>"; }).join("");
