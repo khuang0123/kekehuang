@@ -242,16 +242,5 @@
     update();
   }
 
-  /* ---------- "Back to work": the four career facets ---------- */
-
-  function renderExplore(el) {
-    el.innerHTML = global.FACETS.map(function (f) {
-      return '<a class="explore-card" href="' + ROOT + f.id + '/" style="--c:' + f.color + ";--dot:" + global.Site.glow(f.color) + '">' +
-        '<span class="explore-dot" aria-hidden="true"></span>' +
-        '<span class="explore-title">' + esc(f.label) + "</span>" +
-        '<span class="explore-meta">' + (f.status === "live" ? "Explore →" : "Coming soon") + "</span></a>";
-    }).join("");
-  }
-
-  global.Atelier = { renderGrid: renderGrid, renderSeries: renderSeries, renderExplore: renderExplore };
+  global.Atelier = { renderGrid: renderGrid, renderSeries: renderSeries };
 })(window);
