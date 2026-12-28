@@ -104,7 +104,7 @@ em { font-style: italic; }
 
 .cover { display: none; }
 html.cover-on, html.cover-on body { overflow: hidden; }
-html.cover-on .cover { position: fixed; inset: 0; z-index: 60; display: block; background: #fff; }
+html.cover-on .cover { position: fixed; inset: 0; z-index: 60; display: block; background: #f9f9f9 url("../img/paper.webp") 0 0 / 512px 512px repeat; } /* cover.js paints the same paper on its canvas */
 .cover-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 /* sits over the tube for keyboard users; the canvas takes the pointer */
 .cover-open {
@@ -322,6 +322,20 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   backdrop-filter: saturate(1.9) brightness(1.12) contrast(1.06);
 }
 .pane.has-active .sector:not(.is-active) { background: rgba(255, 255, 255, 0.4); }
+/* while a facet is hovered the glass takes on the grain of paper: the colours stay, only the
+   tooth of the sheet shows through them (a grey-centred grain tile, overlaid) */
+.lens::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("../img/paper-grain.webp") 0 0 / 512px 512px repeat;
+  mix-blend-mode: overlay;
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+.lens:has(.pane.has-active)::before { opacity: 0.55; }
 
 /* The facet names are drawn as curved small capitals along the inner circle
    (an SVG built in landing.js). The HTML labels stay for screen readers. */
@@ -821,7 +835,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
       rgba(255, 255, 255, 0.95) calc(100% - 2px),
       rgba(255, 255, 255, 0.95) calc(100% - 1px),
       rgba(110, 95, 80, 0.42) calc(100% - 1px)) bottom / 100% 18px no-repeat,
-    rgba(255, 255, 255, 0.94);
+    var(--paper, rgba(255, 255, 255, 0.94));
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   overflow-x: auto;
@@ -1780,8 +1794,11 @@ html:has(body.atelier), body.atelier { background: #fff; }
    (name, headline, section titles, closing line) and the current tab, which
    take the facet's signature colour (--sig, from facets.js)
    ========================================================================== */
-html:has(body.facet-page.paper), body.facet-page.paper { background: #ffffff; }
-body.facet-page.paper .site-header { background: rgba(255, 255, 255, 0.94); border-bottom-color: transparent; } /* no line under the header: it runs straight into the timeline strip */
+/* sector pages are printed on white, lightly textured paper (a seamless tile). It is fixed to the
+   screen so the header and the timeline strip, which carry the same paper, line up with the page */
+html:has(body.facet-page.paper), body.facet-page.paper, body.facet-page.paper .site-header { --paper: #f9f9f9 url("../img/paper.webp") 0 0 / 512px 512px repeat fixed; }
+html:has(body.facet-page.paper), body.facet-page.paper { background: var(--paper); }
+body.facet-page.paper .site-header { background: var(--paper); border-bottom-color: transparent; } /* no line under the header: it runs straight into the timeline strip */
 body.facet-page.paper .brand,
 body.facet-page.paper .hand-name,
 body.facet-page.paper .hero.hero-story h1,

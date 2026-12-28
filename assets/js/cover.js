@@ -33,6 +33,14 @@
   var themeMeta = document.querySelector('meta[name="theme-color"]');
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // the drawing sits on the same white paper as the sector pages (a seamless tile)
+  var paper = null, paperImg = new Image();
+  paperImg.onload = function () {
+    paper = ctx.createPattern(paperImg, "repeat");
+    if (typeof redraw === "function") redraw();
+  };
+  paperImg.src = "assets/img/paper.webp?v=216";
+
   if (!startOpen) {
     window.scrollTo(0, 0);
     if ("inert" in viewer) viewer.inert = true;
@@ -253,7 +261,7 @@
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = paper || "#fff";
     ctx.fillRect(0, 0, W, H);
 
     ctx.save();
