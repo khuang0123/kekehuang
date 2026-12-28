@@ -30,6 +30,7 @@
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function img(s, k, kind) { return ROOT + "assets/fashion/" + s.slug + "-" + two(k) + (kind === "origami" ? "-origami" : "") + ".webp"; }
   function seriesHref(s) { return ROOT + "fashion/series/?s=" + encodeURIComponent(s.slug); }
+  function cardId(s) { return "s-" + s.slug; }
   function quoted(s) { return "“" + esc(s.title) + "”"; }
 
   /* ---------- the inventory card (shared by both pages) ---------- */
@@ -61,7 +62,7 @@
         ' alt=""' + (k === 0 ? "" : ' loading="lazy"') + ">";
     }).join("");
     return (
-      '<a class="series-card inv-card" href="' + seriesHref(s) + '" style="--tilt:' + [-1.6, 1.2, -0.7][i % 3] + 'deg" data-reveal>' +
+      '<a class="series-card inv-card" data-card="' + cardId(s) + '" href="' + seriesHref(s) + '" style="--tilt:' + [-1.6, 1.2, -0.7][i % 3] + 'deg" data-reveal>' +
         invHead(s) +
         invTable(s) +
         '<span class="inv-ref">' +
@@ -138,6 +139,29 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitBacks(el); });
     var t = 0;
     global.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { fitBacks(el); }, 150); });
+    returnTo(el);
+  }
+
+  // Coming back from a series page (fashion/#s-<slug>): scroll to that card.
+  // The cards carry data-card, not an id, so the browser doesn't also focus
+  // the link (which would flip its polaroid over).
+  function returnTo(el) {
+    var id = decodeURIComponent(global.location.hash.slice(1));
+    var target = null;
+    el.querySelectorAll("[data-card]").forEach(function (c) { if (c.getAttribute("data-card") === id) target = c; });
+    if (!target) return;
+    function go() {
+      // centred if the card fits below the header, otherwise its top just under the header
+      var header = document.getElementById("site-header");
+      var top = (header ? header.offsetHeight : 0) + 16;
+      var r = target.getBoundingClientRect();
+      var room = global.innerHeight - top;
+      var y = global.scrollY + r.top - top - Math.max(0, (room - r.height) / 2);
+      global.scrollTo({ top: Math.max(0, y), behavior: "instant" });
+    }
+    go();
+    // once fonts land the page above can shift a little; settle on the card again
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   }
 
   // The brand block fills the first screen (below the sticky header).
@@ -196,6 +220,9 @@
       return;
     }
     var s = SERIES[i];
+    // the brand at the top left goes back to this series' card on the overview
+    var brand = document.querySelector(".series-brand");
+    if (brand) brand.href = ROOT + "fashion/#" + cardId(s);
     document.title = "“" + s.title + "”, " + s.year + " | Her Triplets | Keke Huang";
     el.innerHTML =
       '<div class="inv-card inv-wide" data-reveal>' +
