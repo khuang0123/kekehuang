@@ -358,10 +358,10 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
    its letters are traced round in the same ink to thicken them */
 .arc-name.is-active { stroke-width: 2.6px; }
 /* every name has an outline in a colour that suits it (facets.js `outline`), and
-   the whole name looks drawn in oil pastel on the glass (filter built in landing.js) */
+   the whole name looks written in lipstick on the glass (filter built in landing.js) */
 .arc-name { filter: url(#pastel-glass); }
-.arc-name .arc-outline { fill: var(--o); stroke: var(--o); stroke-linejoin: round; stroke-width: 0.13em; }
-.arc-name.is-active .arc-outline { stroke-width: calc(0.13em + 5.2px); }
+.arc-name .arc-outline { fill: var(--o); stroke: var(--o); stroke-linejoin: round; stroke-width: 0.1em; }
+.arc-name.is-active .arc-outline { stroke-width: calc(0.1em + 5.2px); }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {
@@ -376,50 +376,44 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 }
 .pane.has-active .sector:not(.is-active) .sector-label { opacity: 0.5; }
 
-/* Mirror seams dividing the four sectors (dark crease, soft shadow, thin catch-light) */
+/* Mirror seams dividing the four sectors, drawn like the kaleidoscope's own seams:
+   a soft warm groove, a thin amber line, a thread of light just beside it */
 .pane::before,
 .pane::after {
   content: "";
   position: absolute;
   z-index: 1;
   pointer-events: none;
+  --groove: rgba(120, 70, 30, 0.26);
+  --groove-0: rgba(120, 70, 30, 0);
+  --amber: rgba(226, 150, 50, 0.85);
+  --light: rgba(255, 255, 255, 0.6);
 }
 .pane::before {
-  left: 50%; top: 0; bottom: 0; width: 18px; transform: translateX(-50%);
-  background: linear-gradient(90deg,
-    transparent 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0.45) 43%,
-    rgba(6, 5, 9, 0.9) 47%, rgba(6, 5, 9, 0.9) 53%,
-    rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.2) 64%, transparent 100%);
+  left: 50%; top: 0; bottom: 0; width: 4.4cqw; transform: translateX(-50%);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 1px), var(--amber) calc(50% - 1px), var(--amber) calc(50% + 1px),
+      var(--light) calc(50% + 1px), var(--light) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(90deg, var(--groove-0), var(--groove) 50%, var(--groove-0));
 }
 .pane::after {
-  top: 50%; left: 0; right: 0; height: 18px; transform: translateY(-50%);
-  background: linear-gradient(180deg,
-    transparent 0%, rgba(0, 0, 0, 0.14) 28%, rgba(0, 0, 0, 0.45) 43%,
-    rgba(6, 5, 9, 0.9) 47%, rgba(6, 5, 9, 0.9) 53%,
-    rgba(255, 255, 255, 0.85) 56%, rgba(255, 255, 255, 0.2) 64%, transparent 100%);
+  top: 50%; left: 0; right: 0; height: 4.4cqh; transform: translateY(-50%);
+  background:
+    linear-gradient(180deg, transparent calc(50% - 1px), var(--amber) calc(50% - 1px), var(--amber) calc(50% + 1px),
+      var(--light) calc(50% + 1px), var(--light) calc(50% + 2px), transparent calc(50% + 2px)),
+    linear-gradient(180deg, var(--groove-0), var(--groove) 50%, var(--groove-0));
 }
-/* Each sector reads as its own mirror plate: shade pooling into the seams */
-.sector::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.sector-tl::before { box-shadow: inset -10px -10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent 55%); }
-.sector-tr::before { box-shadow: inset 10px -10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(225deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.04) 70%); }
-.sector-bl::before { box-shadow: inset -10px 10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(45deg, rgba(0, 0, 0, 0.05), transparent 60%); }
-.sector-br::before { box-shadow: inset 10px 10px 24px -12px rgba(0, 0, 0, 0.45); background: linear-gradient(315deg, rgba(255, 255, 255, 0.08), transparent 55%); }
 .lens-jewel {
+  /* where the mirrors meet: a small bright point, as in the kaleidoscope */
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 2;
-  width: 8px;
-  height: 8px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   transform: translate(-50%, -50%);
-  background: #06050a;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.6), 0 0 6px 1px rgba(0, 0, 0, 0.4);
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(255, 246, 225, 0.5) 45%, rgba(255, 255, 255, 0));
   pointer-events: none;
 }
 

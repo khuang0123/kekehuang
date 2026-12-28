@@ -685,6 +685,10 @@
       c.restore();
     }
     // a soft groove along each seam, where the pattern sinks out of sight
+    // (`seams` 0..1 fades the seams, e.g. when other dividers are drawn on top)
+    var sv = this.seams == null ? 1 : this.seams;
+    if (sv <= 0.001) return;
+    c.globalAlpha = sv;
     var gw = Math.min(W, H) * 0.022;
     for (n = 0; n < o.segments; n++) {
       a = a0 + n * th;

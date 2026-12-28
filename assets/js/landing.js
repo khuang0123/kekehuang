@@ -221,34 +221,39 @@
     arcSvg.innerHTML = "";
     var defs = document.createElementNS(NS, "defs");
     arcSvg.appendChild(defs);
-    // oil pastel on glass: wobbly crayon edges, waxy grain with gaps where the glass
-    // shows through, tiny highlights where the wax catches light, a faint shadow behind
+    // lipstick on glass: smooth creamy strokes with soft drag streaks, colour
+    // built up darker at the edges, a wet-looking gloss, a faint shadow behind
     var u = fs / 50; // filter sizes follow the lettering
     defs.innerHTML =
       '<filter id="pastel-glass" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">' +
-        // the crayon's edge: gently uneven, not jagged
-        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.16 / u).toFixed(3) + '" numOctaves="2" seed="4" result="rough"/>' +
-        '<feDisplacementMap in="SourceGraphic" in2="rough" scale="' + (2.6 * u).toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
-        // waxy streaks: long, soft grain; the glass shows through only where the wax skipped
-        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.4 / u).toFixed(3) + ' ' + (0.09 / u).toFixed(3) + '" numOctaves="3" seed="11" result="grain"/>' +
-        '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 0 0 7.4" result="holes"/>' +
-        '<feComposite in="wob" in2="holes" operator="in" result="wax"/>' +
-        // the wax is heavier in some strokes than others: lighter and darker streaks
-        '<feColorMatrix in="grain" type="matrix" values="0.55 0 0 0 0.72  0.55 0 0 0 0.72  0.55 0 0 0 0.72  0 0 0 0 1" result="tone"/>' +
-        '<feBlend in="wax" in2="tone" mode="multiply" result="toned"/>' +
-        '<feComposite in="toned" in2="wax" operator="in" result="body"/>' +
-        '<feComposite in="body" in2="wax" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0" result="waxy"/>' +
-        // a soft sheen where the wax catches the light
-        '<feSpecularLighting in="grain" surfaceScale="' + (1.1 * u).toFixed(2) + '" specularConstant="0.55" specularExponent="22" lighting-color="#ffffff" result="spec">' +
-          '<feDistantLight azimuth="235" elevation="58"/>' +
+        // the stroke's edge: smooth, just slightly uneven
+        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.12 / u).toFixed(3) + '" numOctaves="1" seed="4" result="rough"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="rough" scale="' + (1.8 * u).toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="ink"/>' +
+        // drag streaks: the colour a little thinner in places (never gone)
+        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.5 / u).toFixed(3) + ' ' + (0.06 / u).toFixed(3) + '" numOctaves="2" seed="11" result="grain"/>' +
+        '<feColorMatrix in="grain" type="matrix" values="0.32 0 0 0 0.74  0.32 0 0 0 0.74  0.32 0 0 0 0.74  0 0 0 0 1" result="tone"/>' +
+        '<feBlend in="ink" in2="tone" mode="multiply" result="streaked"/>' +
+        '<feComposite in="streaked" in2="ink" operator="in" result="body"/>' +
+        '<feComposite in="body" in2="ink" operator="arithmetic" k1="0" k2="0.6" k3="0.4" k4="0" result="cream"/>' +
+        // more colour piles up at the edge of each stroke
+        '<feMorphology in="ink" operator="erode" radius="' + (1.1 * u).toFixed(2) + '" result="core"/>' +
+        '<feGaussianBlur in="core" stdDeviation="' + (0.8 * u).toFixed(2) + '" result="coreSoft"/>' +
+        '<feComposite in="ink" in2="coreSoft" operator="out" result="rim"/>' +
+        '<feColorMatrix in="rim" type="matrix" values="0.62 0 0 0 0  0 0.62 0 0 0  0 0 0.62 0 0  0 0 0 0.7 0" result="rimDark"/>' +
+        // the gloss: a rounded, wet shine along each stroke
+        '<feGaussianBlur in="ink" stdDeviation="' + (1.4 * u).toFixed(2) + '" result="bump"/>' +
+        '<feSpecularLighting in="bump" surfaceScale="' + (6 * u).toFixed(2) + '" specularConstant="1.25" specularExponent="26" lighting-color="#ffffff" result="spec">' +
+          '<feDistantLight azimuth="225" elevation="42"/>' +
         '</feSpecularLighting>' +
-        '<feComposite in="spec" in2="wax" operator="in" result="specIn"/>' +
-        '<feComposite in="specIn" in2="waxy" operator="arithmetic" k1="0" k2="0.16" k3="1" k4="0" result="lit"/>' +
+        '<feComposite in="spec" in2="ink" operator="in" result="shine"/>' +
+        '<feMerge result="lips"><feMergeNode in="cream"/><feMergeNode in="rimDark"/></feMerge>' +
+        '<feComposite in="shine" in2="lips" operator="arithmetic" k1="0" k2="0.95" k3="1" k4="0" result="lit"/>' +
+        '<feComposite in="lit" in2="ink" operator="in" result="glossy"/>' +
         // it sits on the glass: a faint shadow just behind
-        '<feGaussianBlur in="wax" stdDeviation="' + (1.3 * u).toFixed(2) + '" result="soft"/>' +
-        '<feOffset in="soft" dx="' + (1.2 * u).toFixed(2) + '" dy="' + (1.8 * u).toFixed(2) + '" result="drop"/>' +
-        '<feColorMatrix in="drop" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0.26 0" result="shadow"/>' +
-        '<feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>' +
+        '<feGaussianBlur in="ink" stdDeviation="' + (1.3 * u).toFixed(2) + '" result="soft"/>' +
+        '<feOffset in="soft" dx="' + (1 * u).toFixed(2) + '" dy="' + (1.6 * u).toFixed(2) + '" result="drop"/>' +
+        '<feColorMatrix in="drop" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 0.22 0" result="shadow"/>' +
+        '<feMerge><feMergeNode in="shadow"/><feMergeNode in="glossy"/></feMerge>' +
       '</filter>';
     arcGroups = [];
     var worst = 0;
@@ -259,7 +264,7 @@
       var g = document.createElementNS(NS, "g");
       // each name in its facet's own colour, with its own outline colour
       g.setAttribute("class", "arc-name");
-      g.style.setProperty("--c", f.ink || f.color); // the name's own colour (light), and...
+      g.style.setProperty("--c", f.sig || f.ink || f.color); // the name's own colour (its lipstick), and...
       g.style.setProperty("--o", f.outline || "#36230c"); // ...its outline (dark)
       arcSvg.appendChild(g); // in the document first, so the text can be measured
       rows.forEach(function (text, row) {
@@ -349,6 +354,8 @@
       el.style.filter = reduce || v > 0.98 ? "" : "blur(" + ((1 - v) * 5).toFixed(2) + "px)";
     });
     var inn = ease(clamp01((p - (STOPS - 0.62)) / 0.62));
+    // only the four sector borders on the last stop: the lens's own seams fade away
+    k.seams = 1 - inn;
     pane.style.opacity = inn.toFixed(3);
     lastScene.forEach(function (el) {
       el.style.opacity = inn.toFixed(3);
