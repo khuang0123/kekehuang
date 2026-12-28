@@ -1289,9 +1289,12 @@ html:has(body.atelier), body.atelier { background: #fff; }
   padding-bottom: clamp(6rem, 17vh, 10rem);
 }
 /* the logo links to Instagram */
-.brand-logo-link { flex: none; display: block; border-radius: 50%; }
-.brand-logo-link .brand-logo { display: block; transition: transform 0.4s var(--ease); }
-.brand-logo-link:hover .brand-logo { transform: rotate(-4deg) scale(1.03); }
+.brand-logo-link { flex: none; display: block; border-radius: 50%; transition: transform 0.4s var(--ease); }
+.brand-logo-link .brand-logo { display: block; }
+/* the stamp filter keeps only the logo's ink; its light parts show a round piece of the masking tape underneath */
+.brand-logo-link.on-tape { background: url("../img/tape-disk.webp") center / 100% 100% no-repeat; rotate: 3deg; }
+.brand-logo-link.on-tape .stamp-logo { rotate: 0deg; }
+.brand-logo-link:hover { transform: rotate(-4deg) scale(1.03); }
 .brand-logo-link:focus-visible { outline: 2px solid #000; outline-offset: 6px; }
 .brand-logo {
   flex: none;
