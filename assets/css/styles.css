@@ -767,8 +767,8 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 }
 /* the pencil line, drawn by facet-page.js through the dots */
 .journey-line { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
-.journey-line path { fill: none; stroke: rgba(var(--ink-rgb), 0.5); stroke-width: 1.6; stroke-linecap: round; }
-.journey-line path.second { stroke: rgba(var(--ink-rgb), 0.22); stroke-width: 1; }
+.journey-line path { fill: none; stroke: var(--sig, rgba(var(--ink-rgb), 0.5)); stroke-width: 1.6; stroke-linecap: round; }
+.journey-line path.second { opacity: 0.35; stroke-width: 1; }
 .journey-line path.next { stroke: var(--sig, rgba(var(--ink-rgb), 0.4)); opacity: 0.6; stroke-dasharray: 2 6; stroke-width: 1.6; }
 .stop { position: relative; z-index: 1; text-align: center; }
 /* the line runs through the dots, from the first dot to the last; dashed into "What's next?" */
