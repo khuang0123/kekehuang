@@ -39,7 +39,7 @@
     paper = ctx.createPattern(paperImg, "repeat");
     if (typeof redraw === "function") redraw();
   };
-  paperImg.src = "assets/img/paper.webp?v=216";
+  paperImg.src = "assets/img/paper-cover.webp?v=217";
 
   if (!startOpen) {
     window.scrollTo(0, 0);
