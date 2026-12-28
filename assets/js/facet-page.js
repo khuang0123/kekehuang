@@ -75,18 +75,22 @@
         var inner = '<span class="stop-dot" aria-hidden="true"></span>' +
           '<span class="stop-name">' + esc(s.label) + "</span>" +
           '<span class="stop-years">' + esc(s.years) + "</span>";
-        // a lit stop that has its own entry on this page jumps to it
-        var body = on && onPage[s.match] ? '<a href="#' + anchorId(s.match) + '">' + inner + "</a>" : "<span>" + inner + "</span>";
-        return '<li class="stop' + (on ? " is-on" : "") + '">' + body + "</li>";
+        // a lit stop that has its own entry on this page jumps to it (and grows while you read that entry)
+        var target = on && onPage[s.match] ? anchorId(s.match) : "";
+        var body = target ? '<a href="#' + target + '">' + inner + "</a>" : "<span>" + inner + "</span>";
+        return '<li class="stop' + (on ? " is-on" : "") + '"' + (target ? ' data-anchor="' + target + '"' : "") + ">" + body + "</li>";
       }).join("") +
+      // the last stop: what comes next (jumps to the closing call to action, or opens an email)
+      '<li class="stop stop-next is-on"' + (data.cta ? ' data-anchor="next"' : "") + ">" +
+      '<a href="' + (data.cta ? "#next" : "mailto:" + esc(P.email)) + '"><span class="stop-dot" aria-hidden="true"></span>' +
+      '<span class="stop-name">What’s next?</span></a></li>' +
       "</ol></nav>"
     );
   }
 
   function hero(extra) {
     return (
-      '<section class="hero hero-story has-journey">' +
-      journey() +
+      '<section class="hero hero-story">' +
       '<div class="hero-copy" data-reveal>' +
       eyebrow(facet.label) +
       "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
@@ -225,7 +229,7 @@
 
     if (data.cta) {
       html +=
-        '<section class="cta" data-reveal>' +
+        '<section class="cta" id="next" data-reveal>' +
         '<h2>' + rich(data.cta.title) + "</h2>" +
         "<p>" + esc(data.cta.text) + "</p>" +
         '<div class="hero-actions">' + contactButtons() + "</div>" +
@@ -248,7 +252,53 @@
     );
   }
 
-  root.innerHTML = live ? renderLive() : renderSoon();
+  root.innerHTML = journey() + (live ? renderLive() : renderSoon());
+
+  // The timeline strip stays under the header while you scroll; the entry you're reading grows on it.
+  var strip = root.querySelector(".journey");
+  var header = document.getElementById("site-header");
+  function measure() {
+    var de = document.documentElement.style;
+    de.setProperty("--header-h", (header ? header.offsetHeight : 0) + "px");
+    de.setProperty("--journey-h", (strip ? strip.offsetHeight : 0) + "px");
+  }
+  var entries = Array.prototype.slice.call(root.querySelectorAll(".job[id], .edu[id], .cta[id]"));
+  var currentStop = null;
+  function spy() {
+    if (!strip) return;
+    strip.classList.toggle("is-stuck", window.scrollY > 4);
+    var top = strip.getBoundingClientRect().bottom;
+    var line = top + (window.innerHeight - top) * 0.35; // a reading line a third of the way down what's visible
+    var hit = null;
+    entries.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (!hit && r.top <= line && r.bottom >= line) hit = el;
+    });
+    // at the very bottom the closing section counts even if it never reaches the line
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && root.querySelector(".cta[id]")) hit = root.querySelector(".cta[id]");
+    var stop = hit ? strip.querySelector('[data-anchor="' + hit.id + '"]') : null;
+    if (stop === currentStop) return;
+    if (currentStop) currentStop.classList.remove("is-current");
+    currentStop = stop;
+    if (stop) {
+      stop.classList.add("is-current");
+      // phones: the strip scrolls sideways, so bring the current stop into view
+      if (strip.scrollWidth > strip.clientWidth) {
+        strip.scrollTo({ left: stop.offsetLeft - (strip.clientWidth - stop.offsetWidth) / 2, behavior: "smooth" });
+      }
+    }
+  }
+  var ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(function () { ticking = false; spy(); });
+  }
+  measure();
+  spy();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { measure(); spy(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); spy(); });
 
   root.querySelectorAll(".case").forEach(function (card) {
     function toggle() {

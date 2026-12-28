@@ -737,35 +737,79 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   letter-spacing: 0.01em;
 }
 .hero.hero-story .hero-summary { margin-top: 2.2rem; } /* room for the handwriting's long descenders */
-/* Timeline strip above the headline: every stop of my path, this page's stops lit in its colour */
-.hero.has-journey { padding-top: clamp(1.6rem, 3.5vw, 2.6rem); }
+/* Timeline strip under the header on sector pages: every stop of my path, this page's stops lit in
+   its colour. It stays put while you scroll, and the entry you're reading grows on it. */
 .journey {
-  margin: 0 calc(-1 * var(--pad)) clamp(2.6rem, 6vw, 4.2rem);
-  padding: 0 var(--pad);
+  position: sticky;
+  top: var(--header-h, 64px);
+  z-index: 15;
+  padding: clamp(1.1rem, 2.4vw, 1.6rem) var(--pad) 1.1rem;
+  background: rgba(255, 255, 255, 0.94);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
   overflow-x: auto;
   scrollbar-width: none;
+  transition: border-color 0.3s, box-shadow 0.3s;
 }
+.journey.is-stuck { border-bottom-color: rgba(var(--ink-rgb), 0.1); box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.25); }
 .journey::-webkit-scrollbar { display: none; }
-.journey ol { list-style: none; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(6.6rem, 1fr); }
+.journey ol {
+  list-style: none;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(6.6rem, 1fr);
+  max-width: calc(1240px - 2 * var(--pad));
+  margin: 0 auto;
+  padding-bottom: 0.35rem; /* room for a grown stop */
+}
 .stop { position: relative; text-align: center; }
-/* the line runs through the dots, from the first dot to the last */
+/* the line runs through the dots, from the first dot to the last; dashed into "What's next?" */
 .stop::before { content: ""; position: absolute; top: 5px; left: 0; right: 0; height: 1px; background: rgba(var(--ink-rgb), 0.22); }
 .stop:first-child::before { left: 50%; }
-.stop:last-child::before { right: 50%; }
-.stop > a, .stop > span { position: relative; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; padding: 0 0.3rem; color: inherit; text-decoration: none; }
+.stop-next::before { right: 50%; background: repeating-linear-gradient(90deg, rgba(var(--ink-rgb), 0.35) 0 4px, transparent 4px 8px); }
+.stop > a, .stop > span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.3rem;
+  color: inherit;
+  text-decoration: none;
+  transform-origin: 50% 5px; /* grow around the dot, so it stays on the line */
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .stop-dot { width: 11px; height: 11px; margin-bottom: 0.45rem; border-radius: 50%; background: #ffffff; border: 1.5px solid rgba(var(--ink-rgb), 0.3); }
 .stop-name { font-size: 0.86rem; font-weight: 600; line-height: 1.2; color: rgba(var(--ink-rgb), 0.38); white-space: nowrap; }
 .stop-years { font-size: 0.74rem; letter-spacing: 0.02em; color: rgba(var(--ink-rgb), 0.3); white-space: nowrap; }
 .stop.is-on .stop-dot { background: var(--sig, var(--accent)); border-color: var(--sig, var(--accent)); }
 .stop.is-on .stop-name { color: var(--sig, var(--text)); }
 .stop.is-on .stop-years { color: rgba(var(--ink-rgb), 0.72); }
+.stop.is-current > a { transform: scale(1.22); }
+.stop.is-current .stop-dot { box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.9), 0 0 0 5px var(--sig, var(--accent)); }
+.stop-next .stop-dot { background: #ffffff !important; border-style: dashed; }
+.stop-next .stop-name { font-family: var(--hand); font-weight: 400; font-size: 1.12rem; line-height: 1; }
 .stop > a:hover .stop-name { text-decoration: underline; text-underline-offset: 3px; }
+.stop-next > a:hover .stop-name { text-decoration: none; opacity: 0.75; }
 .stop > a:focus-visible { outline: 2px solid var(--sig, currentColor); outline-offset: 4px; border-radius: 6px; }
-.job, .edu { scroll-margin-top: calc(var(--header-h, 76px) + 1.5rem); }
+/* the first screen is just the strip and the intro; the rest starts below the fold */
+.journey + .hero {
+  min-height: calc(100vh - var(--header-h, 64px) - var(--journey-h, 96px));
+  min-height: calc(100svh - var(--header-h, 64px) - var(--journey-h, 96px));
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-bottom: clamp(3rem, 14vh, 9rem); /* sits a little above the middle */
+}
+.job, .edu, .cta { scroll-margin-top: calc(var(--header-h, 64px) + var(--journey-h, 96px) + 1.2rem); }
 @media (max-width: 700px) {
+  .journey { padding-top: 0.9rem; padding-bottom: 0.8rem; }
   .journey ol { grid-auto-columns: minmax(5.6rem, 1fr); }
   .stop-name { font-size: 0.78rem; }
   .stop-years { font-size: 0.68rem; }
+  .stop-next .stop-name { font-size: 1rem; }
 }
 
 /* Section headings on facet pages: her handwriting too */
@@ -1449,7 +1493,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
   display: block;
   margin-top: 0.5rem;
 }
-.timeline::before { /* the line */
+.timeline::before { /* the line (removed: the strip at the top is the timeline now) */
+  display: none;
   content: "";
   position: absolute;
   left: 5px;
@@ -1462,7 +1507,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   display: grid;
   grid-template-columns: minmax(10rem, 13rem) minmax(0, 1fr);
   gap: 0.6rem clamp(2rem, 4vw, 3.5rem);
-  padding: 0 0 clamp(2.8rem, 5vw, 4rem) 2rem;
+  padding: 0 0 clamp(2.8rem, 5vw, 4rem) 0;
   border: 0;
   border-radius: 0;
   background: none;
@@ -1476,7 +1521,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
   padding-left: 0;
   border-left: 0;
 }
-.job-roles li::before { /* a point on the line */
+.job-roles li::before { /* a point on the line (removed with the line) */
+  display: none;
   content: "";
   position: absolute;
   left: -2rem;
@@ -1588,7 +1634,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .cta { padding-left: 0; padding-right: 0; border: 0; border-radius: 0; background: none; }
 
 @media (max-width: 760px) {
-  .job { grid-template-columns: 1fr; padding-left: 1.8rem; }
+  .job { grid-template-columns: 1fr; padding-left: 0; }
   .job-roles li::before { left: -1.8rem; }
 }
 
