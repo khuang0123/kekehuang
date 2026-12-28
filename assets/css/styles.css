@@ -624,9 +624,9 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .brand:hover { color: var(--accent-ink); }
 
 .facet-tabs {
-  /* against the right edge of the screen; opens leftward over the header */
+  /* just left of the Fashion button (which sits against the right edge); opens leftward over the header */
   position: absolute;
-  right: 0;
+  right: calc(var(--fashion-w, 6.5rem) + 0.55rem);
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;
@@ -635,10 +635,9 @@ body.facet-page > footer { position: relative; z-index: 1; }
   gap: 0.2rem;
   margin: 0;
   padding: 0.25rem 0.25rem 0.25rem 0.3rem;
-  border-radius: 999px 0 0 999px;
+  border-radius: 999px;
   background: #ededed;
   border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-right: 0;
   overflow: hidden;
   box-shadow: 0 6px 22px -18px rgba(0, 0, 0, 0.5);
 }
@@ -663,8 +662,18 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .facet-tabs.no-current.is-open .facet-tabs-label,
 .facet-tabs.no-current:focus-within .facet-tabs-label { display: none; }
 .facet-tabs.no-current.is-measuring .facet-tabs-label { display: block; }
-/* the Fashion button stops short of the resting tabs */
-.site-header .atelier-pill { margin-left: auto; margin-right: calc(var(--tabs-w, 12rem) + 0.7rem - var(--pad)); }
+/* the Fashion button: against the right edge of the screen */
+.site-header .atelier-pill {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  padding-right: 1.15rem;
+  border-radius: 999px 0 0 999px;
+  border-right: 0;
+  background: #ffffff;
+}
 .facet-tabs::-webkit-scrollbar { display: none; }
 
 .facet-tab,
@@ -691,7 +700,7 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .atelier-pill[aria-current="page"] span { color: var(--on-ink); }
 
 @media (max-width: 760px) { /* phones: the tabs open downward as a list, still against the right edge */
-  .facet-tabs { top: 0.65rem; transform: none; flex-direction: column; align-items: flex-end; border-radius: 1.3rem 0 0 1.3rem; }
+  .facet-tabs { right: 0; top: 0.65rem; transform: none; flex-direction: column; align-items: flex-end; border-radius: 1.3rem 0 0 1.3rem; border-right: 0; }
   .facet-tabs .facet-tab { transition: none; }
   .facet-tabs:not(.is-open):not(:hover):not(:focus-within) .facet-tab:not([aria-current="page"]),
   .facet-tabs.is-measuring .facet-tab:not([aria-current="page"]) { display: none; }

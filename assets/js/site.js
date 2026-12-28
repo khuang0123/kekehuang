@@ -156,6 +156,8 @@
       var open = nav.classList.contains("is-open");
       nav.classList.add("is-measuring");
       el.style.setProperty("--tabs-w", nav.offsetWidth + "px");
+      var pill = el.querySelector(".atelier-pill");
+      if (pill) el.style.setProperty("--fashion-w", pill.offsetWidth + "px");
       nav.classList.remove("is-measuring");
       if (open) nav.classList.add("is-open");
     }
