@@ -1288,23 +1288,6 @@ html:has(body.atelier), body.atelier { background: #fff; }
   padding-top: 2rem;
   padding-bottom: clamp(6rem, 17vh, 10rem);
 }
-.brand-cue {
-  position: absolute;
-  left: 50%;
-  bottom: clamp(1.2rem, 4vh, 2.4rem);
-  translate: -50% 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  white-space: nowrap;
-  color: rgba(0, 0, 0, 0.6);
-  font-size: 0.72rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-.brand-cue span { animation: cue-bob 2.4s ease-in-out infinite; }
-.brand-cue:hover { color: #000; }
 /* the logo links to Instagram */
 .brand-logo-link { flex: none; display: block; border-radius: 50%; }
 .brand-logo-link .brand-logo { display: block; transition: transform 0.4s var(--ease); }
@@ -1361,7 +1344,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .year-group + .year-group { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .year-title {
   margin-bottom: clamp(1.4rem, 2.8vw, 2.2rem);
-  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   line-height: 1;
   text-align: left;
 }
@@ -1372,10 +1355,10 @@ body.atelier { --tape: url("../img/tape.webp"); }
 .year-title { margin-left: calc(50% - 50vw); }
 .year-tape {
   display: inline-block;
-  padding: 0.5rem 1.6rem 0.45rem calc(50vw - 50% + 0.2rem);
+  padding: 0.6rem 2rem 0.55rem calc(50vw - 50% + 0.3rem);
   border: solid transparent;
-  border-width: 0 1.1rem 0 0;
-  border-image: var(--tape) 0 70 fill / 0 1.1rem 0 0 / 0 round stretch;
+  border-width: 0 1.6rem 0 0;
+  border-image: var(--tape) 0 70 fill / 0 1.6rem 0 0 / 0 round stretch;
   transform-origin: left center;
   rotate: -0.8deg;
 }
