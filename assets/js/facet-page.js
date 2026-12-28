@@ -369,49 +369,51 @@
   // Parts, in page order, each tagged with the place it belongs to (a section heading goes with the
   // first entry under it; academic projects belong to the first school listed, UChicago).
   var school0 = data.education && data.education[0] ? anchorId(data.education[0].school) : null;
-  var parts = []; // { el, key }
+  var parts = []; // { el, key, stops: anchors lit on the strip }
   var own = 0;
   Array.prototype.forEach.call(root.children, function (sec) {
     if (sec === strip) return;
-    var entries = sec.querySelectorAll(".timeline > .job:not(.project), .edu[id]");
-    if (entries.length) {
-      var heads = Array.prototype.filter.call(sec.children, function (c) { return !c.classList.contains("timeline") && !c.classList.contains("edu-grid"); });
-      heads.forEach(function (h) { parts.push({ el: h, key: entries[0].id }); });
-      Array.prototype.forEach.call(entries, function (e) { parts.push({ el: e, key: e.id }); });
+    var jobs = sec.querySelectorAll(".timeline > .job:not(.project)");
+    var schools = sec.querySelectorAll(".edu[id]");
+    if (jobs.length) {
+      var heads = Array.prototype.filter.call(sec.children, function (c) { return !c.classList.contains("timeline"); });
+      heads.forEach(function (h) { parts.push({ el: h, key: jobs[0].id, stops: [jobs[0].id] }); });
+      Array.prototype.forEach.call(jobs, function (e) { parts.push({ el: e, key: e.id, stops: [e.id] }); });
+    } else if (schools.length) {
+      // education is one part, and every school on it lights up on the strip
+      parts.push({ el: sec, key: "education", stops: Array.prototype.map.call(schools, function (e) { return e.id; }) });
     } else if (sec.querySelector(".job.project") && school0 && /academic/i.test(data.projectsLabel || "")) {
-      parts.push({ el: sec, key: school0 });
+      parts.push({ el: sec, key: "projects", stops: [school0] });
     } else {
-      parts.push({ el: sec, key: sec.id || "part-" + own++ });
+      parts.push({ el: sec, key: sec.id || "part-" + own++, stops: sec.id ? [sec.id] : [] });
     }
   });
   parts.forEach(function (p) { p.el.classList.add("focus-part"); });
   var currentKey = null;
-  var currentStop = null;
   function spy() {
     if (!strip) return;
     drawLead(strip);
     strip.classList.toggle("is-stuck", window.scrollY > 4);
     var top = strip.getBoundingClientRect().bottom;
     var line = top + (window.innerHeight - top) * 0.5; // the middle of what's visible under the strip
-    var key = parts.length ? parts[0].key : null;
-    parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) key = p.key; });
+    var cur = parts[0];
+    parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) cur = p; });
     // at the very bottom the last part counts even if it never reaches the middle
-    if (parts.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) key = parts[parts.length - 1].key;
-    if (key !== currentKey) {
-      parts.forEach(function (p) { p.el.classList.toggle("is-dim", p.key !== key); });
-      currentKey = key;
-    }
-    var hit = key ? { id: key } : null;
-    var stop = hit ? strip.querySelector('[data-anchor="' + hit.id + '"]') : null;
-    if (stop === currentStop) return;
-    if (currentStop) currentStop.classList.remove("is-current");
-    currentStop = stop;
-    if (stop) {
-      stop.classList.add("is-current");
-      // phones: the strip scrolls sideways, so bring the current stop into view
-      if (strip.scrollWidth > strip.clientWidth) {
-        strip.scrollTo({ left: stop.offsetLeft - (strip.clientWidth - stop.offsetWidth) / 2, behavior: "smooth" });
-      }
+    if (parts.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1];
+    var key = cur ? cur.key : null;
+    if (key === currentKey) return;
+    currentKey = key;
+    parts.forEach(function (p) { p.el.classList.toggle("is-dim", p.key !== key); });
+    var lit = cur ? cur.stops : [];
+    var first = null;
+    Array.prototype.forEach.call(strip.querySelectorAll(".stop"), function (st) {
+      var on = lit.indexOf(st.getAttribute("data-anchor")) !== -1;
+      st.classList.toggle("is-current", on);
+      if (on && !first) first = st;
+    });
+    // phones: the strip scrolls sideways, so bring the current stop into view
+    if (first && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({ left: first.offsetLeft - (strip.clientWidth - first.offsetWidth) / 2, behavior: "smooth" });
     }
   }
   var ticking = false;
