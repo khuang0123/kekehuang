@@ -50,6 +50,7 @@
     var chips = (tools || []).map(function (t) { return '<li class="chip">' + esc(t) + "</li>"; }).join("");
     return (
       '<article class="case" tabindex="0" aria-expanded="false">' +
+      '<svg class="case-border" aria-hidden="true" focusable="false"><path filter="url(#crayon)"/></svg>' +
       '<div class="case-head">' +
       "<" + tag + ' class="case-title">' + esc(title) + "</" + tag + ">" +
       (chips ? '<ul class="chips case-skills" aria-label="Skills">' + chips + "</ul>" : "") +
@@ -459,7 +460,37 @@
   window.addEventListener("resize", function () { measure(); spy(); });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { measure(); spy(); });
 
-  root.querySelectorAll(".case").forEach(function (card) {
+  // A box's border drawn by hand: a rounded rectangle traced in one wobbly stroke,
+  // redrawn whenever the box changes size (it grows as a project opens)
+  function handBox(w, h, seed) {
+    var rand = rng(seed), r = Math.min(16, h / 2.5), m = 1.5, pts = [];
+    function J() { return (rand() - 0.5) * 1.8; }
+    function edge(x0, y0, x1, y1) {
+      var len = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(len / 60));
+      for (var i = 0; i < n; i++) { var t = i / n; pts.push([x0 + (x1 - x0) * t + (i ? J() : 0), y0 + (y1 - y0) * t + (i ? J() : 0)]); }
+    }
+    function corner(cx, cy, a0) {
+      for (var k = 1; k <= 2; k++) { var a = a0 + (k / 3) * Math.PI / 2; pts.push([cx + Math.cos(a) * r + J() * 0.4, cy + Math.sin(a) * r + J() * 0.4]); }
+    }
+    var L = m, T = m, R = w - m, B = h - m;
+    edge(L + r, T, R - r, T); pts.push([R - r, T]); corner(R - r, T + r, -Math.PI / 2);
+    edge(R, T + r, R, B - r); pts.push([R, B - r]); corner(R - r, B - r, 0);
+    edge(R - r, B, L + r, B); pts.push([L + r, B]); corner(L + r, B - r, Math.PI / 2);
+    edge(L, B - r, L, T + r); pts.push([L, T + r]); corner(L + r, T + r, Math.PI);
+    return smooth(pts, true) + " Z";
+  }
+  var boxRO = window.ResizeObserver ? new ResizeObserver(function (entries) {
+    entries.forEach(function (en) {
+      var card = en.target, svg = card.querySelector(".case-border");
+      var w = card.offsetWidth, h = card.offsetHeight;
+      svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+      svg.querySelector("path").setAttribute("d", handBox(w, h, card._seed));
+    });
+  }) : null;
+
+  root.querySelectorAll(".case").forEach(function (card, i) {
+    card._seed = 4100 + i * 37;
+    if (boxRO) boxRO.observe(card);
     function toggle() {
       var open = !card.classList.contains("is-open");
       card.classList.toggle("is-open", open);
