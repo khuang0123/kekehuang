@@ -91,6 +91,7 @@ window.FACETS = [
     color: "#fdf5d0",
     sig: "#c4920f", // signature colour on the white facet page: handwriting and the current tab
     outline: "#8f6c12", // outline of the name on the lens: deep honey
+    lip: "#ecc541", // the name on the lens, in lipstick: a deeper butter (sig reads brown there)
     status: "live"
   },
   {
