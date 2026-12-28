@@ -765,7 +765,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   list-style: none;
   display: grid;
   grid-auto-flow: column;
-  grid-auto-columns: minmax(6.6rem, 1fr);
+  grid-auto-columns: minmax(8.2rem, 1fr);
   max-width: calc(1240px - 2 * var(--pad));
   position: relative;
   margin: 0 auto;
@@ -797,15 +797,15 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .stop.is-on .stop-dot .trace { stroke: var(--sig, var(--accent)); opacity: 0.55; }
 .stop.stop-next .stop-dot .trace { display: none; }
 .stop-dot .ring { fill: none; stroke: var(--sig, currentColor); stroke-width: 1.1; opacity: 0; transition: opacity 0.3s; }
-.stop-name { font-size: 0.86rem; font-weight: 600; line-height: 1.2; color: rgba(var(--ink-rgb), 0.38); white-space: nowrap; }
-.stop-years { font-size: 0.74rem; letter-spacing: 0.02em; color: rgba(var(--ink-rgb), 0.3); white-space: nowrap; }
+.stop-name { font-family: var(--hand); font-size: 1.32rem; font-weight: 400; line-height: 1.15; color: rgba(var(--ink-rgb), 0.45); white-space: nowrap; }
+.stop-years { font-family: var(--hand); font-size: 1.02rem; letter-spacing: 0.02em; color: rgba(var(--ink-rgb), 0.3); white-space: nowrap; }
 .stop.is-on .stop-dot .fill { fill: var(--sig, var(--accent)); stroke: var(--sig, var(--accent)); }
 .stop.is-on .stop-name { color: var(--sig, var(--text)); }
 .stop.is-on .stop-years { color: rgba(var(--ink-rgb), 0.72); }
-.stop.is-current > a { transform: scale(1.22); }
+.stop.is-current > a { transform: scale(1.14); }
 .stop.is-current .stop-dot .ring { opacity: 0.85; }
 .stop.stop-next .stop-dot .fill { fill: #ffffff; stroke: var(--sig, var(--accent)); stroke-dasharray: 2.2 2.6; }
-.stop-next .stop-name { font-family: var(--hand); font-weight: 400; font-size: 1.12rem; line-height: 1; }
+.stop-next .stop-name { font-size: 1.32rem; }
 .stop > a:hover .stop-name { text-decoration: underline; text-underline-offset: 3px; }
 .stop-next > a:hover .stop-name { text-decoration: none; opacity: 0.75; }
 .stop > a:focus-visible { outline: 2px solid var(--sig, currentColor); outline-offset: 4px; border-radius: 6px; }
@@ -822,10 +822,9 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .job, .edu, .cta { scroll-margin-top: calc(var(--header-h, 64px) + var(--journey-h, 96px) + 1.2rem); }
 @media (max-width: 700px) {
   .journey { padding-top: 0.9rem; padding-bottom: 0.8rem; }
-  .journey ol { grid-auto-columns: minmax(5.6rem, 1fr); }
-  .stop-name { font-size: 0.78rem; }
-  .stop-years { font-size: 0.68rem; }
-  .stop-next .stop-name { font-size: 1rem; }
+  .journey ol { grid-auto-columns: minmax(8.4rem, 1fr); }
+  .stop-name, .stop-next .stop-name { font-size: 1.12rem; }
+  .stop-years { font-size: 0.9rem; }
 }
 
 /* Section headings on facet pages: her handwriting too */

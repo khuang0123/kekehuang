@@ -45,8 +45,8 @@ window.JOURNEY = [
   { label: "J.P. Morgan", years: "2022", match: "J.P. Morgan" },
   { label: "Brattle", years: "2023 – 2026", match: "The Brattle Group" },
   { label: "QYRO", years: "2026", match: "QYRO" },
-  { label: "Polsky Center", years: "2027 –", match: "UChicago Polsky Center for Entrepreneurship and Innovation" },
-  { label: "UChicago", years: "2026 – 2027", match: "The University of Chicago" }
+  { label: "UChicago", years: "2026 – 2027", match: "The University of Chicago" },
+  { label: "Polsky Center", years: "2027", match: "UChicago Polsky Center for Entrepreneurship and Innovation" }
 ];
 
 // Listed in the order the header tabs show them; each facet's place in the
