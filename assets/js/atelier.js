@@ -174,8 +174,15 @@
     );
   }
 
-  function neighbour(s, label, cls) {
-    return s ? '<a class="series-step ' + cls + '" href="' + seriesHref(s) + '"><span>' + label + "</span>" + quoted(s) + "</a>" : "<span></span>";
+  // the previous / next series, each on a small inventory card
+  function neighbour(s, label, cls, tilt) {
+    if (!s) return "<span></span>";
+    return '<a class="inv-card series-step ' + cls + '" href="' + seriesHref(s) + '" style="--tilt:' + tilt + 'deg">' +
+      '<span class="inv-hole" aria-hidden="true"></span>' +
+      '<span class="inv-top"><span class="inv-label">' + label + "</span></span>" +
+      '<span class="inv-table"><span class="inv-row">' + field("Collection", esc(s.title), "inv-grow") + "</span>" +
+      '<span class="inv-row">' + field("Year", esc(s.year), "inv-grow") + field("Inventory N°", invNo(s), "inv-grow") + "</span></span>" +
+    "</a>";
   }
 
   function renderSeries(el) {
@@ -198,8 +205,8 @@
       "</div>" +
       '<div class="series-row" style="--ar:' + AR + '">' + s.looks.map(function (l, k) { return look(s, l, k + 1); }).join("") + "</div>" +
       '<nav class="series-steps" aria-label="Other series">' +
-        neighbour(SERIES[i - 1], "← Previous series", "is-prev") +
-        neighbour(SERIES[i + 1], "Next series →", "is-next") +
+        neighbour(SERIES[i - 1], "← Previous series", "is-prev", -1.2) +
+        neighbour(SERIES[i + 1], "Next series →", "is-next", 1) +
       "</nav>";
     el.querySelectorAll(".series-look").forEach(carousel);
   }
