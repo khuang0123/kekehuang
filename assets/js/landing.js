@@ -221,6 +221,35 @@
     arcSvg.innerHTML = "";
     var defs = document.createElementNS(NS, "defs");
     arcSvg.appendChild(defs);
+    // oil pastel on glass: wobbly crayon edges, waxy grain with gaps where the glass
+    // shows through, tiny highlights where the wax catches light, a faint shadow behind
+    var u = fs / 50; // filter sizes follow the lettering
+    defs.innerHTML =
+      '<filter id="pastel-glass" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">' +
+        // the crayon's edge: gently uneven, not jagged
+        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.16 / u).toFixed(3) + '" numOctaves="2" seed="4" result="rough"/>' +
+        '<feDisplacementMap in="SourceGraphic" in2="rough" scale="' + (2.6 * u).toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="wob"/>' +
+        // waxy streaks: long, soft grain; the glass shows through only where the wax skipped
+        '<feTurbulence type="fractalNoise" baseFrequency="' + (0.4 / u).toFixed(3) + ' ' + (0.09 / u).toFixed(3) + '" numOctaves="3" seed="11" result="grain"/>' +
+        '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 0 0 7.4" result="holes"/>' +
+        '<feComposite in="wob" in2="holes" operator="in" result="wax"/>' +
+        // the wax is heavier in some strokes than others: lighter and darker streaks
+        '<feColorMatrix in="grain" type="matrix" values="0.55 0 0 0 0.72  0.55 0 0 0 0.72  0.55 0 0 0 0.72  0 0 0 0 1" result="tone"/>' +
+        '<feBlend in="wax" in2="tone" mode="multiply" result="toned"/>' +
+        '<feComposite in="toned" in2="wax" operator="in" result="body"/>' +
+        '<feComposite in="body" in2="wax" operator="arithmetic" k1="0" k2="0.55" k3="0.45" k4="0" result="waxy"/>' +
+        // a soft sheen where the wax catches the light
+        '<feSpecularLighting in="grain" surfaceScale="' + (1.1 * u).toFixed(2) + '" specularConstant="0.55" specularExponent="22" lighting-color="#ffffff" result="spec">' +
+          '<feDistantLight azimuth="235" elevation="58"/>' +
+        '</feSpecularLighting>' +
+        '<feComposite in="spec" in2="wax" operator="in" result="specIn"/>' +
+        '<feComposite in="specIn" in2="waxy" operator="arithmetic" k1="0" k2="0.16" k3="1" k4="0" result="lit"/>' +
+        // it sits on the glass: a faint shadow just behind
+        '<feGaussianBlur in="wax" stdDeviation="' + (1.3 * u).toFixed(2) + '" result="soft"/>' +
+        '<feOffset in="soft" dx="' + (1.2 * u).toFixed(2) + '" dy="' + (1.8 * u).toFixed(2) + '" result="drop"/>' +
+        '<feColorMatrix in="drop" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.08  0 0 0 0 0.05  0 0 0 0.26 0" result="shadow"/>' +
+        '<feMerge><feMergeNode in="shadow"/><feMergeNode in="lit"/></feMerge>' +
+      '</filter>';
     arcGroups = [];
     var worst = 0;
 
@@ -259,6 +288,10 @@
         tp.setAttribute("text-anchor", "middle");
         tp.textContent = text;
         t.appendChild(tp);
+        // the outline: the same words underneath in a darker pastel, drawn thicker
+        var back = t.cloneNode(true);
+        back.setAttribute("class", "arc-outline");
+        g.appendChild(back);
         g.appendChild(t);
         // room inside the quarter, at the glyphs' widest radius
         var room = (Math.PI / 2) * (q.top ? r : r - cap) - 2 * gap;
