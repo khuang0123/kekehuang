@@ -386,6 +386,34 @@
   });
   parts.forEach(function (p) { p.el.classList.add("focus-part"); });
   var currentKey = null;
+  // A click on a stop jumps to its entry and keeps that entry current until you scroll yourself
+  // (a short entry, like Polsky's, would otherwise hand over to the next one straight away).
+  var locked = null;
+  function unlock() { locked = null; }
+  ["wheel", "touchstart", "keydown", "mousedown"].forEach(function (t) {
+    window.addEventListener(t, function (e) {
+      if (t === "mousedown" && strip && strip.contains(e.target)) return;
+      unlock();
+    }, { passive: true });
+  });
+  if (strip) strip.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    var target = document.getElementById(a.getAttribute("href").slice(1));
+    if (!target) return;
+    e.preventDefault();
+    var part = null;
+    parts.forEach(function (p) { if (!part && (p.el === target || p.el.contains(target))) part = p; });
+    var gap = (header ? header.offsetHeight : 0) + strip.offsetHeight + 20;
+    var to = target.classList.contains("edu") ? target.closest("section") || target : target; // schools: show the Education title too
+    var y = to.getBoundingClientRect().top + window.scrollY - gap;
+    y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - window.innerHeight));
+    locked = part;
+    currentKey = null; // repaint now
+    spy();
+    window.scrollTo({ top: y, behavior: "smooth" });
+    if (history.replaceState) history.replaceState(null, "", "#" + target.id);
+  });
   function spy() {
     if (!strip) return;
     drawLead(strip);
@@ -396,6 +424,7 @@
     parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) cur = p; });
     // at the very bottom the last part counts even if it never reaches the middle
     if (parts.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = parts[parts.length - 1];
+    if (locked) cur = locked;
     var key = cur ? cur.key : null;
     if (key === currentKey) return;
     currentKey = key;
