@@ -36,6 +36,19 @@ window.PROFILE = {
   schools: ["The University of Chicago", "Vanderbilt University"]
 };
 
+// The timeline strip at the top of every sector page, left to right.
+// `match` is the company or school name exactly as written in content/<facet>.js:
+// a stop is highlighted on the pages that list it (a page can also set `journey: [names]`).
+window.JOURNEY = [
+  { label: "Vanderbilt", years: "2019 – 2023", match: "Vanderbilt University" },
+  { label: "Deloitte Digital", years: "2020 – 2021", match: "Deloitte Digital" },
+  { label: "J.P. Morgan", years: "2022", match: "J.P. Morgan" },
+  { label: "Brattle", years: "2023 – 2026", match: "The Brattle Group" },
+  { label: "QYRO", years: "2026", match: "QYRO" },
+  { label: "Polsky Center", years: "2027 –", match: "UChicago Polsky Center for Entrepreneurship and Innovation" },
+  { label: "UChicago", years: "2026 – 2027", match: "The University of Chicago" }
+];
+
 // Listed in the order the header tabs show them; each facet's place in the
 // kaleidoscope is set by its own `lens`, not by this order.
 window.FACETS = [

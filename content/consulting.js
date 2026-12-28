@@ -9,5 +9,7 @@ window.SiteContent.consulting = {
   headline: "Hard questions, *clear answers*.",
   teaser:
     "Three years of economic consulting at The Brattle Group across 20 engagements, plus digital strategy " +
-    "work at Deloitte Digital. The full story for this facet is coming soon."
+    "work at Deloitte Digital. The full story for this facet is coming soon.",
+  // stops lit in the timeline strip (no experience list yet)
+  journey: ["Vanderbilt University", "Deloitte Digital", "The Brattle Group", "The University of Chicago"]
 };

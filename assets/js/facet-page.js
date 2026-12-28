@@ -57,9 +57,36 @@
     );
   }
 
+  // anchor id for a job or school, so its stop in the timeline strip can jump to it
+  function anchorId(name) { return "at-" + String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
+
+  // The timeline strip: the same stops on every sector page, with this page's lit up
+  function journey() {
+    var stops = window.JOURNEY || [];
+    if (!stops.length) return "";
+    var onPage = {};
+    (data.experience || []).forEach(function (j) { onPage[j.company] = true; });
+    (data.education || []).forEach(function (e) { onPage[e.school] = true; });
+    var lit = data.journey || null;
+    return (
+      '<nav class="journey" aria-label="My path so far"><ol>' +
+      stops.map(function (s) {
+        var on = lit ? lit.indexOf(s.match) !== -1 : !!onPage[s.match];
+        var inner = '<span class="stop-dot" aria-hidden="true"></span>' +
+          '<span class="stop-name">' + esc(s.label) + "</span>" +
+          '<span class="stop-years">' + esc(s.years) + "</span>";
+        // a lit stop that has its own entry on this page jumps to it
+        var body = on && onPage[s.match] ? '<a href="#' + anchorId(s.match) + '">' + inner + "</a>" : "<span>" + inner + "</span>";
+        return '<li class="stop' + (on ? " is-on" : "") + '">' + body + "</li>";
+      }).join("") +
+      "</ol></nav>"
+    );
+  }
+
   function hero(extra) {
     return (
-      '<section class="hero hero-story">' +
+      '<section class="hero hero-story has-journey">' +
+      journey() +
       '<div class="hero-copy" data-reveal>' +
       eyebrow(facet.label) +
       "<h1>" + rich(facet.note || data.headline || facet.label) + "</h1>" +
@@ -125,7 +152,7 @@
           return projectCard(c.title, c.tools ? c.tools.split(" · ") : [], c.bullets, "h4");
         }).join("");
         return (
-          '<li class="job" data-reveal>' +
+          '<li class="job" id="' + anchorId(job.company) + '" data-reveal>' +
           '<ul class="job-roles">' + roles + "</ul>" +
           '<div class="job-body">' +
           '<h3 class="job-company">' +
@@ -183,7 +210,7 @@
       (data.education || []).map(function (e) {
         var courses = (e.courses || []).map(function (c) { return '<li class="chip">' + esc(c) + "</li>"; }).join("");
         return (
-          '<article class="edu" data-reveal>' +
+          '<article class="edu" id="' + anchorId(e.school) + '" data-reveal>' +
           (e.logo ? '<img class="edu-logo" src="' + ROOT + esc(e.logo) + '" alt="' + esc(e.school) + ' logo" width="64" height="64" loading="lazy">' : "") +
           '<div class="edu-text">' +
           "<h3>" + esc(e.school) + "</h3>" +
