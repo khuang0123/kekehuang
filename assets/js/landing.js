@@ -224,8 +224,10 @@
     // lipstick on glass: smooth creamy strokes with soft drag streaks, colour
     // built up a little darker at the edges, a soft satin sheen, a faint shadow behind
     var u = fs / 50; // filter sizes follow the lettering
-    defs.innerHTML =
-      '<filter id="pastel-glass" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">' +
+    // one look at rest (matte, satin) and a shiny one for the hovered name
+    function lipstick(id, sh) {
+      return (
+      '<filter id="' + id + '" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">' +
         // the stroke's edge: smooth, just slightly uneven
         '<feTurbulence type="fractalNoise" baseFrequency="' + (0.12 / u).toFixed(3) + '" numOctaves="1" seed="4" result="rough"/>' +
         '<feDisplacementMap in="SourceGraphic" in2="rough" scale="' + (1.8 * u).toFixed(2) + '" xChannelSelector="R" yChannelSelector="G" result="ink"/>' +
@@ -242,19 +244,24 @@
         '<feColorMatrix in="rim" type="matrix" values="0.62 0 0 0 0  0 0.62 0 0 0  0 0 0.62 0 0  0 0 0 0.7 0" result="rimDark"/>' +
         // a soft satin sheen (matte, not wet) along each stroke
         '<feGaussianBlur in="ink" stdDeviation="' + (1.4 * u).toFixed(2) + '" result="bump"/>' +
-        '<feSpecularLighting in="bump" surfaceScale="' + (3 * u).toFixed(2) + '" specularConstant="0.75" specularExponent="9" lighting-color="#ffffff" result="spec">' +
+        '<feSpecularLighting in="bump" surfaceScale="' + (sh.scale * u).toFixed(2) + '" specularConstant="' + sh.c + '" specularExponent="' + sh.exp + '" lighting-color="#ffffff" result="spec">' +
           '<feDistantLight azimuth="225" elevation="42"/>' +
         '</feSpecularLighting>' +
         '<feComposite in="spec" in2="ink" operator="in" result="shine"/>' +
         '<feMerge result="lips"><feMergeNode in="cream"/><feMergeNode in="rimDark"/></feMerge>' +
-        '<feComposite in="shine" in2="lips" operator="arithmetic" k1="0" k2="0.22" k3="1" k4="0" result="lit"/>' +
+        '<feComposite in="shine" in2="lips" operator="arithmetic" k1="0" k2="' + sh.k + '" k3="1" k4="0" result="lit"/>' +
         '<feComposite in="lit" in2="ink" operator="in" result="glossy"/>' +
         // it sits on the glass: a faint shadow just behind
         '<feGaussianBlur in="ink" stdDeviation="' + (1.3 * u).toFixed(2) + '" result="soft"/>' +
         '<feOffset in="soft" dx="' + (1 * u).toFixed(2) + '" dy="' + (1.6 * u).toFixed(2) + '" result="drop"/>' +
         '<feColorMatrix in="drop" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.06  0 0 0 0 0.05  0 0 0 0.22 0" result="shadow"/>' +
         '<feMerge><feMergeNode in="shadow"/><feMergeNode in="glossy"/></feMerge>' +
-      '</filter>';
+      '</filter>'
+      );
+    }
+    defs.innerHTML =
+      lipstick("pastel-glass", { scale: 3, c: 0.75, exp: 9, k: 0.22 }) +
+      lipstick("lip-gloss", { scale: 6, c: 1.25, exp: 26, k: 0.95 });
     arcGroups = [];
     var worst = 0;
 

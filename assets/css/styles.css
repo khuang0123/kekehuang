@@ -354,12 +354,10 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   transition: opacity 0.4s, stroke-width 0.3s;
 }
 .pane.has-active .arc-name:not(.is-active) { opacity: 0.45; }
-/* the selected facet's name goes bold: the handwriting has no bold weight, so
-   its letters are traced round in the same ink to thicken them */
-.arc-name.is-active { stroke-width: 2.6px; }
 /* lipstick goes on thick: every letter traced round in its own colour */
 .arc-name text { stroke-width: 0.075em; }
-.arc-name.is-active text { stroke-width: calc(0.075em + 3px); }
+/* the hovered name turns glossy instead of bolder */
+.arc-name.is-active { filter: url(#lip-gloss); }
 /* each name looks written in lipstick on the glass (filter built in landing.js) */
 .arc-name { filter: url(#pastel-glass); }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
