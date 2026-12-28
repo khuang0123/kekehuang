@@ -125,7 +125,7 @@
     el.innerHTML = years.map(function (y) {
       return (
         '<section class="year-group" aria-labelledby="year-' + esc(y) + '">' +
-          '<h2 class="year-title" id="year-' + esc(y) + '" data-reveal>' + esc(y) + "</h2>" +
+          '<h2 class="year-title" id="year-' + esc(y) + '" data-reveal><span class="year-tape"><span class="stamp">' + esc(y) + "</span></span></h2>" +
           '<div class="series-grid">' + SERIES.filter(function (s) { return s.year === y; }).map(card).join("") + "</div>" +
         "</section>"
       );
