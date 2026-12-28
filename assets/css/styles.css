@@ -819,6 +819,10 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   padding-top: clamp(1.5rem, 4vw, 2.5rem);
   padding-bottom: clamp(3rem, 14vh, 9rem); /* sits a little above the middle */
 }
+/* one part at a time: everything but the part you're reading is very dim (filter, so the reveal-on-scroll opacity is left alone) */
+.focus-part { transition: filter 0.5s ease; }
+.focus-part.is-dim { filter: opacity(0.14); }
+@media (prefers-reduced-motion: reduce) { .focus-part { transition: none; } }
 .job, .edu, .cta { scroll-margin-top: calc(var(--header-h, 64px) + var(--journey-h, 96px) + 1.2rem); }
 @media (max-width: 700px) {
   .journey { padding-top: 0.9rem; padding-bottom: 0.8rem; }

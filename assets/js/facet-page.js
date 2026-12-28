@@ -359,21 +359,45 @@
     de.setProperty("--journey-h", (strip ? strip.offsetHeight : 0) + "px");
     drawLine(strip);
   }
-  var entries = Array.prototype.slice.call(root.querySelectorAll(".job[id], .edu[id], .cta[id]"));
+  // The page reads one part at a time: the part you're on is clear and the rest is very dim. A part
+  // stays current until the next one reaches the middle of the screen (by then the last is mostly read).
+  // Parts: the intro, the Experience heading, each job, then every other section whole.
+  var blocks = [];
+  Array.prototype.forEach.call(root.children, function (sec) {
+    if (sec === strip) return;
+    if (sec.querySelector(".timeline")) {
+      blocks.push(Array.prototype.filter.call(sec.children, function (c) { return !c.classList.contains("timeline"); }));
+      Array.prototype.forEach.call(sec.querySelectorAll(".job"), function (j) { blocks.push([j]); });
+    } else {
+      blocks.push([sec]);
+    }
+  });
+  blocks.forEach(function (b) { b.forEach(function (el) { el.classList.add("focus-part"); }); });
+  var currentBlock = null;
   var currentStop = null;
   function spy() {
     if (!strip) return;
     drawLead(strip);
     strip.classList.toggle("is-stuck", window.scrollY > 4);
     var top = strip.getBoundingClientRect().bottom;
-    var line = top + (window.innerHeight - top) * 0.35; // a reading line a third of the way down what's visible
-    var hit = null;
-    entries.forEach(function (el) {
-      var r = el.getBoundingClientRect();
-      if (!hit && r.top <= line && r.bottom >= line) hit = el;
-    });
-    // at the very bottom the closing section counts even if it never reaches the line
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4 && root.querySelector(".cta[id]")) hit = root.querySelector(".cta[id]");
+    var line = top + (window.innerHeight - top) * 0.5; // the middle of what's visible under the strip
+    var block = blocks[0];
+    blocks.forEach(function (b) { if (b[0].getBoundingClientRect().top <= line) block = b; });
+    // at the very bottom the last part counts even if it never reaches the middle
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) block = blocks[blocks.length - 1];
+    if (block !== currentBlock) {
+      blocks.forEach(function (b) { b.forEach(function (el) { el.classList.toggle("is-dim", b !== block); }); });
+      currentBlock = block;
+    }
+    // the stop for the current part: its job, the closing section, or the school under the line
+    var hit = null, el = block && block[0];
+    if (el && el.id) hit = el;
+    else if (el && el.querySelector(".edu[id]")) {
+      Array.prototype.forEach.call(el.querySelectorAll(".edu[id]"), function (e) {
+        var r = e.getBoundingClientRect();
+        if (!hit && r.bottom >= line) hit = e;
+      });
+    }
     var stop = hit ? strip.querySelector('[data-anchor="' + hit.id + '"]') : null;
     if (stop === currentStop) return;
     if (currentStop) currentStop.classList.remove("is-current");
