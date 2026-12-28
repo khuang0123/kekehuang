@@ -17,7 +17,7 @@ window.HER_TRIPLETS = [
     slug: "snow-stains",
     title: "Snow Stains",
     year: "2026",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     statement:
       "In Mandarin Chinese, blood is often mispronounced as snow. There seems to be a gothic instinct in " +
       "treating the two mediums of life motions as one.",
@@ -40,7 +40,7 @@ window.HER_TRIPLETS = [
     slug: "earthlings",
     title: "Earthlings",
     year: "2026",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     statement:
       "They name themselves Earthlings. Highly intelligent species with high genetic resemblance. Coded by " +
       "the same source of life. Hard wired by each other’s presence. Cohabitation and codependency are the " +
@@ -66,7 +66,7 @@ window.HER_TRIPLETS = [
     slug: "blooming",
     title: "Blooming",
     year: "2026",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     statement:
       "To bloom is to tip toe into revealing and exposing. To feel the cure and lure from reflected lights. " +
       "To be nourished, to be blinded. To wait for an exclamatory harvest, to hope for an elegant goodbye. " +
@@ -91,7 +91,7 @@ window.HER_TRIPLETS = [
     title: "Persona Maze",
     year: "2025",
     note: "(“Omen” 2023 reimagined)",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     statement:
       "A series inspired by Dune. Reimagining the “cross-breed” of Bene Gesserit and the Harkonnens.",
     looks: [
@@ -113,7 +113,7 @@ window.HER_TRIPLETS = [
     slug: "samsara",
     title: "Samsara",
     year: "2025",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     looks: [
       {
         figureAlt: "a short cream-and-white paper dress folded diagonally from one shoulder, with a white lapel at the chest and folded points at the hem, with a beaded rust-red headpiece, cuff and anklets.",
@@ -133,7 +133,7 @@ window.HER_TRIPLETS = [
     slug: "sinking-in-dawn",
     title: "Sinking in Dawn",
     year: "2025",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     looks: [
       {
         figureAlt: "a long slate-blue paper dress with a folded collar at the neck and angular panels layered down the body to a pointed, asymmetric hem, with blue slicked-back hair, earrings and strapped shoes.",
@@ -153,7 +153,7 @@ window.HER_TRIPLETS = [
     slug: "abandoned-lake",
     title: "What Happens to an Abandoned Lake?",
     year: "2025",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     looks: [
       {
         figureAlt: "a short lilac paper dress folded in one long column from a high collar, gathering into an angular, boxy fold at one hip, with a violet scribbled halo and ribbon-tied shoes.",
@@ -173,7 +173,7 @@ window.HER_TRIPLETS = [
     slug: "midas-of-the-forest",
     title: "Midas of the Forest",
     year: "2025",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     looks: [
       {
         figureAlt: "a moss-green paper midi dress flecked with gold leaf, with a fan of pleats across the neckline, a folded cuff on one arm and pleats gathered at the waist that flare into a wide skirt, with rust swept-up hair, drop earrings and wavy laced sandals.",
@@ -193,7 +193,7 @@ window.HER_TRIPLETS = [
     slug: "petal-shell",
     title: "Petal Shell",
     year: "2024",
-    medium: "Origami",
+    medium: "Origami, digital illustration",
     looks: [
       {
         figureAlt: "a long one-shoulder peach paper dress with a boxy folded panel across the chest and a skirt split into two pointed, overlapping hems, with oxblood swept-up hair, drop earrings and strapped shoes.",

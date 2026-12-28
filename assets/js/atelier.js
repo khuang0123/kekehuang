@@ -42,14 +42,13 @@
   function invNo(s) { return two(SERIES.length - SERIES.indexOf(s)); } // the oldest series is N° 01
   function invHead(s) {
     return '<span class="inv-hole" aria-hidden="true"></span>' +
-      '<span class="inv-top"><span class="inv-mark">her triplets</span>' +
-      '<span class="inv-no">Inventory N°<span class="inv-value">' + invNo(s) + "</span></span></span>";
+      '<span class="inv-top"><span class="inv-no"><span class="inv-label">Inventory N°</span><span class="inv-value">' + invNo(s) + "</span></span></span>";
   }
   function invTable(s, extra) {
     return '<span class="inv-table">' +
       '<span class="inv-row">' + field("Collection", esc(s.title) + (s.note ? ' <span class="inv-note">' + esc(s.note) + "</span>" : ""), "inv-grow") + "</span>" +
-      '<span class="inv-row">' + field("Designer", "Keke Huang", "inv-grow") + field("Year", esc(s.year)) + "</span>" +
-      '<span class="inv-row">' + field("Medium", esc(s.medium || "").toLowerCase(), "inv-grow") + field("Looks", String(s.looks.length)) + "</span>" +
+      '<span class="inv-row">' + field("Medium", esc(s.medium || "").toLowerCase(), "inv-grow") + "</span>" +
+      '<span class="inv-row">' + field("Year", esc(s.year), "inv-grow") + field("Looks", String(s.looks.length), "inv-grow") + "</span>" +
       (extra || "") +
     "</span>";
   }

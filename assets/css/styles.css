@@ -3,6 +3,12 @@
    ========================================================================== */
 
 /* My handwriting, made into a font from a photo of my alphabet (tools/build_hand_font.py) */
+/* Fashion pages: a typewriter face for everything typed on the inventory cards, and two
+   sans faces for the rubber stamps on the intro (all SIL Open Font License) */
+@font-face { font-family: "Overpass Mono"; src: url("../fonts/overpass-mono-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Overpass Mono"; src: url("../fonts/overpass-mono-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Archivo Black"; src: url("../fonts/archivo-black.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Jost"; src: url("../fonts/jost-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
 @font-face {
   font-family: "Keke Hand";
   src: url("../fonts/keke-hand.woff2?v=2") format("woff2"); /* bump ?v= after rebuilding the font */
@@ -33,7 +39,7 @@
   --cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 L25 9.6 L9.6 25 Z' fill='%23ffe27a' fill-opacity='.7' stroke='%23d9a91c' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;
 }
 /* The fashion pages are set like an archive's printed inventory card: a tight Helvetica-style grotesque. */
-body.atelier { --serif: "Helvetica Neue", Helvetica, Arial, sans-serif; --sans: var(--serif); }
+body.atelier { --serif: "Helvetica Neue", Helvetica, Arial, sans-serif; --sans: var(--serif); --type: "Overpass Mono", "Courier New", monospace; }
 
 *,
 *::before,
@@ -1270,7 +1276,18 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 
 /* The atelier is white all the way down, even past the ends of the page */
 html:has(body.atelier), body.atelier { background: #fff; }
-.atelier-hero h1 { font-size: clamp(3rem, 8vw, 6.5rem); }
+/* the intro is stamped in ink: logo, name and the rights line */
+.stamp-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.stamp { color: #26262a; filter: url(#stamp); }
+.atelier-hero .brand-title {
+  font-family: "Archivo Black", var(--sans);
+  font-weight: 400;
+  font-size: clamp(2.8rem, 7.4vw, 6rem);
+  line-height: 0.95;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  rotate: -1.2deg;
+}
 
 /* The brand: logo on top, everything centred on the page */
 .brand-hero {
@@ -1307,18 +1324,22 @@ html:has(body.atelier), body.atelier { background: #fff; }
 .brand-cue:hover { color: #000; }
 /* the logo links to Instagram */
 .brand-logo-link { flex: none; display: block; border-radius: 50%; }
-.brand-logo-link .brand-logo { display: block; transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease); }
-.brand-logo-link:hover .brand-logo { transform: translateY(-3px) scale(1.03); box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.5); }
+.brand-logo-link .brand-logo { display: block; transition: transform 0.4s var(--ease); }
+.brand-logo-link:hover .brand-logo { transform: rotate(-4deg) scale(1.03); }
 .brand-logo-link:focus-visible { outline: 2px solid #000; outline-offset: 6px; }
 .brand-logo {
   flex: none;
   width: clamp(130px, 14vw, 190px);
   height: auto;
   border-radius: 50%;
-  box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.45);
 }
+.stamp-logo { filter: url(#stamp-logo); rotate: 3deg; }
 .brand-copy { display: flex; flex-direction: column; align-items: center; text-wrap: balance; }
-.brand-line { line-height: 1.45; margin-top: 1rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.3rem); color: rgba(var(--ink-rgb), 0.8); }
+/* typed lines in the typewriter face, the name in Keke's hand */
+.brand-type { font-family: var(--type); font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; }
+.brand-by { margin-top: 1.3rem; font-size: clamp(0.85rem, 1.1vw, 0.98rem); color: #1b1b22; }
+.brand-hand { font-family: var(--hand); font-size: 1.9em; letter-spacing: 0; margin-left: 0.15em; }
+.brand-line { line-height: 1.6; margin-top: 0.6rem; font-size: clamp(0.8rem, 1.05vw, 0.92rem); color: rgba(var(--ink-rgb), 0.85); }
 /* the pencil ground line from one of the sketches: its two halves flank the
    tagline, drawn in left to right as if one stroke passes behind the words.
    On narrow screens the whole stroke sits under the tagline instead. */
@@ -1347,7 +1368,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
   animation: stroke-draw 1.6s cubic-bezier(0.6, 0, 0.3, 1) 0.5s both;
 }
 @keyframes stroke-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
-.brand-rights { margin-top: 1.7rem; font-size: clamp(0.82rem, 1.1vw, 0.95rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #000; }
+.brand-rights { margin-top: 1.1rem; font-family: "Jost", var(--sans); font-size: clamp(0.95rem, 1.45vw, 1.2rem); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; rotate: -0.6deg; }
 
 /* ---------- The series overview: inventory cards, three to a row ---------- */
 .series-index { max-width: 1480px; padding-top: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: var(--header-h, 76px); }
@@ -1403,9 +1424,8 @@ a.inv-card:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
   background: #fff;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.07);
 }
-.inv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin: 1rem 0 0.75rem; }
-.inv-mark { font-weight: 700; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 0.9; letter-spacing: -0.055em; }
-.inv-no { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.66rem; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
+.inv-top { display: flex; justify-content: flex-end; align-items: flex-end; margin: 0.35rem 0 0.55rem; }
+.inv-no { display: flex; align-items: baseline; gap: 0.5rem; white-space: nowrap; }
 .inv-no .inv-value { font-size: 1.2rem; }
 .inv-table { display: flex; flex-direction: column; border: 1px solid #1e1e1e; }
 .inv-row { display: flex; }
@@ -1413,16 +1433,17 @@ a.inv-card:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
 .inv-cell { display: flex; align-items: flex-end; gap: 0.55rem; min-width: 0; min-height: 2.35rem; padding: 0.2rem 0.5rem 0.25rem; }
 .inv-cell + .inv-cell { border-left: 1px solid #1e1e1e; }
 .inv-grow { flex: 1 1 auto; }
-.inv-label { flex: none; padding-bottom: 0.12rem; font-size: 0.58rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; text-transform: uppercase; }
+/* everything typed on the card is in the typewriter face */
+.inv-label { flex: none; padding-bottom: 0.14rem; font-family: var(--type); font-size: 0.6rem; font-weight: 600; line-height: 1.4; letter-spacing: 0.08em; text-transform: uppercase; }
 .inv-value { min-width: 0; font-family: var(--hand); font-size: clamp(1.05rem, 1.45vw, 1.28rem); line-height: 1.15; color: #1b1b22; overflow-wrap: anywhere; }
 .inv-note { display: inline-block; font-size: 0.74em; opacity: 0.7; } /* wraps to the next line as a whole */
 /* the box the polaroid is clipped into */
-.inv-ref { position: relative; display: flex; justify-content: center; margin-top: 0.75rem; padding: 1.5rem 1rem 2.3rem; border: 1px solid #1e1e1e; }
+.inv-ref { position: relative; display: flex; justify-content: center; margin-top: 0.75rem; padding: 1.1rem 0.8rem 2.1rem; border: 1px solid #1e1e1e; }
 .inv-ref-label { position: absolute; left: 0.5rem; bottom: 0.35rem; padding: 0; }
 
 /* A polaroid: thin margins, a deep one at the foot, on slightly toothy stock.
    Hovering the card turns it over to the series statement written on its back. */
-.inv-ref .polaroid { position: relative; display: block; width: 64%; rotate: var(--tilt, 0deg); perspective: 1400px; }
+.inv-ref .polaroid { position: relative; display: block; width: 84%; rotate: var(--tilt, 0deg); perspective: 1400px; }
 .pol-flip { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.85s var(--ease); }
 .pol-front, .pol-back { display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
 .pol-front, .pol-back, .series-look.polaroid {
@@ -1456,10 +1477,9 @@ a.inv-card:hover .pol-flip, a.inv-card:focus-visible .pol-flip { transform: rota
 
 /* the series page: one wide card, with the statement written into a Notes row */
 .inv-wide { max-width: 48rem; margin-bottom: clamp(3rem, 7vw, 5rem); padding: clamp(1.3rem, 2.6vw, 1.9rem) clamp(1.1rem, 2.4vw, 1.8rem) clamp(1.1rem, 2.4vw, 1.7rem); }
-.inv-wide .inv-mark { font-size: clamp(1.6rem, 3vw, 2.3rem); }
 .inv-wide .inv-value { font-size: clamp(1.25rem, 2vw, 1.6rem); }
 .inv-wide .inv-cell { min-height: 2.9rem; }
-.inv-wide .inv-label { font-size: 0.64rem; }
+.inv-wide .inv-label { font-size: 0.68rem; }
 .inv-notes { flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.45rem 0.6rem 0.8rem; }
 .inv-wide .inv-notes .inv-value { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.35; }
 

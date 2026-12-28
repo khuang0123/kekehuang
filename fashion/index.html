@@ -6,29 +6,56 @@
   <title>Her Triplets: Fashion Design | Keke Huang</title>
   <meta name="description" content="Her Triplets: original fashion design in origami by Keke Huang. Three pieces, one paper, styled with hand-sketches for each series. Browse every series.">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" href="../assets/img/favicon-32.png?v=224" sizes="32x32" type="image/png">
-  <link rel="icon" href="../assets/img/favicon-96.png?v=224" sizes="96x96" type="image/png">
-  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=224">
+  <link rel="icon" href="../assets/img/favicon-32.png?v=226" sizes="32x32" type="image/png">
+  <link rel="icon" href="../assets/img/favicon-96.png?v=226" sizes="96x96" type="image/png">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png?v=226">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="../assets/css/styles.css?v=224">
+  <link rel="stylesheet" href="../assets/css/styles.css?v=226">
 </head>
 <body class="facet-page atelier" data-root="../">
   <header class="site-header" id="site-header"></header>
+  <!-- Rubber-stamp ink: edges roughened, the ink worn in specks and patches.
+       "stamp" inks text; "stamp-logo" first turns the logo's dark parts into ink. -->
+  <svg class="stamp-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="stamp" x="-4%" y="-10%" width="108%" height="120%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="SourceGraphic" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="9" result="grain"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="2" result="patch"/>
+        <feComposite in="grain" in2="patch" operator="arithmetic" k1="0" k2="0.75" k3="0.6" k4="0" result="wear"/>
+        <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 3.15" result="holes"/>
+        <feComposite in="rough" in2="holes" operator="in"/>
+      </filter>
+      <filter id="stamp-logo" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.16  0 0 0 0 0.17  -1.25 -2.4 -0.5 0 2.3" result="ink"/>
+        <feComposite in="ink" in2="SourceAlpha" operator="in" result="inked"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4" result="warp"/>
+        <feDisplacementMap in="inked" in2="warp" scale="3" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="5" result="grain"/>
+        <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="8" result="patch"/>
+        <feComposite in="grain" in2="patch" operator="arithmetic" k1="0" k2="0.75" k3="0.6" k4="0" result="wear"/>
+        <feColorMatrix in="wear" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.4 0 0 0 3.15" result="holes"/>
+        <feComposite in="rough" in2="holes" operator="in"/>
+      </filter>
+    </defs>
+  </svg>
 
   <main>
     <section class="hero atelier-hero brand-hero" data-reveal>
       <a class="brand-logo-link" href="https://www.instagram.com/her_triplets/" target="_blank" rel="noopener"
          aria-label="Her Triplets on Instagram (opens in a new tab)" title="Her Triplets on Instagram">
-        <img class="brand-logo" src="../assets/fashion/her-triplets-logo.webp" width="640" height="640"
+        <img class="brand-logo stamp-logo" src="../assets/fashion/her-triplets-logo.webp" width="640" height="640"
              alt="Her Triplets logo: an origami-style egg cracking open, with peacock feathers rising from it and a hand and tail curling around it.">
       </a>
       <div class="brand-copy">
-        <h1>Her Triplets</h1>
-        <p class="brand-rights">Original fashion design in origami ©&nbsp;2014</p>
+        <h1 class="brand-title stamp">Her Triplets</h1>
+        <p class="brand-rights stamp">Original fashion design in origami ©&nbsp;2014</p>
+        <p class="brand-by"><span class="brand-type">by</span> <span class="brand-hand">Keke Huang</span></p>
         <p class="brand-line">
           <img class="brand-z brand-z-left" src="../assets/fashion/brand-stroke-left.webp" width="245" height="58" alt="">
-          <span>Three pieces, one paper, styled with hand-sketches for each series.</span>
+          <span class="brand-type">Three pieces, one paper, styled with hand-sketches for each series.</span>
           <img class="brand-z brand-z-right" src="../assets/fashion/brand-stroke-right.webp" width="259" height="58" alt="">
         </p>
         <img class="brand-stroke" src="../assets/fashion/brand-stroke.webp" width="534" height="74" alt="">
@@ -50,10 +77,10 @@
 
   <footer class="site-footer" id="site-footer"></footer>
 
-  <script src="../assets/js/facets.js?v=224"></script>
-  <script src="../assets/js/site.js?v=224"></script>
-  <script src="../content/fashion.js?v=224"></script>
-  <script src="../assets/js/atelier.js?v=224"></script>
+  <script src="../assets/js/facets.js?v=226"></script>
+  <script src="../assets/js/site.js?v=226"></script>
+  <script src="../content/fashion.js?v=226"></script>
+  <script src="../assets/js/atelier.js?v=226"></script>
   <script>
     (function () {
       Site.setAccent(ATELIER.color);
