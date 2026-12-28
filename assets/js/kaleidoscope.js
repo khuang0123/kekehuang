@@ -7,6 +7,9 @@
  * colour i swell while the others dim (used to preview a facet on hover).
  * `light: true` backlights the glass with white light (coloured pieces filter
  * the light, like a kaleidoscope pointed at a lamp); setTurn(v) turns the tube.
+ * Backlit pieces are drawn like real glass: irregular shards and beads, each a
+ * little lighter where the glass is thin, with a darker rim where light bends at
+ * the edge and a soft white glint; faint seams show where the mirrors meet.
  */
 (function (global) {
   "use strict";
@@ -18,7 +21,26 @@
   function rand(a, b) { return a + Math.random() * (b - a); }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
-  var TYPES = ["circle", "circle", "tri", "diamond", "ring", "petal", "shard", "shard"];
+  var TYPES = ["bead", "circle", "tri", "diamond", "ring", "petal", "shard", "shard"];
+
+  // an irregular glass piece: the base outline with every corner nudged, plus extra corners on long edges
+  function chip(base) {
+    var out = [];
+    for (var i = 0; i < base.length; i++) {
+      var a = base[i], b = base[(i + 1) % base.length];
+      out.push([a[0] * rand(0.82, 1.12) + rand(-0.08, 0.08), a[1] * rand(0.82, 1.12) + rand(-0.08, 0.08)]);
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 1.1 && Math.random() < 0.7) {
+        var t = rand(0.35, 0.65);
+        out.push([a[0] + (b[0] - a[0]) * t + rand(-0.12, 0.12), a[1] + (b[1] - a[1]) * t + rand(-0.12, 0.12)]);
+      }
+    }
+    return out;
+  }
+  function mixHex(hexA, hexB, amt) {
+    function p(h) { h = h.replace("#", ""); return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+    var A = p(hexA), B = p(hexB);
+    return "#" + A.map(function (v, i) { return ("0" + Math.round(v + (B[i] - v) * amt).toString(16)).slice(-2); }).join("");
+  }
 
   function Kaleidoscope(canvas, options) {
     this.canvas = canvas;
@@ -45,6 +67,11 @@
 
     this.src = document.createElement("canvas");
     this.sctx = this.src.getContext("2d");
+    // glints: white light off the glass, drawn on top (white can't show through a multiply)
+    this.hl = document.createElement("canvas");
+    this.hctx = this.hl.getContext("2d");
+    this.rims = this.o.palette.map(function (c) { return mixHex(c, "#2a1d16", 0.42); });
+    this.thin = this.o.palette.map(function (c) { return mixHex(c, "#ffffff", 0.45); });
 
     this.focus = -1;
     this.t = rand(0, 500);
@@ -87,7 +114,12 @@
 
   Kaleidoscope.prototype._makeShape = function (color) {
     var type = color < 0 ? "circle" : TYPES[Math.floor(Math.random() * TYPES.length)];
+    var base = type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
+      type === "diamond" ? [[1, 0], [0, 0.55], [-1, 0], [0, -0.55]] :
+      type === "shard" ? [[1.7, 0], [-0.6, 0.26], [-0.6, -0.26]] : null;
     return {
+      pts: base ? chip(base) : null,
+      glint: rand(0, TAU),
       type: type,
       color: color,
       r0: rand(0.04, 0.98),
@@ -113,8 +145,8 @@
     this.R = Math.hypot(this.w, this.h) / 2 + 2;
     this.ds = Math.min(this.dpr, 1.5);
     var span = Math.min(this.theta + 0.02, Math.PI / 2);
-    this.src.width = Math.ceil(this.R * this.ds);
-    this.src.height = Math.ceil(this.R * Math.sin(span) * this.ds) + 2;
+    this.src.width = this.hl.width = Math.ceil(this.R * this.ds);
+    this.src.height = this.hl.height = Math.ceil(this.R * Math.sin(span) * this.ds) + 2;
   };
 
   Kaleidoscope.prototype.setFocus = function (i) {
@@ -164,7 +196,8 @@
     c.beginPath();
     switch (s.type) {
       case "circle":
-        c.arc(x, y, size, 0, TAU);
+      case "bead":
+        c.arc(x, y, size * (s.type === "bead" ? 0.62 : 1), 0, TAU);
         c.fill();
         break;
       case "ring":
@@ -179,10 +212,7 @@
       case "tri":
       case "diamond":
       case "shard":
-        var pts =
-          s.type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
-          s.type === "diamond" ? [[1, 0], [0, 0.55], [-1, 0], [0, -0.55]] :
-          [[1.7, 0], [-0.6, 0.26], [-0.6, -0.26]];
+        var pts = s.pts;
         var cs = Math.cos(rot), sn = Math.sin(rot);
         for (var i = 0; i < pts.length; i++) {
           var px = pts[i][0] * size, py = pts[i][1] * size;
@@ -193,6 +223,23 @@
         c.fill();
         break;
     }
+  };
+
+  // the edge of a piece, as a path to stroke
+  Kaleidoscope.prototype._outline = function (c, s, x, y, size, rot) {
+    c.beginPath();
+    if (s.type === "circle" || s.type === "bead") c.arc(x, y, size * (s.type === "bead" ? 0.62 : 1), 0, TAU);
+    else if (s.type === "petal") c.ellipse(x, y, size, size * 0.38, rot, 0, TAU);
+    else if (s.pts) {
+      var cs = Math.cos(rot), sn = Math.sin(rot);
+      for (var i = 0; i < s.pts.length; i++) {
+        var px = s.pts[i][0] * size, py = s.pts[i][1] * size;
+        var X = x + px * cs - py * sn, Y = y + px * sn + py * cs;
+        if (i === 0) c.moveTo(X, Y); else c.lineTo(X, Y);
+      }
+      c.closePath();
+    }
+    c.stroke();
   };
 
   Kaleidoscope.prototype.render = function (dt) {
@@ -216,6 +263,8 @@
     sctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
     sctx.globalCompositeOperation = "source-over";
     sctx.clearRect(0, 0, this.src.width, this.src.height);
+    this.hctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
+    this.hctx.clearRect(0, 0, this.hl.width, this.hl.height);
     // Dark field: colours add up like light. Backlit: they filter it like tinted glass.
     sctx.globalCompositeOperation = o.light ? "multiply" : "lighter";
 
@@ -237,10 +286,46 @@
 
       if (s.color < 0 && o.light) continue; // no sparkles against white light
       var color = s.color < 0 ? "#ffffff" : o.palette[s.color];
-      sctx.fillStyle = color;
-      sctx.strokeStyle = color;
-      sctx.globalAlpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
-      this._drawShape(sctx, s, x, y, size, t * s.spin + s.phase);
+      var rot = t * s.spin + s.phase;
+      var alpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
+      sctx.globalAlpha = alpha;
+      if (o.light && s.color >= 0) {
+        // the glass: thinner (lighter) toward one side, full colour at the far edge
+        var gx = x - Math.cos(s.glint) * size * 0.35, gy = y - Math.sin(s.glint) * size * 0.35;
+        var fill = sctx.createRadialGradient(gx, gy, size * 0.05, x, y, size * (s.type === "shard" ? 1.7 : 1.05));
+        fill.addColorStop(0, this.thin[s.color]);
+        fill.addColorStop(1, color);
+        sctx.fillStyle = fill;
+        sctx.strokeStyle = color;
+        this._drawShape(sctx, s, x, y, size, rot);
+        // the rim, where light bends at the edge of the glass
+        if (s.type !== "ring") {
+          sctx.globalAlpha = alpha * 0.38;
+          sctx.strokeStyle = this.rims[s.color];
+          sctx.lineWidth = Math.max(0.7, size * (s.type === "bead" ? 0.08 : 0.045));
+          sctx.lineJoin = "round";
+          this._outline(sctx, s, x, y, size, rot);
+        }
+        // a glint of white on the near side: a curved streak on round glass, a short one on flat glass
+        var hctx = this.hctx, hr = s.type === "bead" ? size * 0.62 : size;
+        var ga = s.glint + Math.PI;
+        hctx.globalAlpha = (1 - 0.8 * dim) * (s.type === "bead" || s.type === "circle" ? 0.6 : 0.3);
+        hctx.strokeStyle = "#ffffff";
+        hctx.lineCap = "round";
+        hctx.lineWidth = Math.max(0.8, hr * (s.type === "bead" ? 0.13 : 0.07));
+        hctx.beginPath();
+        if (s.type === "bead" || s.type === "circle" || s.type === "ring") hctx.arc(x, y, hr * 0.7, ga - 0.55, ga + 0.45);
+        else {
+          var gx2 = x + Math.cos(ga) * hr * 0.3, gy2 = y + Math.sin(ga) * hr * 0.3, ta = ga + Math.PI / 2;
+          hctx.moveTo(gx2 - Math.cos(ta) * hr * 0.18, gy2 - Math.sin(ta) * hr * 0.18);
+          hctx.lineTo(gx2 + Math.cos(ta) * hr * 0.18, gy2 + Math.sin(ta) * hr * 0.18);
+        }
+        hctx.stroke();
+      } else {
+        sctx.fillStyle = color;
+        sctx.strokeStyle = color;
+        this._drawShape(sctx, s, x, y, size, rot);
+      }
     }
 
     this._settled = settled;
@@ -284,7 +369,24 @@
       ctx.clip();
       if (o.light) ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(this.src, 0, 0, sw, sh);
+      if (o.light) {
+        ctx.globalCompositeOperation = "screen";
+        ctx.drawImage(this.hl, 0, 0, sw, sh);
+      }
       ctx.restore();
+    }
+    if (o.light) {
+      // faint seams where the mirrors meet
+      ctx.globalCompositeOperation = "multiply";
+      ctx.strokeStyle = "rgba(120, 100, 90, 0.07)";
+      ctx.lineWidth = 0.8;
+      ctx.beginPath();
+      for (var m = 0; m < o.segments; m += 2) {
+        ctx.moveTo(0, 0);
+        ctx.lineTo(Math.cos(m * theta) * R, Math.sin(m * theta) * R);
+      }
+      ctx.stroke();
+      ctx.globalCompositeOperation = "source-over";
     }
   };
 
