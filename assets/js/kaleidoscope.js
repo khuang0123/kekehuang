@@ -41,6 +41,23 @@
   }
   // jewel mode: cut gems, hearts, flowers, leaves, drops, beads and broken shards
   var JTYPES = ["gem", "gem", "heart", "flower", "leaf", "leaf", "bead", "drop", "shard", "gem"];
+  // pastel-glass mode: soft circles, pills, petals, striped bands and the odd rounded square
+  var TTYPES = ["circle", "circle", "pill", "pill", "petal", "bands", "squircle"];
+  function rrect(c, x, y, w, h, r) {
+    r = Math.min(r, w / 2, h / 2);
+    c.moveTo(x + r, y);
+    c.arcTo(x + w, y, x + w, y + h, r);
+    c.arcTo(x + w, y + h, x, y + h, r);
+    c.arcTo(x, y + h, x, y, r);
+    c.arcTo(x, y, x + w, y, r);
+    c.closePath();
+  }
+  // a fixed random number for each glass block, so the wall stays put
+  function hash(i, j, k) {
+    var n = Math.sin(i * 127.1 + j * 311.7 + k * 74.7) * 43758.5453;
+    return n - Math.floor(n);
+  }
+
   function polyN(n, jitter) {
     var out = [], off = rand(0, TAU);
     for (var i = 0; i < n; i++) {
@@ -90,7 +107,8 @@
         pointer: true,
         static: false, // freeze the pattern; only hover colour changes animate
         light: false, // white light behind the glass instead of a dark field
-        jewel: false // glowing glass jewels lit from behind, in a dark tube
+        jewel: false, // glowing glass jewels lit from behind, in a dark tube
+        tiles: false // soft pastel glass, each mirror wedge its own pane with amber seams
       },
       options || {}
     );
@@ -101,6 +119,11 @@
     this.sctx = this.src.getContext("2d");
     // glints: white light off the glass, drawn on top (white can't show through a multiply)
     this.hl = document.createElement("canvas");
+    // glass blocks: the pattern is drawn here first, softened, then seen through the blocks
+    this.base = document.createElement("canvas");
+    this.bctx = this.base.getContext("2d");
+    this.chain = [];
+    this.pastel = this.o.palette.map(function (c) { return mixHex(c, "#ffffff", 0.3); });
     this.hctx = this.hl.getContext("2d");
     this.rims = this.o.palette.map(function (c) { return mixHex(c, "#2a1d16", 0.42); });
     this.thin = this.o.palette.map(function (c) { return mixHex(c, "#ffffff", 0.45); });
@@ -150,7 +173,8 @@
 
   Kaleidoscope.prototype._makeShape = function (color) {
     var J = this.o.jewel;
-    var type = color < 0 ? "circle" : (J ? JTYPES : TYPES)[Math.floor(Math.random() * (J ? JTYPES : TYPES).length)];
+    var LIST = this.o.tiles ? TTYPES : J ? JTYPES : TYPES;
+    var type = color < 0 ? "circle" : LIST[Math.floor(Math.random() * LIST.length)];
     var base = type === "gem" ? polyN(Math.random() < 0.5 ? 6 : 8, 0.06) :
       J && type === "shard" ? chip([[1.3, 0], [-0.4, 0.75], [-0.75, -0.45]]) :
       type === "tri" ? [[1, 0], [-0.5, 0.87], [-0.5, -0.87]] :
@@ -161,13 +185,14 @@
       glint: rand(0, TAU),
       type: type,
       color: color,
-      r0: rand(0.04, 0.98),
+      r0: this.o.tiles ? rand(0.04, 0.8) : rand(0.04, 0.98),
       rAmp: rand(0.03, 0.2),
       rSpd: rand(0.12, 0.45),
       a0: rand(-0.2, 1.2),
       aSpd: rand(-0.05, 0.05),
       size: color < 0 ? rand(0.006, 0.014) : rand(0.03, 0.12) * (type === "ring" ? 1.3 : 1) * this.o.sizeScale,
       petals: Math.random() < 0.5 ? 4 : 5,
+      aspect: rand(0.75, 1.3),
       spin: rand(-0.5, 0.5),
       phase: rand(0, TAU),
       w: 0
@@ -185,6 +210,19 @@
     this.R = Math.hypot(this.w, this.h) / 2 + 2;
     this.ds = Math.min(this.dpr, 1.5);
     var span = Math.min(this.theta + 0.02, Math.PI / 2);
+    if (this.o.tiles) {
+      this.base.width = this.canvas.width;
+      this.base.height = this.canvas.height;
+      // halve again and again (a cheap blur that works in every browser)
+      this.chain = [];
+      var cw = this.canvas.width, chh = this.canvas.height, stop = this.w / 4;
+      while (cw / 2 >= stop) {
+        cw = Math.max(1, Math.round(cw / 2)); chh = Math.max(1, Math.round(chh / 2));
+        var cv = document.createElement("canvas");
+        cv.width = cw; cv.height = chh;
+        this.chain.push(cv);
+      }
+    }
     this.src.width = this.hl.width = Math.ceil(this.R * this.ds);
     this.src.height = this.hl.height = Math.ceil(this.R * Math.sin(span) * this.ds) + 2;
   };
@@ -239,6 +277,24 @@
       case "bead":
         c.arc(x, y, size * (s.type === "bead" ? 0.62 : 1), 0, TAU);
         c.fill();
+        break;
+      case "squircle":
+      case "pill":
+      case "bands":
+        var bw = size * 2 * (s.type === "pill" ? 1.25 : s.aspect), bh = size * 2 * (s.type === "pill" ? 0.6 : 1 / s.aspect);
+        c.save();
+        c.translate(x, y);
+        c.rotate(rot);
+        c.beginPath();
+        rrect(c, -bw / 2, -bh / 2, bw, bh, s.type === "pill" ? bh / 2 : Math.min(bw, bh) * 0.32);
+        if (s.type === "bands") {
+          // stripes of every colour, softly running into each other
+          var lg = c.createLinearGradient(0, -bh / 2, 0, bh / 2), P = this.pastel;
+          for (var b = 0; b < 4; b++) lg.addColorStop(b / 3, P[(s.color + b) % P.length]);
+          c.fillStyle = lg;
+        }
+        c.fill();
+        c.restore();
         break;
       case "ring":
         c.lineWidth = size * 0.2;
@@ -392,7 +448,7 @@
   };
 
   Kaleidoscope.prototype.render = function (dt) {
-    var o = this.o, ctx = this.ctx, sctx = this.sctx;
+    var o = this.o, ctx = o.tiles ? this.bctx : this.ctx, sctx = this.sctx;
     var R = this.R, theta = this.theta;
 
     this._dirty = false;
@@ -415,7 +471,7 @@
     this.hctx.setTransform(this.ds, 0, 0, this.ds, 0, 0);
     this.hctx.clearRect(0, 0, this.hl.width, this.hl.height);
     // Dark field: colours add up like light. Backlit: they filter it like tinted glass.
-    sctx.globalCompositeOperation = o.jewel ? "source-over" : o.light ? "multiply" : "lighter";
+    sctx.globalCompositeOperation = o.jewel || o.tiles ? "source-over" : o.light ? "multiply" : "lighter";
 
     var k = Math.min(1, dt * 4);
     for (var i = 0; i < this.shapes.length; i++) {
@@ -442,7 +498,10 @@
       var rot = t * s.spin + s.phase;
       var alpha = (s.color < 0 ? 0.7 : o.alpha) * (1 - 0.78 * dim) * (0.75 + 0.35 * boost);
       sctx.globalAlpha = alpha;
-      if (o.light && s.color >= 0) {
+      if (o.tiles) {
+        sctx.fillStyle = this.pastel[s.color];
+        this._drawShape(sctx, s, x, y, size, rot);
+      } else if (o.light && s.color >= 0) {
         // the glass: thinner (lighter) toward one side, full colour at the far edge
         var gx = x - Math.cos(s.glint) * size * 0.35, gy = y - Math.sin(s.glint) * size * 0.35;
         var fill = sctx.createRadialGradient(gx, gy, size * 0.05, x, y, size * (s.type === "shard" ? 1.7 : 1.05));
@@ -531,9 +590,9 @@
       ctx.arc(0, 0, R, -eps, theta + eps);
       ctx.closePath();
       ctx.clip();
-      if (o.light) ctx.globalCompositeOperation = "multiply";
+      if (o.light && !o.tiles) ctx.globalCompositeOperation = "multiply";
       ctx.drawImage(this.src, 0, 0, sw, sh);
-      if (o.light) {
+      if (o.light && !o.tiles) {
         ctx.globalCompositeOperation = "screen";
         ctx.drawImage(this.hl, 0, 0, sw, sh);
       }
@@ -552,7 +611,7 @@
       ctx.stroke();
       ctx.globalCompositeOperation = "source-over";
     }
-    if (o.light) {
+    if (o.light && !o.tiles) {
       // faint seams where the mirrors meet
       ctx.globalCompositeOperation = "multiply";
       ctx.strokeStyle = "rgba(120, 100, 90, 0.07)";
@@ -565,6 +624,75 @@
       ctx.stroke();
       ctx.globalCompositeOperation = "source-over";
     }
+    if (o.tiles) this._blocks();
+  };
+
+  // glass panels along the mirrors: each wedge of the kaleidoscope is its own pane,
+  // showing the softened pattern a little magnified, with amber seams where mirrors meet
+  Kaleidoscope.prototype._blocks = function () {
+    var c = this.ctx, W = this.canvas.width, H = this.canvas.height, d = this.dpr, o = this.o;
+    var src = this.base, sw = W, sh = H;
+    for (var k = 0; k < this.chain.length; k++) {
+      var cv = this.chain[k], cc = cv.getContext("2d");
+      cc.imageSmoothingQuality = "high";
+      cc.clearRect(0, 0, cv.width, cv.height);
+      cc.drawImage(src, 0, 0, sw, sh, 0, 0, cv.width, cv.height);
+      src = cv; sw = cv.width; sh = cv.height;
+    }
+    var cx = W / 2, cy = H / 2, R = Math.hypot(cx, cy), th = this.theta;
+    var a0 = this.rot + this.px * 0.3, z = 1.18, n, a, m;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.globalAlpha = 1;
+    c.globalCompositeOperation = "source-over";
+    c.imageSmoothingEnabled = true;
+    c.imageSmoothingQuality = "high";
+    c.fillStyle = "#fbf6ee";
+    c.fillRect(0, 0, W, H);
+    for (n = 0; n < o.segments; n++) {
+      a = a0 + n * th;
+      m = a + th / 2;
+      c.save();
+      c.beginPath();
+      c.moveTo(cx, cy);
+      c.arc(cx, cy, R, a - 0.002, a + th + 0.002);
+      c.closePath();
+      c.clip();
+      // the pane magnifies about a point partway out along its middle
+      var px = cx + Math.cos(m) * Math.min(W, H) * 0.24, py = cy + Math.sin(m) * Math.min(W, H) * 0.24;
+      c.translate(px, py);
+      c.scale(z, z);
+      c.translate(-px, -py);
+      c.drawImage(src, 0, 0, sw, sh, 0, 0, W, H);
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      // a sheen across the pane: brighter on one side, a touch warmer on the other
+      var g = c.createLinearGradient(cx + Math.cos(a) * R * 0.3, cy + Math.sin(a) * R * 0.3,
+        cx + Math.cos(a + th) * R * 0.3, cy + Math.sin(a + th) * R * 0.3);
+      g.addColorStop(0, "rgba(255,255,255,0.26)");
+      g.addColorStop(0.4, "rgba(255,255,255,0)");
+      g.addColorStop(1, "rgba(140,90,40,0.06)");
+      c.fillStyle = g;
+      c.fillRect(0, 0, W, H);
+      c.restore();
+    }
+    // the seams: amber, with a thin line of light just beside each
+    c.lineCap = "round";
+    for (var pass = 0; pass < 2; pass++) {
+      c.beginPath();
+      for (n = 0; n < o.segments; n++) {
+        a = a0 + n * th + (pass ? 0.012 : 0);
+        c.moveTo(cx + Math.cos(a) * 3 * d, cy + Math.sin(a) * 3 * d);
+        c.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+      }
+      c.strokeStyle = pass ? "rgba(255,255,255,0.6)" : "rgba(226,150,50,0.85)";
+      c.lineWidth = (pass ? 1 : 2) * d;
+      c.stroke();
+    }
+    // where the mirrors meet, a small bright point
+    var hg = c.createRadialGradient(cx, cy, 0, cx, cy, 10 * d);
+    hg.addColorStop(0, "rgba(255,255,255,0.9)");
+    hg.addColorStop(1, "rgba(255,255,255,0)");
+    c.fillStyle = hg;
+    c.fillRect(cx - 10 * d, cy - 10 * d, 20 * d, 20 * d);
   };
 
   /** Mix a hex colour toward another hex colour (amt 0..1). */

@@ -147,12 +147,13 @@
 
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
     palette: FACETS.map(function (f) { return Site.lensTone(f.color); }),
-    segments: 16,
-    count: 64,
-    sizeScale: 1.05,
+    segments: 8,
+    count: 27,
+    sizeScale: 1.25,
     sparkles: 0,
-    alpha: 0.95,
-    jewel: true,
+    alpha: 0.9,
+    light: true,
+    tiles: true,
     static: true,
     pointer: false
   });
