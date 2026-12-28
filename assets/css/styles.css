@@ -626,7 +626,8 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .facet-tabs {
   display: flex;
   gap: 0.2rem;
-  margin: 0 auto 0 clamp(1rem, 2.5vw, 2.2rem); /* right after my name, on the left */
+  order: 2; /* the right end of the header, after Fashion */
+  margin: 0 0 0 0.6rem;
   padding: 0.25rem;
   border-radius: 999px;
   background: rgba(var(--ink-rgb), 0.08);
@@ -653,7 +654,7 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .facet-tab:hover { color: var(--text); background: rgba(var(--ink-rgb), 0.1); }
 .facet-tab[aria-current="page"] { background: rgba(var(--ink-rgb), 0.92); color: var(--on-ink); }
 
-.atelier-pill { flex-shrink: 0; border: 1px solid var(--line); color: var(--text); }
+.atelier-pill { order: 1; flex-shrink: 0; margin-left: auto; border: 1px solid var(--line); color: var(--text); }
 .atelier-pill span { color: rgb(var(--ink-rgb)); }
 .atelier-pill:hover { border-color: rgb(var(--ink-rgb)); }
 .atelier-pill[aria-current="page"] { background: rgba(var(--ink-rgb), 0.92); color: var(--on-ink); border-color: transparent; }
