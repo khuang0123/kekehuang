@@ -101,6 +101,10 @@ body.landing .glass::after {
   mix-blend-mode: overlay;
   background: url("../img/paper-grain.webp") 0 0 / 256px 256px repeat;
 }
+/* overlay barely marks the palest and darkest colours (butter, espresso): those two take the
+   grain in hard light, which shades and lights it the same on any colour */
+body.landing .glass[data-glass="data"]::after { mix-blend-mode: hard-light; opacity: 0.34; }
+body.landing .glass[data-glass="finance"]::after { mix-blend-mode: hard-light; opacity: 0.26; }
 
 
 /* ==========================================================================

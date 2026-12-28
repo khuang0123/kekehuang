@@ -106,6 +106,7 @@
     items.forEach(function (it) {
       var el = document.createElement("div");
       el.className = "glass" + (it.id === initial ? " is-on is-instant" : "");
+      el.setAttribute("data-glass", it.id);
       el.style.setProperty("--c", it.color);
       el.style.setProperty("--c-light", mix(it.color, "#ffffff", 0.3));
       el.style.setProperty("--c-deep", mix(it.color, "#000000", isLight(it.color) ? 0.06 : 0.18));
