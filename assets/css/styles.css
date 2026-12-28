@@ -465,7 +465,7 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
   justify-content: center;
   gap: 0.2rem 0.55rem;
   min-height: 3.2em;
-  max-width: 40rem;
+  max-width: min(64rem, 100vw);
   margin-top: 0.5rem;
   padding: 0 1rem;
   font-size: 1.7rem;
@@ -477,6 +477,8 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 .cap-sep { color: var(--faint); }
 /* a facet's caption: her line on top, the areas it covers below */
 .cap-note { flex-basis: 100%; text-align: center; font-size: 1.95rem; }
+/* on wider screens her line stays on one line, a touch smaller if the screen is narrow */
+@media (min-width: 761px) { .cap-note { white-space: nowrap; font-size: clamp(1.3rem, 2.9vw, 1.95rem); } }
 .cap-areas { flex-basis: 100%; text-align: center; opacity: 0.72; }
 
 /* Fashion design: a smaller lens, half of it out past the right edge.
