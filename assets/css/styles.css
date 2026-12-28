@@ -753,7 +753,13 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   scrollbar-width: none;
   transition: border-color 0.3s, box-shadow 0.3s;
 }
-.journey.is-stuck { border-bottom-color: rgba(var(--ink-rgb), 0.1); box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.25); }
+.journey.is-stuck { box-shadow: 0 10px 18px -16px rgba(0, 0, 0, 0.22); }
+/* crayon texture (the filter is defined in the strip's markup) */
+.journey-line path, .stop-dot path, .journey-lead path { filter: url(#crayon); }
+.crayon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* the curve from my name to the first dot: drawn over the header, never catching clicks */
+.journey-lead { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 25; pointer-events: none; overflow: visible; }
+.journey-lead path { fill: none; stroke: var(--sig, rgba(var(--ink-rgb), 0.5)); stroke-width: 2.2; stroke-linecap: round; }
 .journey::-webkit-scrollbar { display: none; }
 .journey ol {
   list-style: none;
@@ -767,9 +773,9 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 }
 /* the pencil line, drawn by facet-page.js through the dots */
 .journey-line { position: absolute; top: 0; left: 0; z-index: 0; pointer-events: none; overflow: visible; }
-.journey-line path { fill: none; stroke: var(--sig, rgba(var(--ink-rgb), 0.5)); stroke-width: 1.6; stroke-linecap: round; }
-.journey-line path.second { opacity: 0.35; stroke-width: 1; }
-.journey-line path.next { stroke: var(--sig, rgba(var(--ink-rgb), 0.4)); opacity: 0.6; stroke-dasharray: 2 6; stroke-width: 1.6; }
+.journey-line path { fill: none; stroke: var(--sig, rgba(var(--ink-rgb), 0.5)); stroke-width: 2.2; stroke-linecap: round; }
+.journey-line path.second { opacity: 0.3; stroke-width: 1.2; }
+.journey-line path.next { stroke: var(--sig, rgba(var(--ink-rgb), 0.4)); opacity: 0.6; stroke-dasharray: 3 7; stroke-width: 2.2; }
 .stop { position: relative; z-index: 1; text-align: center; }
 /* the line runs through the dots, from the first dot to the last; dashed into "What's next?" */
 .stop > a, .stop > span {
@@ -786,7 +792,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 }
 .stop-dot { display: block; width: 22px; height: 22px; margin-bottom: 0.25rem; overflow: visible; }
 .stop-dot path { stroke-linecap: round; stroke-linejoin: round; }
-.stop-dot .fill { fill: #ffffff; stroke: rgba(var(--ink-rgb), 0.38); stroke-width: 1.3; }
+.stop-dot .fill { fill: #ffffff; stroke: rgba(var(--ink-rgb), 0.42); stroke-width: 1.7; }
 .stop-dot .trace { fill: none; stroke: rgba(var(--ink-rgb), 0.3); stroke-width: 0.8; }
 .stop.is-on .stop-dot .trace { stroke: var(--sig, var(--accent)); opacity: 0.55; }
 .stop.stop-next .stop-dot .trace { display: none; }
@@ -1677,7 +1683,7 @@ html:has(body.atelier), body.atelier { background: #fff; }
    take the facet's signature colour (--sig, from facets.js)
    ========================================================================== */
 html:has(body.facet-page.paper), body.facet-page.paper { background: #ffffff; }
-body.facet-page.paper .site-header { background: rgba(255, 255, 255, 0.86); }
+body.facet-page.paper .site-header { background: rgba(255, 255, 255, 0.94); border-bottom-color: transparent; } /* no line under the header: it runs straight into the timeline strip */
 body.facet-page.paper .brand,
 body.facet-page.paper .hand-name,
 body.facet-page.paper .hero.hero-story h1,

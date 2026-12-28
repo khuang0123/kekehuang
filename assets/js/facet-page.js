@@ -103,7 +103,15 @@
     (data.education || []).forEach(function (e) { onPage[e.school] = true; });
     var lit = data.journey || null;
     return (
-      '<nav class="journey" aria-label="My path so far"><ol>' +
+      '<nav class="journey" aria-label="My path so far">' +
+      // crayon texture: roughen the stroke's edges, then let the paper's grain show through it
+      '<svg class="crayon-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="crayon" filterUnits="userSpaceOnUse" x="-50" y="-50" width="5000" height="3000">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="rough"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="rough" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="edge"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="8" result="grain"/>' +
+      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -0.6" result="speckle"/>' +
+      '<feComposite in="edge" in2="speckle" operator="in"/></filter></svg>' +
+      '<ol>' +
       stops.map(function (s, i) {
         var on = lit ? lit.indexOf(s.match) !== -1 : !!onPage[s.match];
         var inner = handDot(31 + i * 17) +
@@ -119,7 +127,8 @@
       '<a href="' + (data.cta ? "#next" : "mailto:" + esc(P.email)) + '">' + handDot(977) +
       '<span class="stop-name">What’s next?</span></a></li>' +
       '<svg class="journey-line" aria-hidden="true"></svg>' +
-      "</ol></nav>"
+      "</ol>" +
+      "</nav>"
     );
   }
 
@@ -138,6 +147,41 @@
       '<path d="' + pencil(cx(stops[0]), cx(prev), y, 5) + '"/>' +
       '<path class="second" d="' + pencil(cx(stops[0]) + 3, cx(prev) - 2, y + 0.7, 11) + '"/>' +
       '<path class="next" d="' + pencil(cx(prev) + 12, cx(last) - 12, y, 23) + '"/>';
+  }
+
+  // the curve from my name to the first dot; it follows the strip until the strip settles under the header
+  var leadSvg = null;
+  function drawLead(strip) {
+    // a crayon stroke from my name in the header down to the first dot; it lives on <body>, since the
+    // strip's blur would otherwise pin a fixed element to the strip instead of the window
+    if (!leadSvg && strip) {
+      leadSvg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      leadSvg.setAttribute("class", "journey-lead");
+      leadSvg.setAttribute("aria-hidden", "true");
+      leadSvg.appendChild(document.createElementNS("http://www.w3.org/2000/svg", "path"));
+      document.body.appendChild(leadSvg);
+    }
+    var svg = leadSvg;
+    var brand = document.querySelector(".site-header .brand");
+    var first = strip && strip.querySelector(".stop .stop-dot");
+    var tabs = document.querySelector(".facet-tabs");
+    if (!svg || !brand || !first) return;
+    var b = brand.getBoundingClientRect(), d = first.getBoundingClientRect(), sr = strip.getBoundingClientRect();
+    // only when the header is one row (otherwise the tabs sit in the way) and the first dot is in view
+    var oneRow = !tabs || tabs.getBoundingClientRect().top < b.bottom;
+    var ex = d.left + 1, ey = d.top + d.height / 2;
+    if (!oneRow || ex < sr.left + 4 || ex > sr.right - 4) { svg.style.display = "none"; return; }
+    svg.style.display = "";
+    var sx = b.left + b.width * 0.3, sy = b.bottom + 9; // starts just under my name, without touching it
+    var rand = rng(41), pts = [];
+    for (var i = 0; i <= 10; i++) { // a cubic curve: down from the name, then sweeping right into the dot
+      var t = i / 10, u = 1 - t;
+      var x = u * u * u * sx + 3 * u * u * t * sx + 3 * u * t * t * (sx + (ex - sx) * 0.25) + t * t * t * ex;
+      var y = u * u * u * sy + 3 * u * u * t * (sy + (ey - sy) * 0.8) + 3 * u * t * t * ey + t * t * t * ey;
+      var j = i && i < 10 ? (rand() - 0.5) * 1.6 : 0;
+      pts.push([x + j, y + j]);
+    }
+    svg.firstChild.setAttribute("d", smooth(pts, false));
   }
 
   function hero(extra) {
@@ -319,6 +363,7 @@
   var currentStop = null;
   function spy() {
     if (!strip) return;
+    drawLead(strip);
     strip.classList.toggle("is-stuck", window.scrollY > 4);
     var top = strip.getBoundingClientRect().bottom;
     var line = top + (window.innerHeight - top) * 0.35; // a reading line a third of the way down what's visible
