@@ -650,11 +650,10 @@ body.facet-page > footer { position: relative; z-index: 1; }
   margin: 0;
   padding: 0.25rem;
   border-radius: 999px 0 0 999px;
-  background: #ededed;
-  border: 1px solid rgba(var(--ink-rgb), 0.1);
-  border-right: 0;
+  background: #ffffff;
+  border: 0;
   overflow: hidden;
-  box-shadow: 0 6px 22px -18px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 6px 22px -18px rgba(0, 0, 0, 0.35);
   transition: padding 0.4s cubic-bezier(0.2, 0.7, 0.2, 1), background 0.3s, border-color 0.3s, box-shadow 0.3s;
 }
 .facet-tabs .facet-tab {
@@ -664,6 +663,13 @@ body.facet-page > footer { position: relative; z-index: 1; }
   max-width: 18rem;
   transition: max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), padding 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, border-radius 0.3s, color 0.25s;
 }
+/* the open list's border, drawn by hand in the page's colour (path set in site.js) */
+.tabs-border { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; transition: opacity 0.3s; }
+.tabs-border path { fill: none; stroke: var(--sig, #262222); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+/* a small hand-drawn stroke between the sectors and Fashion */
+.tabs-sep { display: inline-flex; flex: none; width: 0.6rem; height: 1.5rem; margin: 0 0.25rem; overflow: hidden; max-width: 1rem; transition: max-width 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s, margin 0.45s; }
+.tabs-sep svg { width: 100%; height: 100%; overflow: visible; }
+.tabs-sep path { fill: none; stroke: var(--sig, #262222); stroke-width: 1.7; stroke-linecap: round; }
 /* this page's tab: filled in crayon, in the page's colour (Fashion: near-black) */
 .facet-tabs .facet-tab[aria-current="page"] { background: none; color: #ffffff; font-weight: 700; }
 .facet-tabs .facet-tab[aria-current="page"]::before {
@@ -680,6 +686,8 @@ body.facet-page > footer { position: relative; z-index: 1; }
 }
 /* at rest: just this page's tab, filling the whole label against the edge */
 .facet-tabs:not(.is-open):not(:hover):not(:focus-within) { gap: 0; padding: 0; background: transparent; border-color: transparent; box-shadow: none; }
+.facet-tabs:not(.is-open):not(:hover):not(:focus-within) .tabs-border { opacity: 0; }
+.facet-tabs:not(.is-open):not(:hover):not(:focus-within) .tabs-sep { max-width: 0; margin: 0; opacity: 0; }
 .facet-tabs:not(.is-open):not(:hover):not(:focus-within) .facet-tab[aria-current="page"] { padding: 0.62rem 1.25rem 0.62rem 1.15rem; border-radius: 999px 0 0 999px; }
 .facet-tabs:not(.is-open):not(:hover):not(:focus-within) .facet-tab:not([aria-current="page"]) {
   max-width: 0;
@@ -692,6 +700,9 @@ body.facet-page > footer { position: relative; z-index: 1; }
   .facet-tabs { top: 0.65rem; transform: none; flex-direction: column; align-items: flex-end; border-radius: 1.3rem 0 0 1.3rem; }
   .facet-tabs .facet-tab { transition: none; }
   .facet-tabs:not(.is-open):not(:hover):not(:focus-within) .facet-tab:not([aria-current="page"]) { display: none; }
+  /* in the list, the stroke between the sectors and Fashion lies flat */
+  .tabs-sep { width: 0.6rem; height: 1.6rem; max-width: none; margin: -0.35rem 1.4rem -0.35rem 0; transform: rotate(90deg); }
+  .facet-tabs:not(.is-open):not(:hover):not(:focus-within) .tabs-sep { display: none; }
   .facet-tab { font-size: 0.8rem; padding: 0.42rem 0.75rem; }
 }
 

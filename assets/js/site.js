@@ -143,10 +143,24 @@
       '<a class="brand" href="' + ROOT + '" title="Back to the kaleidoscope">' + esc(global.PROFILE.name) + "</a>" +
       // Against the right edge of the screen. At rest only this page's tab shows, a crayon-filled label;
       // hovering, focusing or tapping slides out the other sectors to its left and Fashion at the edge.
-      '<nav class="facet-tabs" aria-label="Sectors">' + tabs +
-      '<a class="facet-tab facet-tab-fashion" href="' + ROOT + 'fashion/"' + atelierCurrent + ">Fashion ✦</a>" +
+      '<nav class="facet-tabs" aria-label="Sectors">' +
+      // the open list's border, drawn by hand (path set below, whenever the list changes size)
+      '<svg class="tabs-border" aria-hidden="true" focusable="false"><path filter="url(#icon-crayon)"/></svg>' +
+      tabs +
+      // a small hand-drawn stroke between the sectors and Fashion
+      '<span class="tabs-sep" aria-hidden="true"><svg viewBox="0 0 8 26" focusable="false"><path filter="url(#icon-crayon)" d="M4.3 2.6C3.7 8.4 4.6 14.2 3.9 19.6C3.8 21 3.9 22.2 4 23.4"/></svg></span>' +
+      '<a class="facet-tab facet-tab-fashion" href="' + ROOT + 'fashion/"' + atelierCurrent + ">Fashion</a>" +
       "</nav>";
     var nav = el.querySelector(".facet-tabs");
+    var border = nav.querySelector(".tabs-border");
+    function drawBorder() {
+      var w = nav.offsetWidth, h = nav.offsetHeight;
+      if (!w || !h) return;
+      border.setAttribute("viewBox", "0 0 " + w + " " + h);
+      border.querySelector("path").setAttribute("d", handTab(w, h, parseFloat(getComputedStyle(nav).borderTopLeftRadius) || h / 2));
+    }
+    if (global.ResizeObserver) new ResizeObserver(drawBorder).observe(nav);
+    drawBorder();
     // touch screens have no hover: the first tap opens the tabs, a tap anywhere else closes them
     var lastPointer = "mouse";
     nav.addEventListener("pointerdown", function (e) { lastPointer = e.pointerType; });
@@ -157,6 +171,35 @@
     });
     document.addEventListener("click", function (e) { if (!nav.contains(e.target)) nav.classList.remove("is-open"); });
     nav.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") nav.classList.remove("is-open"); });
+  }
+
+  // The open tab list's outline as one wobbly pencil stroke: along the top from the screen's
+  // edge, round the left end, and back along the bottom (the right side is the screen's edge)
+  function handTab(w, h, radius) {
+    var seed = 7331;
+    function rand() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
+    function J() { return (rand() - 0.5) * 1.6; }
+    var m = 1.6, r = Math.min(radius, h / 2), pts = [], i, n;
+    n = Math.max(1, Math.round((w - r) / 55));
+    for (i = 0; i <= n; i++) pts.push([w + 4 - (w + 4 - r) * (i / n), m + (i && i < n ? J() : 0)]);
+    if (r >= h / 2 - 0.5) { // a round end
+      for (i = 1; i < 6; i++) { var a = -Math.PI / 2 - (i / 6) * Math.PI; pts.push([r + Math.cos(a) * (r - m) + J() * 0.3, h / 2 + Math.sin(a) * (h / 2 - m) + J() * 0.3]); }
+    } else { // two rounded corners and the left side between them
+      for (i = 1; i < 3; i++) { var b = -Math.PI / 2 - (i / 3) * Math.PI / 2; pts.push([r + Math.cos(b) * (r - m), r + Math.sin(b) * (r - m)]); }
+      n = Math.max(1, Math.round((h - 2 * r) / 55));
+      for (i = 0; i <= n; i++) pts.push([m + (i && i < n ? J() : 0), r + (h - 2 * r) * (i / n)]);
+      for (i = 1; i < 3; i++) { var c = Math.PI - (i / 3) * Math.PI / 2; pts.push([r + Math.cos(c) * (r - m), h - r + Math.sin(c) * (r - m)]); }
+    }
+    n = Math.max(1, Math.round((w - r) / 55));
+    for (i = 0; i <= n; i++) pts.push([r + (w + 4 - r) * (i / n), h - m + (i && i < n ? J() : 0)]);
+    var d = "M" + pts[0][0].toFixed(1) + " " + pts[0][1].toFixed(1);
+    for (i = 0; i < pts.length - 1; i++) { // a smooth curve through the points
+      var p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)];
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) +
+        " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) +
+        " " + p2[0].toFixed(1) + " " + p2[1].toFixed(1);
+    }
+    return d;
   }
 
   // Hand-drawn icons (email, LinkedIn) in the page's colour, with a crayon texture
@@ -182,7 +225,7 @@
     var d = document.createElement("div");
     d.innerHTML =
       '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
-      '<filter id="icon-crayon" filterUnits="userSpaceOnUse" x="-20" y="-20" width="100" height="100">' +
+      '<filter id="icon-crayon" filterUnits="userSpaceOnUse" x="-50" y="-50" width="3000" height="1200">' +
       '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="rough"/>' +
       '<feDisplacementMap in="SourceGraphic" in2="rough" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="edge"/>' +
       '<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="8" result="grain"/>' +
