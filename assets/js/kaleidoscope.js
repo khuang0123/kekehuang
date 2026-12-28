@@ -185,7 +185,7 @@
       glint: rand(0, TAU),
       type: type,
       color: color,
-      r0: this.o.tiles ? rand(0.04, 0.8) : rand(0.04, 0.98),
+      r0: this.o.tiles ? rand(0.02, 0.74) : rand(0.04, 0.98),
       rAmp: rand(0.03, 0.2),
       rSpd: rand(0.12, 0.45),
       a0: rand(-0.2, 1.2),
@@ -213,9 +213,9 @@
     if (this.o.tiles) {
       this.base.width = this.canvas.width;
       this.base.height = this.canvas.height;
-      // halve again and again (a cheap blur that works in every browser)
+      // on sharp screens, one halving: a touch of softness without looking out of focus
       this.chain = [];
-      var cw = this.canvas.width, chh = this.canvas.height, stop = this.w / 4;
+      var cw = this.canvas.width, chh = this.canvas.height, stop = this.w * 0.9;
       while (cw / 2 >= stop) {
         cw = Math.max(1, Math.round(cw / 2)); chh = Math.max(1, Math.round(chh / 2));
         var cv = document.createElement("canvas");

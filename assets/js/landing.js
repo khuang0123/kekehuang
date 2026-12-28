@@ -148,8 +148,8 @@
   var k = new Kaleidoscope(document.getElementById("kaleido"), {
     palette: FACETS.map(function (f) { return Site.lensTone(f.color); }),
     segments: 8,
-    count: 27,
-    sizeScale: 1.25,
+    count: 62,
+    sizeScale: 1.12,
     sparkles: 0,
     alpha: 0.9,
     light: true,
