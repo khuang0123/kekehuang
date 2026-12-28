@@ -755,7 +755,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 }
 .journey.is-stuck { box-shadow: 0 10px 18px -16px rgba(0, 0, 0, 0.22); }
 /* crayon texture (the filter is defined in the strip's markup) */
-.journey-line path, .stop-dot path, .journey-lead path { filter: url(#crayon); }
+.journey-line path, .stop-dot .fill, .stop-dot .trace, .stop-dot .rays, .journey-lead path { filter: url(#crayon); }
 .crayon-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 /* the curve from my name to the first dot: drawn over the header, never catching clicks */
 .journey-lead { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 25; pointer-events: none; overflow: visible; }
@@ -796,14 +796,14 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .stop-dot .trace { fill: none; stroke: rgba(var(--ink-rgb), 0.3); stroke-width: 0.8; }
 .stop.is-on .stop-dot .trace { stroke: var(--sig, var(--accent)); opacity: 0.55; }
 .stop.stop-next .stop-dot .trace { display: none; }
-.stop-dot .ring { fill: none; stroke: var(--sig, currentColor); stroke-width: 1.1; opacity: 0; transition: opacity 0.3s; }
+.stop-dot .rays path { fill: none; stroke: var(--sig, currentColor); stroke-width: 2.2; stroke-linecap: round; }
+.stop-dot .rays { opacity: 0; transform: scale(0.6); transform-origin: 0 0; transition: opacity 0.3s, transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .stop-name { font-family: var(--hand); font-size: 1.6rem; font-weight: 400; line-height: 1.15; color: rgba(var(--ink-rgb), 0.45); white-space: nowrap; }
 .stop-years { font-family: var(--hand); font-size: 1.2rem; letter-spacing: 0.02em; color: rgba(var(--ink-rgb), 0.3); white-space: nowrap; }
 .stop.is-on .stop-dot .fill { fill: var(--sig, var(--accent)); stroke: var(--sig, var(--accent)); }
 .stop.is-on .stop-name { color: var(--sig, var(--text)); }
 .stop.is-on .stop-years { color: rgba(var(--ink-rgb), 0.72); }
-.stop.is-current > a { transform: scale(1.14); }
-.stop.is-current .stop-dot .ring { opacity: 0.85; }
+.stop.is-current .stop-dot .rays { opacity: 1; transform: none; }
 .stop.stop-next .stop-dot .fill { fill: #ffffff; stroke: var(--sig, var(--accent)); stroke-dasharray: 2.2 2.6; }
 .stop-next .stop-name { font-size: 1.6rem; white-space: normal; line-height: 1.05; }
 .stop > a:hover .stop-name { text-decoration: underline; text-underline-offset: 3px; }
@@ -1646,6 +1646,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
 
 /* Education, strengths and the closing note: no boxes either */
 .edu-grid { gap: 2.5rem clamp(2rem, 5vw, 4rem); }
+/* one school per row, so each lights up on its own as you scroll */
+body.facet-page.paper .edu-grid { grid-template-columns: 1fr; gap: 3rem; }
 .edu-grid .edu { padding: 0; border: 0; border-radius: 0; background: none; }
 .pillars { gap: 2rem clamp(1.5rem, 3vw, 2.5rem); }
 .pillar { padding: 1.1rem 0 0; border: 0; border-top: 1px solid rgba(var(--ink-rgb), 0.18); border-radius: 0; background: none; }

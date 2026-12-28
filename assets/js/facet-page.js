@@ -84,7 +84,12 @@
   }
   function handDot(seed) {
     return '<svg class="stop-dot" viewBox="-11 -11 22 22" width="22" height="22" aria-hidden="true">' +
-      '<path class="ring" d="' + looseCircle(9.2, seed + 7) + '"/>' +
+      // three short strokes above the dot: it lights up when you reach that stop
+      '<g class="rays">' + [-48, 0, 48].map(function (deg, k) {
+        var r = rng(seed + 11 + k), a = (deg - 90 + (r() - 0.5) * 8) * Math.PI / 180, r0 = 10, r1 = 19 + r() * 3;
+        return '<path d="M' + (Math.cos(a) * r0).toFixed(2) + " " + (Math.sin(a) * r0).toFixed(2) +
+          " L" + (Math.cos(a) * r1).toFixed(2) + " " + (Math.sin(a) * r1).toFixed(2) + '"/>';
+      }).join("") + "</g>" +
       '<path class="fill" d="' + looseCircle(5.4, seed) + '"/>' +
       '<path class="trace" d="' + looseCircle(5.6, seed + 3) + '"/></svg>'; // a second, lighter pass of the pencil
   }
@@ -359,21 +364,28 @@
     de.setProperty("--journey-h", (strip ? strip.offsetHeight : 0) + "px");
     drawLine(strip);
   }
-  // The page reads one part at a time: the part you're on is clear and the rest is very dim. A part
-  // stays current until the next one reaches the middle of the screen (by then the last is mostly read).
-  // Parts: the intro, the Experience heading, each job, then every other section whole.
-  var blocks = [];
+  // The page reads one organisation at a time: everything from the place you're reading is clear and
+  // the rest is very dim. A part stays current until the next one reaches the middle of the screen.
+  // Parts, in page order, each tagged with the place it belongs to (a section heading goes with the
+  // first entry under it; academic projects belong to the first school listed, UChicago).
+  var school0 = data.education && data.education[0] ? anchorId(data.education[0].school) : null;
+  var parts = []; // { el, key }
+  var own = 0;
   Array.prototype.forEach.call(root.children, function (sec) {
     if (sec === strip) return;
-    if (sec.querySelector(".timeline")) {
-      blocks.push(Array.prototype.filter.call(sec.children, function (c) { return !c.classList.contains("timeline"); }));
-      Array.prototype.forEach.call(sec.querySelectorAll(".job"), function (j) { blocks.push([j]); });
+    var entries = sec.querySelectorAll(".timeline > .job:not(.project), .edu[id]");
+    if (entries.length) {
+      var heads = Array.prototype.filter.call(sec.children, function (c) { return !c.classList.contains("timeline") && !c.classList.contains("edu-grid"); });
+      heads.forEach(function (h) { parts.push({ el: h, key: entries[0].id }); });
+      Array.prototype.forEach.call(entries, function (e) { parts.push({ el: e, key: e.id }); });
+    } else if (sec.querySelector(".job.project") && school0 && /academic/i.test(data.projectsLabel || "")) {
+      parts.push({ el: sec, key: school0 });
     } else {
-      blocks.push([sec]);
+      parts.push({ el: sec, key: sec.id || "part-" + own++ });
     }
   });
-  blocks.forEach(function (b) { b.forEach(function (el) { el.classList.add("focus-part"); }); });
-  var currentBlock = null;
+  parts.forEach(function (p) { p.el.classList.add("focus-part"); });
+  var currentKey = null;
   var currentStop = null;
   function spy() {
     if (!strip) return;
@@ -381,23 +393,15 @@
     strip.classList.toggle("is-stuck", window.scrollY > 4);
     var top = strip.getBoundingClientRect().bottom;
     var line = top + (window.innerHeight - top) * 0.5; // the middle of what's visible under the strip
-    var block = blocks[0];
-    blocks.forEach(function (b) { if (b[0].getBoundingClientRect().top <= line) block = b; });
+    var key = parts.length ? parts[0].key : null;
+    parts.forEach(function (p) { if (p.el.getBoundingClientRect().top <= line) key = p.key; });
     // at the very bottom the last part counts even if it never reaches the middle
-    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) block = blocks[blocks.length - 1];
-    if (block !== currentBlock) {
-      blocks.forEach(function (b) { b.forEach(function (el) { el.classList.toggle("is-dim", b !== block); }); });
-      currentBlock = block;
+    if (parts.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) key = parts[parts.length - 1].key;
+    if (key !== currentKey) {
+      parts.forEach(function (p) { p.el.classList.toggle("is-dim", p.key !== key); });
+      currentKey = key;
     }
-    // the stop for the current part: its job, the closing section, or the school under the line
-    var hit = null, el = block && block[0];
-    if (el && el.id) hit = el;
-    else if (el && el.querySelector(".edu[id]")) {
-      Array.prototype.forEach.call(el.querySelectorAll(".edu[id]"), function (e) {
-        var r = e.getBoundingClientRect();
-        if (!hit && r.bottom >= line) hit = e;
-      });
-    }
+    var hit = key ? { id: key } : null;
     var stop = hit ? strip.querySelector('[data-anchor="' + hit.id + '"]') : null;
     if (stop === currentStop) return;
     if (currentStop) currentStop.classList.remove("is-current");
