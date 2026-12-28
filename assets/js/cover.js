@@ -34,11 +34,24 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // the drawing sits on the same white paper as the sector pages (a seamless tile)
-  var paper = null, paperImg = new Image();
+  // Filling with a pattern every frame is slow, so the paper is laid down once on
+  // a canvas the size of the screen and copied in each frame (a plain blit).
+  var paperImg = new Image(), paperReady = false, sheet = null;
   paperImg.onload = function () {
-    paper = ctx.createPattern(paperImg, "repeat");
+    paperReady = true;
     if (typeof redraw === "function") redraw();
   };
+  function paperSheet() {
+    if (!paperReady) return null;
+    if (sheet && sheet.width === canvas.width && sheet.height === canvas.height) return sheet;
+    sheet = sheet || document.createElement("canvas");
+    sheet.width = canvas.width; sheet.height = canvas.height;
+    var g = sheet.getContext("2d");
+    g.setTransform(DPR, 0, 0, DPR, 0, 0);
+    g.fillStyle = g.createPattern(paperImg, "repeat");
+    g.fillRect(0, 0, W, H);
+    return sheet;
+  }
   paperImg.src = "assets/img/paper.webp?v=221";
 
   if (!startOpen) {
@@ -258,11 +271,13 @@
   var lastHull = null;
 
   function render(pose) {
-    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.globalAlpha = 1;
     ctx.globalCompositeOperation = "source-over";
-    ctx.fillStyle = paper || "#fff";
-    ctx.fillRect(0, 0, W, H);
+    var sh = paperSheet();
+    if (sh) ctx.drawImage(sh, 0, 0);
+    else { ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
 
     ctx.save();
 
