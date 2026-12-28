@@ -5,7 +5,7 @@
 /* My handwriting, made into a font from a photo of my alphabet (tools/build_hand_font.py) */
 @font-face {
   font-family: "Keke Hand";
-  src: url("../fonts/keke-hand.woff2") format("woff2");
+  src: url("../fonts/keke-hand.woff2?v=2") format("woff2"); /* bump ?v= after rebuilding the font */
   font-display: block;
 }
 
@@ -805,7 +805,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .stop.is-current > a { transform: scale(1.14); }
 .stop.is-current .stop-dot .ring { opacity: 0.85; }
 .stop.stop-next .stop-dot .fill { fill: #ffffff; stroke: var(--sig, var(--accent)); stroke-dasharray: 2.2 2.6; }
-.stop-next .stop-name { font-size: 1.6rem; }
+.stop-next .stop-name { font-size: 1.6rem; white-space: normal; line-height: 1.05; }
 .stop > a:hover .stop-name { text-decoration: underline; text-underline-offset: 3px; }
 .stop-next > a:hover .stop-name { text-decoration: none; opacity: 0.75; }
 .stop > a:focus-visible { outline: 2px solid var(--sig, currentColor); outline-offset: 4px; border-radius: 6px; }

@@ -125,7 +125,7 @@
       // the last stop: what comes next (jumps to the closing call to action, or opens an email)
       '<li class="stop stop-next is-on"' + (data.cta ? ' data-anchor="next"' : "") + ">" +
       '<a href="' + (data.cta ? "#next" : "mailto:" + esc(P.email)) + '">' + handDot(977) +
-      '<span class="stop-name">What’s next?</span></a></li>' +
+      '<span class="stop-name">What’s<br>next?</span></a></li>' +
       '<svg class="journey-line" aria-hidden="true"></svg>' +
       "</ol>" +
       "</nav>"

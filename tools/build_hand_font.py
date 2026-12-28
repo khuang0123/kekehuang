@@ -9,9 +9,10 @@ assets/fonts/keke-hand.woff2. Each letter is set on the baseline by its
 own bottom (the writing wanders a little, so a ruled line would make letters
 bob); letters that hang below the line take it from their neighbours.
 
-Digits and punctuation were not on the sheet, so they are drawn here with a
-pen of the same width (see draw_extras). Anything else falls back to the next font
-in the CSS stack.
+Digits come from a second photo, tools/hand-digits.jpg (0 to 9 in one row),
+traced the same way and sized so a typical digit stands as tall as a capital.
+Punctuation was not on either sheet, so it is drawn here with a pen of the same
+width (see draw_extras). Anything else falls back to the next font in the CSS stack.
 """
 import math
 import random
@@ -24,6 +25,9 @@ from fontTools.pens.t2CharStringPen import T2CharStringPen
 from PIL import Image, ImageDraw, ImageFilter
 
 SRC = "tools/hand-alphabet.jpg"
+DIGITS_SRC = "tools/hand-digits.jpg"
+DIGITS_BAND = (600, 1150)  # rows of the digits photo that hold the writing (the counter top sits above)
+DIGIT_HEIGHT = 0.95        # a typical digit's height, in cap heights
 OUT = "assets/fonts/keke-hand.woff2"
 UP = 4            # trace at 4x the photo's resolution, for smoother curves
 UPM = 1000
@@ -45,8 +49,8 @@ DESC = set("fgjpqy")                   # letters that hang below the line
 LOWER_X = set("acemnorsuvwxz")         # x-height letters, for measuring
 
 
-def ink_mask():
-    g = Image.open(SRC).convert("L")
+def ink_mask(src=SRC):
+    g = Image.open(src).convert("L")
     # divide out uneven lighting; the paper (and the text showing through it) goes white
     bg = g.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(25))
     r = np.array(g, float) / np.maximum(np.array(bg, float), 1)
@@ -160,6 +164,9 @@ def main():
         glyphs[ch] = (trace(bm), tf, round((x1 - x0 + 1) * scale + 2 * side))
 
     extra = draw_extras(stroke_px * scale, xheight)
+    for ch, glyph in digit_glyphs(side, stroke_px * scale).items():
+        extra.pop(ch, None)   # my own digits replace the drawn ones
+        glyphs[ch] = glyph
 
     # ---- build the font ----
     names = {".notdef": ".notdef", " ": "space"}
@@ -203,6 +210,53 @@ def main():
     fb.font.flavor = "woff2"
     fb.save(OUT)
     print("wrote", OUT, "with", len(glyphs), "letters and", len(extra), "drawn marks")
+
+
+def digit_glyphs(side, pen_u):
+    """0-9 from the digits photo: pieces of ink left to right, each digit set on its own bottom."""
+    alpha = ink_mask(DIGITS_SRC)
+    mask = alpha > 0.5
+    mask[:DIGITS_BAND[0]] = False
+    mask[DIGITS_BAND[1]:] = False
+    lab, ps = pieces(mask)
+    ps = sorted((p for p in ps if p["n"] > 100), key=lambda p: p["x0"])  # drop pen specks
+    # pieces that overlap side to side belong to one digit (the 1 came out in two)
+    digits = []
+    for p in ps:
+        if digits and p["x0"] <= digits[-1][-1]["x1"] + 4:
+            digits[-1].append(p)
+        else:
+            digits.append([p])
+    assert len(digits) == 10, "expected 10 digits, found %d" % len(digits)
+    boxes = [(min(p["x0"] for p in g), min(p["y0"] for p in g), max(p["x1"] for p in g), max(p["y1"] for p in g)) for g in digits]
+    heights = sorted(b[3] - b[1] for b in boxes)
+    median = heights[len(heights) // 2]
+    scale = DIGIT_HEIGHT * CAP / median
+    # this photo was taken closer, so its pen line is thinner next to the letters: thicken it to match
+    grow_px = max(0.0, (pen_u / scale - estimate_stroke(mask)) / 2)
+    out = {}
+    for ch, g, (x0, y0, x1, y1) in zip("0123456789", digits, boxes):
+        # a digit written much smaller than the rest (my 2) is brought up close to the others
+        k = max(1.0, 0.85 * median / (y1 - y0))
+        pad = 6
+        X0, Y0, X1, Y1 = x0 - pad, y0 - pad, x1 + pad + 1, y1 + pad + 1
+        sel = np.isin(lab[Y0:Y1, X0:X1], [p["id"] for p in g])
+        selimg = Image.fromarray((sel * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+        a = alpha[Y0:Y1, X0:X1] * (np.array(selimg) > 0)
+        up = 2  # this photo is already sharper than the alphabet sheet
+        big = Image.fromarray((a * 255).astype(np.uint8)).resize(((X1 - X0) * up, (Y1 - Y0) * up), Image.BICUBIC)
+        size = int(round(grow_px / k * up)) * 2 + 1
+        if size > 1:
+            big = big.filter(ImageFilter.MaxFilter(size))
+        big = big.filter(ImageFilter.GaussianBlur(up * 0.8))
+        bm = np.array(big) > 127
+        sc = scale * k
+
+        def tf(pt, X0=X0, Y0=Y0, bl=y1, x0=x0, up=up, sc=sc):
+            return (round((X0 + pt.x / up - x0) * sc + side), round((bl - (Y0 + pt.y / up)) * sc))
+
+        out[ch] = (trace(bm), tf, round((x1 - x0 + 1) * sc + 2 * side))
+    return out
 
 
 def estimate_stroke(mask):
