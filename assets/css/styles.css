@@ -1461,7 +1461,7 @@ a.inv-card:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
   background-color: #e8e7e2;
   text-align: left;
 }
-.pol-text { font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.12rem); line-height: 1.3; color: #1b1b22; }
+.pol-text { font-family: var(--hand); font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.3; color: #1b1b22; }
 .pol-cta { align-self: flex-end; font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.1rem); color: #1b1b22; white-space: nowrap; }
 a.inv-card:hover .pol-flip, a.inv-card:focus-visible .pol-flip { transform: rotateY(180deg); }
 @media (hover: none) { .pol-back { display: none; } }
@@ -1472,7 +1472,7 @@ a.inv-card:hover .pol-flip, a.inv-card:focus-visible .pol-flip { transform: rota
 .inv-wide .inv-cell { min-height: 2.9rem; }
 .inv-wide .inv-label { font-size: 0.68rem; }
 .inv-notes { flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.45rem 0.6rem 0.8rem; }
-.inv-wide .inv-notes .inv-value { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.35; }
+.inv-wide .inv-notes .inv-value { font-size: clamp(1.35rem, 2.1vw, 1.7rem); line-height: 1.35; }
 
 /* ---------- One series page ---------- */
 /* top left: the brand, stamped like the intro, and a way back to every series */
