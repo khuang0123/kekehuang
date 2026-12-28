@@ -1447,22 +1447,52 @@ a.inv-card:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
 .pol-photo .card-look { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.7s var(--ease); }
 .pol-photo .card-look.is-on { opacity: 1; }
 .pol-strip { display: flex; align-items: center; justify-content: center; aspect-ratio: 4.2 / 1; font-family: var(--hand); font-size: clamp(1rem, 1.35vw, 1.2rem); color: #1b1b22; }
-/* the back: a greyer, matte side, written on in pen */
+/* the back: instant film's black back, grey bands printed with small type, written on in white */
 .pol-back {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 0.6rem;
-  padding: 10% 9% 8%;
   overflow: hidden;
   transform: rotateY(180deg);
-  background-color: #e8e7e2;
+  container-type: inline-size;
+  background: #1d1d1f;
   text-align: left;
 }
-.pol-text { font-family: var(--hand); font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.3; color: #1b1b22; }
-.pol-cta { align-self: flex-end; font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.1rem); color: #1b1b22; white-space: nowrap; }
+.film-top, .film-foot {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  white-space: nowrap;
+  background: linear-gradient(180deg, #8a8b8f, #6f7074 55%, #7c7d81);
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  text-shadow: 0 -0.5px 0 rgba(0, 0, 0, 0.35), 0 0.5px 0 rgba(255, 255, 255, 0.25); /* pressed into the plastic */
+}
+.film-top::after, .film-foot::after { content: ""; position: absolute; inset: 0; background: url("../img/paper-grain.webp") 0 0 / 128px 128px; mix-blend-mode: overlay; opacity: 0.35; pointer-events: none; }
+.film-top { aspect-ratio: 100 / 6.5; justify-content: center; gap: 2.4cqw; font-size: 4.6cqw; font-weight: 500; letter-spacing: -0.01em; }
+.film-warn { display: inline-flex; align-items: center; gap: 1.2cqw; }
+.film-warn i { width: 3.8cqw; height: 3.8cqw; border: 0.5cqw solid currentColor; border-radius: 1cqw; background: linear-gradient(45deg, transparent 44%, currentColor 44% 56%, transparent 56%); opacity: 0.8; }
+.film-foot { aspect-ratio: 4.83 / 1; justify-content: flex-start; gap: 17cqw; }
+.film-mark { display: inline-flex; flex-direction: column; align-items: center; line-height: 1; }
+.film-mark:first-child { margin-left: -24cqw; } /* the strip is cut mid-print, like a real film edge */
+.film-mark b { font-family: "Jost", var(--sans); font-size: 8.4cqw; font-weight: 700; letter-spacing: -0.01em; }
+.film-mark small { margin-top: 0.8cqw; font-family: "Jost", var(--sans); font-size: 3.4cqw; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.pol-dark {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 9% 9% 6%;
+  overflow: hidden;
+  background: radial-gradient(120% 90% at 40% 35%, #222224, #19191b);
+}
+.pol-text { font-family: var(--hand); font-size: clamp(1.2rem, 1.6vw, 1.45rem); line-height: 1.3; color: #f4f3ef; }
+.pol-cta { align-self: flex-end; font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.1rem); color: #f4f3ef; white-space: nowrap; }
 a.inv-card:hover .pol-flip, a.inv-card:focus-visible .pol-flip { transform: rotateY(180deg); }
 @media (hover: none) { .pol-back { display: none; } }
 

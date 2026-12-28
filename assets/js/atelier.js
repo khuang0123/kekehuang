@@ -56,6 +56,13 @@
 
   /* ---------- overview: one card per series ---------- */
 
+  // The back of the instant film: grey bands printed with small type, a black
+  // middle that the statement is written on in white.
+  var FILM_WARN = '<span class="film-warn"><i></i>Don’t put in mouth.</span>';
+  var FILM_TOP = '<span class="film-top">' + new Array(5).join(FILM_WARN) + "</span>";
+  var FILM_MARK = '<span class="film-mark"><b>her triplets</b><small>Keke Huang</small></span>';
+  var FILM_FOOT = '<span class="film-foot">' + FILM_MARK + FILM_MARK + "</span>";
+
   function card(s, i) {
     var looks = s.looks.map(function (l, k) {
       return '<img class="card-look' + (k === 0 ? " is-on" : "") + '" src="' + img(s, k + 1) + '"' + DIMS +
@@ -72,11 +79,13 @@
                 '<span class="pol-photo">' + looks + "</span>" +
                 '<span class="pol-strip"><span class="card-look-no">look 01</span></span>' +
               "</span>" +
-              '<span class="pol-back" aria-hidden="true">' +
-                '<span class="pol-text">' +
-                  (s.statement ? esc(s.statement) : "“" + esc(s.title) + "”, " + esc(s.year)) +
-                "</span>" +
-                '<span class="pol-cta">see the series →</span>' +
+              '<span class="pol-back" aria-hidden="true">' + FILM_TOP +
+                '<span class="pol-dark">' +
+                  '<span class="pol-text">' +
+                    (s.statement ? esc(s.statement) : "“" + esc(s.title) + "”, " + esc(s.year)) +
+                  "</span>" +
+                  '<span class="pol-cta">see the series →</span>' +
+                "</span>" + FILM_FOOT +
               "</span>" +
             "</span>" +
           "</span>" +
@@ -89,7 +98,7 @@
 
   // The writing on a polaroid's back shrinks until it fits.
   function fitBacks(root) {
-    root.querySelectorAll(".pol-back").forEach(function (b) {
+    root.querySelectorAll(".pol-dark").forEach(function (b) {
       var t = b.querySelector(".pol-text");
       t.style.fontSize = "";
       var size = parseFloat(getComputedStyle(t).fontSize), guard = 40;
