@@ -222,7 +222,7 @@
     var defs = document.createElementNS(NS, "defs");
     arcSvg.appendChild(defs);
     // lipstick on glass: smooth creamy strokes with soft drag streaks, colour
-    // built up darker at the edges, a wet-looking gloss, a faint shadow behind
+    // built up a little darker at the edges, a soft satin sheen, a faint shadow behind
     var u = fs / 50; // filter sizes follow the lettering
     defs.innerHTML =
       '<filter id="pastel-glass" x="-6%" y="-25%" width="112%" height="150%" color-interpolation-filters="sRGB">' +
@@ -240,14 +240,14 @@
         '<feGaussianBlur in="core" stdDeviation="' + (0.8 * u).toFixed(2) + '" result="coreSoft"/>' +
         '<feComposite in="ink" in2="coreSoft" operator="out" result="rim"/>' +
         '<feColorMatrix in="rim" type="matrix" values="0.62 0 0 0 0  0 0.62 0 0 0  0 0 0.62 0 0  0 0 0 0.7 0" result="rimDark"/>' +
-        // the gloss: a rounded, wet shine along each stroke
+        // a soft satin sheen (matte, not wet) along each stroke
         '<feGaussianBlur in="ink" stdDeviation="' + (1.4 * u).toFixed(2) + '" result="bump"/>' +
-        '<feSpecularLighting in="bump" surfaceScale="' + (6 * u).toFixed(2) + '" specularConstant="1.25" specularExponent="26" lighting-color="#ffffff" result="spec">' +
+        '<feSpecularLighting in="bump" surfaceScale="' + (3 * u).toFixed(2) + '" specularConstant="0.75" specularExponent="9" lighting-color="#ffffff" result="spec">' +
           '<feDistantLight azimuth="225" elevation="42"/>' +
         '</feSpecularLighting>' +
         '<feComposite in="spec" in2="ink" operator="in" result="shine"/>' +
         '<feMerge result="lips"><feMergeNode in="cream"/><feMergeNode in="rimDark"/></feMerge>' +
-        '<feComposite in="shine" in2="lips" operator="arithmetic" k1="0" k2="0.95" k3="1" k4="0" result="lit"/>' +
+        '<feComposite in="shine" in2="lips" operator="arithmetic" k1="0" k2="0.22" k3="1" k4="0" result="lit"/>' +
         '<feComposite in="lit" in2="ink" operator="in" result="glossy"/>' +
         // it sits on the glass: a faint shadow just behind
         '<feGaussianBlur in="ink" stdDeviation="' + (1.3 * u).toFixed(2) + '" result="soft"/>' +
@@ -293,10 +293,6 @@
         tp.setAttribute("text-anchor", "middle");
         tp.textContent = text;
         t.appendChild(tp);
-        // the outline: the same words underneath in a darker pastel, drawn thicker
-        var back = t.cloneNode(true);
-        back.setAttribute("class", "arc-outline");
-        g.appendChild(back);
         g.appendChild(t);
         // room inside the quarter, at the glyphs' widest radius
         var room = (Math.PI / 2) * (q.top ? r : r - cap) - 2 * gap;

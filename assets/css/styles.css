@@ -357,11 +357,11 @@ body.intro-ready .scroll-cue .cue-arrow { opacity: 1; }
 /* the selected facet's name goes bold: the handwriting has no bold weight, so
    its letters are traced round in the same ink to thicken them */
 .arc-name.is-active { stroke-width: 2.6px; }
-/* every name has an outline in a colour that suits it (facets.js `outline`), and
-   the whole name looks written in lipstick on the glass (filter built in landing.js) */
+/* lipstick goes on thick: every letter traced round in its own colour */
+.arc-name text { stroke-width: 0.075em; }
+.arc-name.is-active text { stroke-width: calc(0.075em + 3px); }
+/* each name looks written in lipstick on the glass (filter built in landing.js) */
 .arc-name { filter: url(#pastel-glass); }
-.arc-name .arc-outline { fill: var(--o); stroke: var(--o); stroke-linejoin: round; stroke-width: 0.1em; }
-.arc-name.is-active .arc-outline { stroke-width: calc(0.1em + 5.2px); }
 /* each line of a facet name stays whole; facets.js `lines` sets the breaks */
 .sector-line { display: block; white-space: nowrap; }
 .sector-name {
