@@ -485,6 +485,15 @@
       var r = (s.r0 + Math.sin(t * s.rSpd + s.phase) * s.rAmp + this.py * 0.04) * R;
       var af = s.a0 + t * s.aSpd;
       af = (((af + 0.2) % 1.4) + 1.4) % 1.4 - 0.2;
+      var sq = 1;
+      if (o.tiles) {
+        // Near a mirror the glass sinks into it: a piece speeds up as it nears the seam
+        // and is pressed flat against it, meeting its own reflection there.
+        var u = (af - 0.5) * 2, au = Math.abs(u), K = 0.36;
+        if (au <= 1) { af = 0.5 + 0.5 * (u * (1 + K) - K * u * u * u); sq = 1 + K - 3 * K * u * u; }
+        else { af = 0.5 + 0.5 * (u < 0 ? -1 : 1) * (1 + (au - 1) * (1 - 2 * K)); sq = 1 - 2 * K; }
+        sq = Math.max(0.22, sq);
+      }
       var a = af * theta;
       var x = r * Math.cos(a), y = r * Math.sin(a);
       var size = s.size * R * (1 + 0.5 * boost) * (0.88 + 0.12 * Math.sin(t * 0.7 + s.phase));
@@ -500,7 +509,14 @@
       sctx.globalAlpha = alpha;
       if (o.tiles) {
         sctx.fillStyle = this.pastel[s.color];
-        this._drawShape(sctx, s, x, y, size, rot);
+        // squash across the seam direction (along the circle), not along the radius
+        sctx.save();
+        sctx.translate(x, y);
+        sctx.rotate(a);
+        sctx.scale(1, sq);
+        sctx.rotate(-a);
+        this._drawShape(sctx, s, 0, 0, size, rot);
+        sctx.restore();
       } else if (o.light && s.color >= 0) {
         // the glass: thinner (lighter) toward one side, full colour at the far edge
         var gx = x - Math.cos(s.glint) * size * 0.35, gy = y - Math.sin(s.glint) * size * 0.35;
@@ -628,7 +644,7 @@
   };
 
   // glass panels along the mirrors: each wedge of the kaleidoscope is its own pane,
-  // showing the softened pattern a little magnified, with amber seams where mirrors meet
+  // with a soft groove and an amber seam where the mirrors meet
   Kaleidoscope.prototype._blocks = function () {
     var c = this.ctx, W = this.canvas.width, H = this.canvas.height, d = this.dpr, o = this.o;
     var src = this.base, sw = W, sh = H;
@@ -640,7 +656,7 @@
       src = cv; sw = cv.width; sh = cv.height;
     }
     var cx = W / 2, cy = H / 2, R = Math.hypot(cx, cy), th = this.theta;
-    var a0 = this.rot + this.px * 0.3, z = 1.18, n, a, m;
+    var a0 = this.rot + this.px * 0.3, n, a, m;
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalAlpha = 1;
     c.globalCompositeOperation = "source-over";
@@ -650,18 +666,12 @@
     c.fillRect(0, 0, W, H);
     for (n = 0; n < o.segments; n++) {
       a = a0 + n * th;
-      m = a + th / 2;
       c.save();
       c.beginPath();
       c.moveTo(cx, cy);
       c.arc(cx, cy, R, a - 0.002, a + th + 0.002);
       c.closePath();
       c.clip();
-      // the pane magnifies about a point partway out along its middle
-      var px = cx + Math.cos(m) * Math.min(W, H) * 0.24, py = cy + Math.sin(m) * Math.min(W, H) * 0.24;
-      c.translate(px, py);
-      c.scale(z, z);
-      c.translate(-px, -py);
       c.drawImage(src, 0, 0, sw, sh, 0, 0, W, H);
       c.setTransform(1, 0, 0, 1, 0, 0);
       // a sheen across the pane: brighter on one side, a touch warmer on the other
@@ -672,6 +682,21 @@
       g.addColorStop(1, "rgba(140,90,40,0.06)");
       c.fillStyle = g;
       c.fillRect(0, 0, W, H);
+      c.restore();
+    }
+    // a soft groove along each seam, where the pattern sinks out of sight
+    var gw = Math.min(W, H) * 0.022;
+    for (n = 0; n < o.segments; n++) {
+      a = a0 + n * th;
+      c.save();
+      c.translate(cx, cy);
+      c.rotate(a);
+      var gg = c.createLinearGradient(0, -gw, 0, gw);
+      gg.addColorStop(0, "rgba(120,70,30,0)");
+      gg.addColorStop(0.5, "rgba(120,70,30,0.26)");
+      gg.addColorStop(1, "rgba(120,70,30,0)");
+      c.fillStyle = gg;
+      c.fillRect(0, -gw, R, gw * 2);
       c.restore();
     }
     // the seams: amber, with a thin line of light just beside each
