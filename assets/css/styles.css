@@ -1090,7 +1090,7 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
 .edu-degree { margin-top: 0.3rem; font-weight: 500; }
 .edu-meta { margin-top: 0.15rem; font-size: 0.86rem; color: var(--muted); }
 .edu-detail { margin-top: 0.6rem; font-size: 0.9rem; color: rgba(var(--ink-rgb), 0.78); }
-.skill-group { padding: 1.4rem 0; border-top: 1px solid var(--line); }
+.skill-group { padding: 1.4rem 0; }
 .skill-group:first-of-type { margin-top: 0.6rem; }
 .skill-group h3 { font-size: 0.82rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .skill-group .chips { margin-top: 0.8rem; }
