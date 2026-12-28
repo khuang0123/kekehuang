@@ -60,6 +60,40 @@
   // anchor id for a job or school, so its stop in the timeline strip can jump to it
   function anchorId(name) { return "at-" + String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
 
+  // Hand-drawn look for the strip: a pencil line that wobbles a little, and dots drawn as loose circles.
+  // A seeded random keeps each drawing the same on every visit.
+  function rng(seed) { return function () { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }; }
+  function smooth(pts, closed) { // a curve through the points (Catmull-Rom as Bézier)
+    var n = pts.length, d = "M" + pts[0][0].toFixed(2) + " " + pts[0][1].toFixed(2);
+    for (var i = 0; i < (closed ? n : n - 1); i++) {
+      var p0 = pts[(i - 1 + n) % n], p1 = pts[i], p2 = pts[(i + 1) % n], p3 = pts[(i + 2) % n];
+      if (!closed) { if (i === 0) p0 = p1; if (i + 2 >= n) p3 = p2; }
+      d += " C" + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(2) + " " + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(2) +
+        " " + (p2[0] - (p3[0] - p1[0]) / 6).toFixed(2) + " " + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(2) +
+        " " + p2[0].toFixed(2) + " " + p2[1].toFixed(2);
+    }
+    return d;
+  }
+  function looseCircle(r, seed) { // a circle drawn in one stroke: slightly uneven, ends overlap a touch
+    var rand = rng(seed), pts = [], start = rand() * Math.PI * 2, steps = 9;
+    for (var i = 0; i <= steps; i++) {
+      var a = start + (i / steps) * Math.PI * 2.18, k = 1 + (rand() - 0.5) * 0.3;
+      pts.push([Math.cos(a) * r * k, Math.sin(a) * r * k]);
+    }
+    return smooth(pts, false);
+  }
+  function handDot(seed) {
+    return '<svg class="stop-dot" viewBox="-11 -11 22 22" width="22" height="22" aria-hidden="true">' +
+      '<path class="ring" d="' + looseCircle(9.2, seed + 7) + '"/>' +
+      '<path class="fill" d="' + looseCircle(5.4, seed) + '"/>' +
+      '<path class="trace" d="' + looseCircle(5.6, seed + 3) + '"/></svg>'; // a second, lighter pass of the pencil
+  }
+  function pencil(x0, x1, y, seed) { // a wobbly line from x0 to x1
+    var rand = rng(seed), pts = [], n = Math.max(2, Math.round((x1 - x0) / 38));
+    for (var i = 0; i <= n; i++) pts.push([x0 + (x1 - x0) * i / n + (i && i < n ? (rand() - 0.5) * 10 : 0), y + (rand() - 0.5) * 4.2]);
+    return smooth(pts, false);
+  }
+
   // The timeline strip: the same stops on every sector page, with this page's lit up
   function journey() {
     var stops = window.JOURNEY || [];
@@ -70,9 +104,9 @@
     var lit = data.journey || null;
     return (
       '<nav class="journey" aria-label="My path so far"><ol>' +
-      stops.map(function (s) {
+      stops.map(function (s, i) {
         var on = lit ? lit.indexOf(s.match) !== -1 : !!onPage[s.match];
-        var inner = '<span class="stop-dot" aria-hidden="true"></span>' +
+        var inner = handDot(31 + i * 17) +
           '<span class="stop-name">' + esc(s.label) + "</span>" +
           '<span class="stop-years">' + esc(s.years) + "</span>";
         // a lit stop that has its own entry on this page jumps to it (and grows while you read that entry)
@@ -82,10 +116,28 @@
       }).join("") +
       // the last stop: what comes next (jumps to the closing call to action, or opens an email)
       '<li class="stop stop-next is-on"' + (data.cta ? ' data-anchor="next"' : "") + ">" +
-      '<a href="' + (data.cta ? "#next" : "mailto:" + esc(P.email)) + '"><span class="stop-dot" aria-hidden="true"></span>' +
+      '<a href="' + (data.cta ? "#next" : "mailto:" + esc(P.email)) + '">' + handDot(977) +
       '<span class="stop-name">What’s next?</span></a></li>' +
+      '<svg class="journey-line" aria-hidden="true"></svg>' +
       "</ol></nav>"
     );
+  }
+
+  // draw the pencil line through the dots (again whenever the layout changes)
+  function drawLine(strip) {
+    var svg = strip && strip.querySelector(".journey-line");
+    if (!svg) return;
+    var stops = strip.querySelectorAll(".stop"), ol = strip.querySelector("ol");
+    if (stops.length < 2) return;
+    var cx = function (el) { return el.offsetLeft + el.offsetWidth / 2; };
+    var w = ol.scrollWidth, y = 11, last = stops[stops.length - 1], prev = stops[stops.length - 2];
+    svg.setAttribute("width", w);
+    svg.setAttribute("height", 22);
+    svg.setAttribute("viewBox", "0 0 " + w + " 22");
+    svg.innerHTML =
+      '<path d="' + pencil(cx(stops[0]), cx(prev), y, 5) + '"/>' +
+      '<path class="second" d="' + pencil(cx(stops[0]) + 3, cx(prev) - 2, y + 0.7, 11) + '"/>' +
+      '<path class="next" d="' + pencil(cx(prev) + 12, cx(last) - 12, y, 23) + '"/>';
   }
 
   function hero(extra) {
@@ -261,6 +313,7 @@
     var de = document.documentElement.style;
     de.setProperty("--header-h", (header ? header.offsetHeight : 0) + "px");
     de.setProperty("--journey-h", (strip ? strip.offsetHeight : 0) + "px");
+    drawLine(strip);
   }
   var entries = Array.prototype.slice.call(root.querySelectorAll(".job[id], .edu[id], .cta[id]"));
   var currentStop = null;
