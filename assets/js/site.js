@@ -159,6 +159,39 @@
     nav.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") nav.classList.remove("is-open"); });
   }
 
+  // Hand-drawn icons (email, LinkedIn) in the page's colour, with a crayon texture
+  var ICON_FX = ' filter="url(#icon-crayon)"';
+  var icons = {
+    envelope:
+      '<svg viewBox="0 0 48 40" aria-hidden="true" focusable="false"><g' + ICON_FX + '>' +
+      '<path d="M5.2 8.6C14 7.6 33 7.9 42.6 8.3C43.4 15 43.1 25 42.4 31.6C32 32.4 15 32.2 5.6 31.5C4.9 24 4.8 15 5.2 8.6Z"/>' +
+      '<path d="M5.8 9.4C12 15 18 19.6 23.8 22.4C30 19.4 36 14.6 42 9.1"/>' +
+      '<path class="faint" d="M6.4 30.6C10.6 26.8 14.6 23.2 18.4 19.9M41.6 30.8C37.6 27 33.6 23.3 29.6 19.8"/>' +
+      "</g></svg>",
+    linkedin:
+      '<svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><g' + ICON_FX + '>' +
+      '<path d="M7.4 5.6C15 5 26 5.1 33.2 5.8C35 6 35.4 7.6 35.3 9.4C35.6 17 35.4 25 34.8 32.2C34.6 34 33.2 34.6 31.4 34.6C23 35 15 35 8.2 34.4C6.4 34.2 5.6 33 5.7 31.2C5.4 23 5.5 15 5.9 8C6 6.6 6.4 5.8 7.4 5.6Z"/>' +
+      '<circle class="dot" cx="12.6" cy="12.3" r="1.9"/>' +
+      '<path d="M12.4 17.2C12.6 21 12.5 25 12.7 29.4"/>' +
+      '<path d="M18.6 17.4C18.7 21.5 18.6 25.5 18.8 29.6M18.8 21.6C20.2 18.4 23.6 17 26.2 18.2C28.4 19.2 28.6 21.4 28.6 24C28.7 26 28.6 27.8 28.7 29.5"/>' +
+      "</g></svg>"
+  };
+  // the icons' crayon filter, put on the page once
+  function iconDefs() {
+    if (document.getElementById("icon-crayon")) return;
+    var d = document.createElement("div");
+    d.innerHTML =
+      '<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">' +
+      '<filter id="icon-crayon" filterUnits="userSpaceOnUse" x="-20" y="-20" width="100" height="100">' +
+      '<feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="3" result="rough"/>' +
+      '<feDisplacementMap in="SourceGraphic" in2="rough" scale="2.2" xChannelSelector="R" yChannelSelector="G" result="edge"/>' +
+      '<feTurbulence type="fractalNoise" baseFrequency="1.3" numOctaves="1" seed="8" result="grain"/>' +
+      '<feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.4 0 0 0 -0.6" result="speckle"/>' +
+      '<feComposite in="edge" in2="speckle" operator="in"/></filter></svg>';
+    document.body.appendChild(d.firstChild);
+  }
+  if (document.body) iconDefs(); else document.addEventListener("DOMContentLoaded", iconDefs);
+
   function renderFooter() {
     var el = document.getElementById("site-footer");
     if (!el) return;
@@ -166,8 +199,8 @@
     el.innerHTML =
       "<span>© " + new Date().getFullYear() + ' <span class="hand-name">' + esc(p.name) + "</span></span>" +
       '<span class="footer-links">' +
-      '<a href="mailto:' + esc(p.email) + '">Email</a>' +
-      '<a href="' + esc(p.linkedin) + '" target="_blank" rel="noopener">LinkedIn</a>' +
+      '<a class="icon-link" href="mailto:' + esc(p.email) + '" aria-label="Email Keke" title="Email">' + icons.envelope + "</a>" +
+      '<a class="icon-link" href="' + esc(p.linkedin) + '" target="_blank" rel="noopener" aria-label="Keke on LinkedIn (opens in a new tab)" title="LinkedIn">' + icons.linkedin + "</a>" +
       '<a href="' + ROOT + '">All facets</a>' +
       "</span>";
   }
@@ -203,6 +236,7 @@
     glass: glass,
     renderHeader: renderHeader,
     renderFooter: renderFooter,
+    icons: icons,
     reveal: reveal
   };
 })(window);

@@ -710,6 +710,9 @@ body.facet-page > footer { position: relative; z-index: 1; }
 .footer-links { display: flex; gap: 1.8rem; }
 .footer-links a { text-decoration: none; font-family: var(--hand); font-size: 1.65rem; line-height: 1; } /* in my handwriting */
 .footer-links a:hover { color: var(--text); }
+.footer-links { align-items: center; }
+.footer-links .icon-link { width: 2.6rem; height: 2.3rem; color: var(--sig, currentColor); }
+.footer-links .icon-link + .icon-link { margin-left: 0; }
 
 .noscript { padding: 4rem var(--pad); }
 
@@ -760,6 +763,23 @@ body.facet-page main { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.12); }
   color: rgba(var(--ink-rgb), 0.82);
 }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin-top: 2rem; }
+/* email and LinkedIn as hand-drawn icons in the page's colour */
+.hero-actions { align-items: center; }
+.icon-link {
+  display: inline-flex;
+  width: 3.6rem;
+  height: 3.2rem;
+  color: var(--sig, currentColor);
+  border-radius: 0.6rem;
+  transition: transform 0.25s var(--ease);
+}
+.icon-link + .icon-link { margin-left: 0.6rem; }
+.icon-link svg { width: 100%; height: 100%; overflow: visible; }
+.icon-link path { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.icon-link .faint { opacity: 0.55; }
+.icon-link .dot { fill: currentColor; }
+.icon-link:hover, .icon-link:focus-visible { transform: translateY(-2px) rotate(-5deg); }
+.icon-link:focus-visible { outline: 2px solid var(--sig, currentColor); outline-offset: 4px; }
 /* Facet pages: the story headline (her line from the lens) is always in her handwriting */
 .hero.hero-story h1 {
   font-family: var(--hand);

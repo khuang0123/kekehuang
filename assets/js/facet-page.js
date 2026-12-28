@@ -26,10 +26,16 @@
     return '<p class="section-label">' + esc(text) + "</p>";
   }
 
+  var ENVELOPE_ICON = Site.icons.envelope, LINKEDIN_ICON = Site.icons.linkedin;
+
+  function emailIcon() {
+    return '<a class="icon-link" href="mailto:' + esc(P.email) + '" aria-label="Email Keke" title="Email">' + ENVELOPE_ICON + "</a>";
+  }
+
   function contactButtons() {
     var html =
-      '<a class="btn btn-solid" href="mailto:' + esc(P.email) + '">Get in touch</a>' +
-      '<a class="btn btn-ghost" href="' + esc(P.linkedin) + '" target="_blank" rel="noopener">LinkedIn ↗</a>';
+      emailIcon() +
+      '<a class="icon-link" href="' + esc(P.linkedin) + '" target="_blank" rel="noopener" aria-label="Keke on LinkedIn (opens in a new tab)" title="LinkedIn">' + LINKEDIN_ICON + "</a>";
     if (data.resume) {
       html += '<a class="btn btn-ghost" href="' + esc(data.resume) + '" target="_blank" rel="noopener">Résumé (PDF) ↓</a>';
     }
@@ -343,7 +349,7 @@
         '<p class="soon-badge"><span class="pulse" aria-hidden="true"></span>This facet is still being cut and polished.</p>' +
         '<div class="hero-actions">' +
         '<a class="btn btn-solid" href="' + ROOT + 'marketing/">See Product MKT &amp; Growth →</a>' +
-        '<a class="btn btn-ghost" href="mailto:' + esc(P.email) + '">Get in touch</a>' +
+        emailIcon() +
         "</div>"
       )
     );
