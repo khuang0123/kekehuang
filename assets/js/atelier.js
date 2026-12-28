@@ -1,14 +1,16 @@
 /*
  * Her Triplets (the fashion pages), built from content/fashion.js.
  *
- *   fashion/          every series as an overview card, three to a row, under
- *                     its year. Each card's panel steps through the series'
- *                     three looks (three seconds each); hovering shows the
- *                     series statement (if it has one), and a click opens the
- *                     series.
- *   fashion/series/   one series (?s=<slug>): its wall label, then the three
- *                     looks, each a two-slide carousel (the look on the
- *                     figure, then the origami it was folded from).
+ *   fashion/          every series as an archive inventory card, three to a
+ *                     row, under its year: the series' details written in by
+ *                     hand, and its looks in a polaroid that steps through
+ *                     them (three seconds each). Hovering turns the polaroid
+ *                     over: the series statement is written on its back. A
+ *                     click opens the series.
+ *   fashion/series/   one series (?s=<slug>): its inventory card, then the
+ *                     three looks, each a polaroid holding a two-slide
+ *                     carousel (the look on the figure, then the origami it
+ *                     was folded from).
  */
 (function (global) {
   "use strict";
@@ -23,12 +25,34 @@
   var FRAME = [1025, 1830];
   var DIMS = ' width="' + FRAME[0] + '" height="' + FRAME[1] + '"';
   var AR = (FRAME[0] / FRAME[1]).toFixed(4);
-  var VIEWS = ["On the figure", "The origami"];
+  var VIEWS = ["on the figure", "the origami"];
 
   function two(n) { return (n < 10 ? "0" : "") + n; }
   function img(s, k, kind) { return ROOT + "assets/fashion/" + s.slug + "-" + two(k) + (kind === "origami" ? "-origami" : "") + ".webp"; }
   function seriesHref(s) { return ROOT + "fashion/series/?s=" + encodeURIComponent(s.slug); }
   function quoted(s) { return "“" + esc(s.title) + "”"; }
+
+  /* ---------- the inventory card (shared by both pages) ---------- */
+
+  // Printed labels are set in type; everything filled in is in Keke's hand.
+  function field(label, value, cls) {
+    return '<span class="inv-cell' + (cls ? " " + cls : "") + '"><span class="inv-label">' + label + "</span>" +
+      '<span class="inv-value">' + value + "</span></span>";
+  }
+  function invNo(s) { return two(SERIES.length - SERIES.indexOf(s)); } // the oldest series is N° 01
+  function invHead(s) {
+    return '<span class="inv-hole" aria-hidden="true"></span>' +
+      '<span class="inv-top"><span class="inv-mark">her triplets</span>' +
+      '<span class="inv-no">Inventory N°<span class="inv-value">' + invNo(s) + "</span></span></span>";
+  }
+  function invTable(s, extra) {
+    return '<span class="inv-table">' +
+      '<span class="inv-row">' + field("Collection", esc(s.title) + (s.note ? ' <span class="inv-note">' + esc(s.note) + "</span>" : ""), "inv-grow") + "</span>" +
+      '<span class="inv-row">' + field("Designer", "Keke Huang", "inv-grow") + field("Year", esc(s.year)) + "</span>" +
+      '<span class="inv-row">' + field("Medium", esc(s.medium || "").toLowerCase(), "inv-grow") + field("Looks", String(s.looks.length)) + "</span>" +
+      (extra || "") +
+    "</span>";
+  }
 
   /* ---------- overview: one card per series ---------- */
 
@@ -37,31 +61,53 @@
       return '<img class="card-look' + (k === 0 ? " is-on" : "") + '" src="' + img(s, k + 1) + '"' + DIMS +
         ' alt=""' + (k === 0 ? "" : ' loading="lazy"') + ">";
     }).join("");
-    var ticks = s.looks.map(function (_, k) { return "<i" + (k === 0 ? ' class="is-on"' : "") + "></i>"; }).join("");
     return (
-      '<a class="series-card" href="' + seriesHref(s) + '" data-reveal>' +
-        '<span class="card-head"><span class="card-title">' + quoted(s) + "</span>" +
-          (s.note ? '<span class="card-note">' + esc(s.note) + "</span>" : "") + "</span>" +
-        '<span class="card-panel">' +
-          looks +
-          '<span class="card-ticks" aria-hidden="true">' + ticks + "</span>" +
-          '<span class="card-hover">' +
-            (s.statement ? '<span class="card-statement">' + esc(s.statement) + "</span>" : "") +
-            '<span class="card-cta" aria-hidden="true">View the series →</span>' +
+      '<a class="series-card inv-card" href="' + seriesHref(s) + '" style="--tilt:' + [-1.6, 1.2, -0.7][i % 3] + 'deg" data-reveal>' +
+        invHead(s) +
+        invTable(s) +
+        '<span class="inv-ref">' +
+          '<span class="polaroid" style="--ar:' + AR + '">' +
+            '<span class="pol-flip">' +
+              '<span class="pol-front">' +
+                '<span class="pol-photo">' + looks + "</span>" +
+                '<span class="pol-strip"><span class="card-look-no">look 01</span></span>' +
+              "</span>" +
+              '<span class="pol-back" aria-hidden="true">' +
+                '<span class="pol-text">' +
+                  (s.statement ? esc(s.statement) : "“" + esc(s.title) + "”, " + esc(s.year)) +
+                "</span>" +
+                '<span class="pol-cta">see the series →</span>' +
+              "</span>" +
+            "</span>" +
           "</span>" +
+          '<span class="inv-label inv-ref-label">Reference image</span>' +
         "</span>" +
+        (s.statement ? '<span class="visually-hidden">' + esc(s.statement) + "</span>" : "") +
       "</a>"
     );
   }
 
+  // The writing on a polaroid's back shrinks until it fits.
+  function fitBacks(root) {
+    root.querySelectorAll(".pol-back").forEach(function (b) {
+      var t = b.querySelector(".pol-text");
+      t.style.fontSize = "";
+      var size = parseFloat(getComputedStyle(t).fontSize), guard = 40;
+      while (guard-- && b.scrollHeight > b.clientHeight + 1 && size > 9) {
+        size -= 0.5;
+        t.style.fontSize = size + "px";
+      }
+    });
+  }
+
   function cycle(el, offset) {
     var imgs = el.querySelectorAll(".card-look");
-    var ticks = el.querySelectorAll(".card-ticks i");
+    var no = el.querySelector(".card-look-no");
     var i = 0, paused = false;
     function show(n) {
       i = n % imgs.length;
       imgs.forEach(function (m, j) { m.classList.toggle("is-on", j === i); });
-      ticks.forEach(function (t, j) { t.classList.toggle("is-on", j === i); });
+      if (no) no.textContent = "look " + two(i + 1);
     }
     if (reduceMotion || imgs.length < 2) return;
     ["pointerenter", "focusin"].forEach(function (e) { el.addEventListener(e, function () { paused = true; }); });
@@ -89,6 +135,10 @@
       g.querySelectorAll(".series-card").forEach(function (c, k) { cycle(c, (k % 3) * (STEP_MS / 3)); });
     });
     fitHero();
+    fitBacks(el);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitBacks(el); });
+    var t = 0;
+    global.addEventListener("resize", function () { clearTimeout(t); t = setTimeout(function () { fitBacks(el); }, 150); });
   }
 
   // The brand block fills the first screen (below the sticky header).
@@ -104,17 +154,19 @@
   function look(s, l, k) {
     var n = two(k), name = esc(s.title) + ", look " + n;
     return (
-      '<figure class="series-look" data-reveal>' +
+      '<figure class="series-look polaroid" style="--tilt:' + [-1.4, 0.9, -0.5][(k - 1) % 3] + 'deg" data-reveal>' +
+        '<div class="pol-photo">' +
         '<div class="look-slides">' +
           '<div class="look-slide"><img src="' + img(s, k) + '"' + DIMS +
             ' alt="' + name + ", on the figure: " + esc(l.figureAlt) + '"></div>' +
           '<div class="look-slide"><img src="' + img(s, k, "origami") + '"' + DIMS +
             ' loading="lazy" alt="' + name + ", the origami: " + esc(l.origamiAlt) + '"></div>' +
         "</div>" +
+        "</div>" +
         '<button class="look-nav look-prev" type="button" aria-label="' + name + ': show the look on the figure" hidden>←</button>' +
         '<button class="look-nav look-next" type="button" aria-label="' + name + ': show the origami" hidden>→</button>' +
-        "<figcaption>" +
-          '<span class="look-title">Look ' + n + "</span>" +
+        '<figcaption class="pol-strip">' +
+          '<span class="look-title">look ' + n + "</span>" +
           '<span class="look-view" aria-live="polite"></span>' +
           '<span class="look-dots"><button type="button" aria-label="' + name + ': on the figure" aria-current="true"></button>' +
           '<button type="button" aria-label="' + name + ': the origami"></button></span>' +
@@ -140,11 +192,10 @@
     var s = SERIES[i];
     document.title = "“" + s.title + "”, " + s.year + " | Her Triplets | Keke Huang";
     el.innerHTML =
-      '<div class="wall-label" data-reveal>' +
-        '<h1 class="series-title">' + quoted(s) + "</h1>" +
-        (s.note ? '<p class="series-note">' + esc(s.note) + "</p>" : "") +
-        '<p class="wall-meta"><span>' + esc(s.year) + "</span><span>" + esc(s.medium) + "</span></p>" +
-        (s.statement ? '<hr class="wall-rule"><p class="wall-statement">' + esc(s.statement) + "</p>" : "") +
+      '<div class="inv-card inv-wide" data-reveal>' +
+        '<h1 class="visually-hidden">' + quoted(s) + ", " + esc(s.year) + "</h1>" +
+        invHead(s) +
+        invTable(s, s.statement ? '<span class="inv-row">' + field("Notes", esc(s.statement), "inv-grow inv-notes") + "</span>" : "") +
       "</div>" +
       '<div class="series-row" style="--ar:' + AR + '">' + s.looks.map(function (l, k) { return look(s, l, k + 1); }).join("") + "</div>" +
       '<nav class="series-steps" aria-label="Other series">' +

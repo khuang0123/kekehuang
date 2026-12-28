@@ -32,8 +32,8 @@
   --cur: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 L25 9.6 L9.6 25 Z' fill='%23ffe27a' fill-opacity='.45' stroke='%23d9a91c' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 3 3, auto;
   --cur-hand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M4 4 L25 9.6 L9.6 25 Z' fill='%23ffe27a' fill-opacity='.7' stroke='%23d9a91c' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") 4 4, pointer;
 }
-/* The fashion pages keep the original serif. */
-body.atelier { --serif: "Fraunces", "Iowan Old Style", Georgia, serif; --sans: var(--serif); }
+/* The fashion pages are set like an archive's printed inventory card: a tight Helvetica-style grotesque. */
+body.atelier { --serif: "Helvetica Neue", Helvetica, Arial, sans-serif; --sans: var(--serif); }
 
 *,
 *::before,
@@ -1349,120 +1349,119 @@ html:has(body.atelier), body.atelier { background: #fff; }
 @keyframes stroke-draw { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 .brand-rights { margin-top: 1.7rem; font-size: clamp(0.82rem, 1.1vw, 0.95rem); font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: #000; }
 
-/* Series intro, set like a gallery wall label */
-.wall-label { max-width: 40rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
-.series-title {
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(2.4rem, 5.6vw, 4.6rem);
-  line-height: 1;
-  letter-spacing: -0.035em;
-}
-.series-note { margin-top: 0.9rem; font-family: var(--serif); font-style: italic; font-size: clamp(1.05rem, 1.6vw, 1.25rem); color: rgba(var(--ink-rgb), 0.7); }
-.wall-meta { display: flex; flex-direction: column; gap: 0.15rem; margin-top: 1.4rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.6vw, 1.25rem); }
-.wall-meta span:last-child { font-style: italic; }
-.wall-rule { width: 2.2rem; margin: 1.4rem 0; border: 0; border-top: 1px solid currentColor; opacity: 0.6; }
-.wall-statement { max-width: 34rem; font-family: var(--serif); font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.6; color: rgba(var(--ink-rgb), 0.85); }
-
-/* ---------- The series overview: three cards to a row ---------- */
-.series-index { max-width: 1560px; padding-top: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: var(--header-h, 76px); }
+/* ---------- The series overview: inventory cards, three to a row ---------- */
+.series-index { max-width: 1480px; padding-top: clamp(2rem, 5vw, 3.5rem); scroll-margin-top: var(--header-h, 76px); }
 .year-group + .year-group { margin-top: clamp(3.5rem, 8vw, 6rem); }
 .year-title {
   margin-bottom: clamp(1.2rem, 2.5vw, 2rem);
-  font-family: var(--serif);
-  font-weight: 350;
-  font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+  font-weight: 700;
+  font-size: clamp(2rem, 4vw, 3.2rem);
   line-height: 1;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.05em;
   text-align: left;
 }
 .series-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.2rem, 4vw, 3.5rem) clamp(1rem, 2.2vw, 2rem);
+  align-items: start;
+  gap: clamp(2.2rem, 4vw, 3.4rem) clamp(1.2rem, 2.4vw, 2.2rem);
 }
-/* cards in a row line their panels up, even when one title runs longer */
-.series-card { display: flex; flex-direction: column; color: #000; text-decoration: none; outline: none; }
-.card-head {
-  /* grows to the row's tallest head; the text sits at its foot, so every
-     title in a row shares a bottom line, notes or not */
-  flex: 1 0 auto;
+@media (max-width: 960px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .series-grid { grid-template-columns: minmax(0, 26rem); justify-content: center; } }
+
+/* ---------- Archive inventory cards ----------
+   Each series is filed like a piece in an archive: a punched white card with
+   printed labels in a tight grotesque, every value filled in by hand (Keke's
+   handwriting), and the looks in a polaroid clipped to it. */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.inv-card {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: flex-end;
-  margin-bottom: 0.9rem;
-  font-family: var(--serif);
-  font-size: clamp(1.15rem, 1.6vw, 1.45rem);
-  line-height: 1.2;
-  text-align: left;
+  padding: clamp(1.1rem, 2vw, 1.5rem) clamp(0.95rem, 1.8vw, 1.4rem) clamp(0.95rem, 1.8vw, 1.3rem);
+  background: #fdfdfb;
+  color: #141414;
+  text-decoration: none;
+  outline: none;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.05), 0 12px 26px -16px rgba(0, 0, 0, 0.24);
+  transition: box-shadow 0.45s var(--ease), translate 0.45s var(--ease);
 }
-.card-title { font-weight: 500; }
-.card-note { display: block; margin-top: 0.2rem; font-style: italic; font-size: 0.72em; color: rgba(var(--ink-rgb), 0.65); }
-/* the panel steps through the three looks; all looks stand on its floor */
-.card-panel {
-  position: relative;
-  display: block;
-  aspect-ratio: 2 / 3;
-  overflow: hidden;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 4px;
-  background: #fff;
-  transition: border-color 0.4s var(--ease);
+a.inv-card:hover, a.inv-card:focus-visible {
+  translate: 0 -3px;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 4px rgba(0, 0, 0, 0.05), 0 20px 34px -18px rgba(0, 0, 0, 0.3);
 }
-.card-look {
-  position: absolute;
-  inset: 4% 4% 7%;
-  width: 92%;
-  height: 89%;
-  object-fit: contain;
-  object-position: center bottom;
-  opacity: 0;
-  transition: opacity 0.7s var(--ease);
-}
-.card-look.is-on { opacity: 1; }
-.card-ticks {
+a.inv-card:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
+/* the punched hole at the top */
+.inv-hole {
   position: absolute;
   left: 50%;
-  bottom: 2.6%;
-  display: flex;
-  gap: 6px;
+  top: 0.8rem;
+  width: 0.95rem;
+  height: 0.95rem;
   translate: -50% 0;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(0, 0, 0, 0.07);
 }
-.card-ticks i { display: block; width: 18px; height: 2px; background: rgba(0, 0, 0, 0.15); transition: background 0.4s; }
-.card-ticks i.is-on { background: #000; }
-/* hovering (or focusing) a card shows the series statement */
-.card-hover {
+.inv-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem; margin: 1rem 0 0.75rem; }
+.inv-mark { font-weight: 700; font-size: clamp(1.3rem, 2vw, 1.7rem); line-height: 0.9; letter-spacing: -0.055em; }
+.inv-no { display: flex; align-items: baseline; gap: 0.45rem; font-size: 0.66rem; font-weight: 500; letter-spacing: -0.01em; text-transform: uppercase; white-space: nowrap; }
+.inv-no .inv-value { font-size: 1.2rem; }
+.inv-table { display: flex; flex-direction: column; border: 1px solid #1e1e1e; }
+.inv-row { display: flex; }
+.inv-row + .inv-row { border-top: 1px solid #1e1e1e; }
+.inv-cell { display: flex; align-items: flex-end; gap: 0.55rem; min-width: 0; min-height: 2.35rem; padding: 0.2rem 0.5rem 0.25rem; }
+.inv-cell + .inv-cell { border-left: 1px solid #1e1e1e; }
+.inv-grow { flex: 1 1 auto; }
+.inv-label { flex: none; padding-bottom: 0.12rem; font-size: 0.58rem; font-weight: 500; line-height: 1.4; letter-spacing: -0.01em; text-transform: uppercase; }
+.inv-value { min-width: 0; font-family: var(--hand); font-size: clamp(1.05rem, 1.45vw, 1.28rem); line-height: 1.15; color: #1b1b22; overflow-wrap: anywhere; }
+.inv-note { display: inline-block; font-size: 0.74em; opacity: 0.7; } /* wraps to the next line as a whole */
+/* the box the polaroid is clipped into */
+.inv-ref { position: relative; display: flex; justify-content: center; margin-top: 0.75rem; padding: 1.5rem 1rem 2.3rem; border: 1px solid #1e1e1e; }
+.inv-ref-label { position: absolute; left: 0.5rem; bottom: 0.35rem; padding: 0; }
+
+/* A polaroid: thin margins, a deep one at the foot, on slightly toothy stock.
+   Hovering the card turns it over to the series statement written on its back. */
+.inv-ref .polaroid { position: relative; display: block; width: 64%; rotate: var(--tilt, 0deg); perspective: 1400px; }
+.pol-flip { position: relative; display: block; transform-style: preserve-3d; transition: transform 0.85s var(--ease); }
+.pol-front, .pol-back { display: block; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+.pol-front, .pol-back, .series-look.polaroid {
+  background: #f6f5f1 url("../img/paper.webp") 0 0 / 256px 256px repeat;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), 0 1px 1px rgba(0, 0, 0, 0.12), 0 7px 14px -7px rgba(0, 0, 0, 0.32);
+}
+.pol-front { padding: 6.5% 6.5% 0; }
+.pol-photo { position: relative; display: block; aspect-ratio: var(--ar); overflow: hidden; background: #fff; }
+.pol-photo::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.07), inset 0 1px 3px rgba(0, 0, 0, 0.12); }
+.pol-photo .card-look { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: 0; transition: opacity 0.7s var(--ease); }
+.pol-photo .card-look.is-on { opacity: 1; }
+.pol-strip { display: flex; align-items: center; justify-content: center; aspect-ratio: 4.2 / 1; font-family: var(--hand); font-size: clamp(1rem, 1.35vw, 1.2rem); color: #1b1b22; }
+/* the back: a greyer, matte side, written on in pen */
+.pol-back {
   position: absolute;
   inset: 0;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  gap: 1.3rem;
-  padding: 10% 11%;
-  background: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
-  opacity: 0;
-  transition: opacity 0.4s var(--ease);
-}
-.card-statement {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 14;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 10% 9% 8%;
   overflow: hidden;
-  font-family: var(--serif);
-  font-size: clamp(0.92rem, 1.1vw, 1.02rem);
-  line-height: 1.6;
-  color: #111;
+  transform: rotateY(180deg);
+  background-color: #e8e7e2;
+  text-align: left;
 }
-.card-cta { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; }
-.series-card:hover .card-hover,
-.series-card:focus-visible .card-hover { opacity: 1; }
-.series-card:hover .card-panel,
-.series-card:focus-visible .card-panel { border-color: #000; }
-@media (hover: none) { .card-hover { display: none; } }
-@media (max-width: 960px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 600px) { .series-grid { gap: 1.8rem 0.9rem; } .card-head { font-size: 0.98rem; margin-bottom: 0.55rem; text-wrap: balance; } }
+.pol-text { font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.12rem); line-height: 1.3; color: #1b1b22; }
+.pol-cta { align-self: flex-end; font-family: var(--hand); font-size: clamp(0.98rem, 1.2vw, 1.1rem); color: #1b1b22; white-space: nowrap; }
+a.inv-card:hover .pol-flip, a.inv-card:focus-visible .pol-flip { transform: rotateY(180deg); }
+@media (hover: none) { .pol-back { display: none; } }
+
+/* the series page: one wide card, with the statement written into a Notes row */
+.inv-wide { max-width: 48rem; margin-bottom: clamp(3rem, 7vw, 5rem); padding: clamp(1.3rem, 2.6vw, 1.9rem) clamp(1.1rem, 2.4vw, 1.8rem) clamp(1.1rem, 2.4vw, 1.7rem); }
+.inv-wide .inv-mark { font-size: clamp(1.6rem, 3vw, 2.3rem); }
+.inv-wide .inv-value { font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.inv-wide .inv-cell { min-height: 2.9rem; }
+.inv-wide .inv-label { font-size: 0.64rem; }
+.inv-notes { flex-direction: column; align-items: flex-start; gap: 0.35rem; padding: 0.45rem 0.6rem 0.8rem; }
+.inv-wide .inv-notes .inv-value { font-size: clamp(1.1rem, 1.6vw, 1.35rem); line-height: 1.35; }
 
 /* ---------- One series page ---------- */
 .series-back { max-width: 1480px; margin: 0 auto; padding: clamp(1.6rem, 4vw, 2.6rem) var(--pad) 0; }
@@ -1514,6 +1513,8 @@ html:has(body.atelier), body.atelier { background: #fff; }
   margin: 0;
   text-align: center;
 }
+.series-look.polaroid { padding: clamp(0.8rem, 1.6vw, 1.35rem) clamp(0.8rem, 1.6vw, 1.35rem) 0; rotate: var(--tilt, 0deg); } /* padding in rem: a percentage would follow the whole row */
+.series-look .pol-photo { aspect-ratio: auto; }
 .look-slides {
   display: flex;
   width: 100%;
@@ -1559,11 +1560,12 @@ html:has(body.atelier), body.atelier { background: #fff; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.35rem;
-  margin-top: 1rem;
+  gap: 0.1rem;
+  aspect-ratio: auto;
+  padding: 0.9rem 0 0.8rem;
 }
-.look-title { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: #000; }
-.look-view { font-family: var(--serif); font-style: italic; font-size: 0.92rem; color: var(--muted); min-height: 1.4em; }
+.look-title { font-family: var(--hand); font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.1; color: #1b1b22; }
+.look-view { font-family: var(--hand); font-size: clamp(1rem, 1.3vw, 1.12rem); line-height: 1.2; color: rgba(27, 27, 34, 0.7); min-height: 1.2em; }
 .look-dots { display: flex; gap: 0.25rem; }
 .look-dots button {
   width: 22px;
